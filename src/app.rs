@@ -6,9 +6,9 @@ use crate::builder::{api, catalog::Catalog};
 use serde_json::{json, Value};
 use std::borrow::Cow;
 
-/// Only the site's own files may load, so nothing is sent to other sites.
+/// Only the site's own files may load, so nothing is sent to other sites. No other site may show the app in a frame.
 /// `unsafe-eval` is for the engine and the weapon damage calculator in the All Builds page.
-pub const CSP: &str = "default-src 'self' 'unsafe-inline' 'unsafe-eval' data:";
+pub const CSP: &str = "default-src 'self' 'unsafe-inline' 'unsafe-eval' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'";
 
 const HTML: &str = "text/html; charset=utf-8";
 const JSON: &str = "application/json";

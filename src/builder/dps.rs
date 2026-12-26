@@ -97,11 +97,12 @@ pub struct Report {
 /// and each further one has 85% of the damage of the one before.
 pub fn crit_factor(mut chance: f64, mut damage: f64) -> f64 {
     let (mut average, mut so_far, mut left) = (0.0, 1.0, 1.0);
+    damage = damage.min(HIGHEST);
     while chance > 0.0 && damage > 1.0 {
         let p = chance.min(1.0);
         average += left * (1.0 - p) * so_far;
         left *= p;
-        so_far *= damage;
+        so_far = (so_far * damage).min(HIGHEST);
         chance -= 1.0;
         damage *= 0.85;
     }
@@ -331,7 +332,7 @@ let two_handed = takes_two_hands(self.c, p);
             }
             match e.kind.as_str() {
                 "increased" => m.increased += e.v,
-                "more" => m.more *= (1.0 + e.v).max(0.0),
+                "more" => m.more = (m.more * (1.0 + e.v).max(0.0)).min(HIGHEST),
                 "crit chance" => m.crit += e.v,
                 _ => {}
             }
@@ -349,7 +350,7 @@ let two_handed = takes_two_hands(self.c, p);
             }
             let level = f64::from(e.level);
             flat += k.base + k.flat * level;
-            more *= 1.0 + k.more * level;
+            more = (more * (1.0 + k.more * level)).min(HIGHEST);
             burn = burn.max(k.burn);
         }
         (flat, more, burn)

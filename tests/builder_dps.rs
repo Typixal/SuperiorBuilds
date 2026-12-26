@@ -334,3 +334,11 @@ fn small_percent_affixes_read_as_percent() {
     }
     assert!(!written("Bonus fortune levels", Op::Add, 2.0).contains('%'));
 }
+#[test]
+fn critical_hits_always_come_to_an_end() {
+    // On its own thread, so that an endless loop fails instead of hanging the tests.
+    let (done, result) = std::sync::mpsc::channel();
+    std::thread::spawn(move || done.send([crit_factor(1e300, f64::INFINITY), crit_factor(1e300, 1e300), crit_factor(f64::INFINITY, 2.0)]));
+    let all = result.recv_timeout(std::time::Duration::from_secs(5)).expect("an answer in time");
+    assert!(all.iter().all(|v| v.is_finite() && *v >= 1.0), "{all:?}");
+}

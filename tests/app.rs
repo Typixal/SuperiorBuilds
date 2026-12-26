@@ -122,6 +122,16 @@ fn policy_blocks_the_network() {
     assert!(!CSP.contains("http"));
 }
 #[test]
+fn policy_keeps_other_sites_from_framing_the_app() {
+    for rule in ["frame-ancestors 'self'", "base-uri 'none'", "form-action 'self'", "object-src 'none'"] {
+        assert!(CSP.contains(rule), "{rule}");
+    }
+}
+#[test]
+fn the_host_sends_the_same_policy() {
+    assert!(include_str!("../vercel.json").contains(&format!("\"{CSP}\"")));
+}
+#[test]
 fn policy_allows_the_build_guide_calculator() {
     // all-builds.html computes weapon damage with `new Function`.
     assert!(CSP.contains("'unsafe-eval'"));

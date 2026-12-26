@@ -923,7 +923,7 @@ impl Sheet {
     fn raw(&self, attr: &str, start: f64) -> f64 {
         let of = |op: Op| self.lines.iter().filter(move |l| l.bonus.attr == attr && l.bonus.op == op).map(|l| l.bonus.v);
         let total: f64 = of(Op::Total).map(|v| 1.0 + v).product();
-        ((start + of(Op::Add).sum::<f64>()) * (1.0 + of(Op::Base).sum::<f64>()) * total).max(0.0)
+        ((start + of(Op::Add).sum::<f64>()) * (1.0 + of(Op::Base).sum::<f64>()) * total).max(0.0).min(HIGHEST)
     }
 }
 

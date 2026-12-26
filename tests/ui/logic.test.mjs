@@ -199,3 +199,25 @@ test('the site can hide the damage guides or single pages', () => {
 test('settings that cannot be read hide the damage guides only', () => {
   for (const s of [null, undefined, {hideGuidePages: 'yes'}]) assert.ok(!L.pageShown(s, '/pages/max-spell.html') && L.pageShown(s, '/pages/commands.html'));
 });
+test('a missing number does not break the page', () => {
+  for (const v of [null, undefined, NaN, Infinity]) {
+    assert.equal(L.short(v), '?');
+    assert.equal(L.gain(v), '?');
+  }
+});
+test('one build the engine cannot work out does not hide the others', async () => {
+  const all = ['good', 'bad', 'fine'].map(id => ({id, name: id.toUpperCase(), classes: []}));
+  const engine = async builds => {
+    if (builds.some(b => b.id === 'bad')) throw Error('stopped');
+    return builds.map(b => ({id: b.id, name: b.name, classes: [], dps: 5, target: 'Boss'}));
+  };
+  const rows = await L.summaries(all, engine);
+  assert.deepEqual(rows.map(r => [r.id, r.dps, !!r.failed]), [['good', 5, false], ['bad', null, true], ['fine', 5, false]]);
+  assert.equal(rows[1].name, 'BAD');
+  assert.deepEqual(rows[1].classes, []);
+});
+test('builds are worked out together when nothing is wrong', async () => {
+  let asked = 0;
+  await L.summaries([{id: 'a'}, {id: 'b'}], async builds => (asked++, builds));
+  assert.equal(asked, 1);
+});

@@ -149,3 +149,77 @@ fn strange_numbers_do_not_break_the_damage() {
     let v = post(&a, "/api/builder/evaluate", b);
     assert!(v["report"]["dps"].as_f64().is_some_and(|d| d.is_finite() && d >= 0.0), "{}", v["report"]["dps"]);
 }
+/// Works on its own thread, so that an endless loop fails instead of hanging the tests.
+fn in_time(what: String, url: &'static str, body: Value) -> Value {
+    let (done, result) = std::sync::mpsc::channel();
+    std::thread::spawn(move || done.send(post(&App::new(), url, body)));
+    result.recv_timeout(std::time::Duration::from_secs(20)).unwrap_or_else(|_| panic!("no answer in time: {what}"))
+}
+#[test]
+fn huge_numbers_still_give_a_damage() {
+    let a = App::new();
+    let start = get(&a, "/api/builder/start/battlemage");
+    let line = |attr: &str, op: &str, v: f64| json!({"attr": attr, "op": op, "v": v});
+    let mut cases = vec![];
+    for v in [1e308, -1e308] {
+        let mut all = vec![];
+        for (attr, _) in superior_builds::builder::stats::BASES {
+            let lines = vec![line(attr, "+", v), line(attr, "+", v), line(attr, "%", v), line(attr, "x", v), line(attr, "x", v)];
+            all.extend(lines.clone());
+            let mut b = start.clone();
+            b["extra"] = json!(lines);
+            cases.push((format!("{attr} {v}"), b));
+        }
+        let mut b = start.clone();
+        b["extra"] = json!(all);
+        b["target"] = json!({"name": "", "health": v, "armor": v, "count": u32::MAX});
+        for s in b["spells"].as_array_mut().unwrap() {
+            s["hits"] = json!(v);
+        }
+        for s in post(&a, "/api/builder/evaluate", start.clone())["report"]["stacks"].as_array().unwrap() {
+            b["stacks"][s["name"].as_str().unwrap()] = json!(v);
+        }
+        cases.push((format!("everything {v}"), b));
+    }
+    let builds: Vec<&Value> = cases.iter().map(|(_, b)| b).collect();
+    let rows = in_time("summary".into(), "/api/builder/summary", json!({ "builds": builds }));
+    for ((what, _), row) in cases.iter().zip(rows["builds"].as_array().unwrap()) {
+        assert!(row["dps"].is_number(), "{what}: {row}");
+    }
+    for (what, b) in cases.into_iter().filter(|(what, _)| what.contains("everything") || what.contains("Critical")) {
+        let r = &in_time(what.clone(), "/api/builder/evaluate", b)["report"];
+        for key in ["dps", "burst", "total"] {
+            assert!(r[key].is_number(), "{what}: {key}");
+        }
+        assert!(r["parts"].as_array().unwrap().iter().all(|p| p["dps"].is_number() && p["share"].is_number()), "{what}: {}", r["parts"]);
+    }
+}
+#[test]
+fn numbers_a_player_would_type_stay_as_they_are() {
+    let a = App::new();
+    let mut b = get(&a, "/api/builder/start/battlemage");
+    b["extra"] = json!([{"attr": "Attack damage", "op": "+", "v": 1234567.5}, {"attr": "Max mana", "op": "%", "v": -0.25}]);
+    b["target"]["health"] = json!(50_000_000.0);
+    assert_eq!(post(&a, "/api/builder/tidy", json!({"builds": [b.clone()]}))["builds"][0], b);
+}
+#[test]
+fn endless_lists_are_cut_short() {
+    let a = App::new();
+    let mut b = get(&a, "/api/builder/start/battlemage");
+    let codes: Vec<Value> = get(&a, "/api/builder/catalog")["passives"].as_array().unwrap().iter().map(|p| json!({"code": p["code"], "choice": 0})).collect();
+    b["passives"] = json!(codes);
+    assert_eq!(post(&a, "/api/builder/tidy", json!({"builds": [b.clone()]}))["builds"][0]["passives"], b["passives"], "every passive once is fine");
+    b["passives"] = json!(codes.iter().cycle().take(codes.len() * 20).collect::<Vec<_>>());
+    b["weapon"]["gems"] = json!(vec![json!({"id": "x", "rarity": "epic"}); 5000]);
+    let b = &post(&a, "/api/builder/tidy", json!({"builds": [b]}))["builds"][0];
+    assert!(b["passives"].as_array().unwrap().len() <= 1000 && b["weapon"]["gems"].as_array().unwrap().len() <= 100);
+}
+#[test]
+fn an_imported_code_is_cut_down_too() {
+    let mut b = superior_builds::builder::model::Build::new();
+    b.extra.push(superior_builds::builder::model::Bonus::new("Critical damage", superior_builds::builder::model::Op::Total, 1e308));
+    b.target.health = 1e300;
+    let code = superior_builds::builder::code::encode(&b);
+    let back = &post(&App::new(), "/api/builder/import", json!({"text": code}))["build"];
+    assert!(back["extra"][0]["v"].as_f64().unwrap() <= 1e9 && back["target"]["health"].as_f64().unwrap() <= 1e9, "{back}");
+}

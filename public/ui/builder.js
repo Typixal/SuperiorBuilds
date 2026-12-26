@@ -37,7 +37,8 @@ export async function shown() {
   root.replaceChildren(el('p', {className: 'work mut', textContent: 'Loading the pack’s items…'}));
   try {
     const {builds} = await get(API + 'saved');
-    await start(API + (builds.length ? 'saved/' + builds[0].id : 'new'));
+    const last = builds.find(x => !x.failed);
+    await start(API + (last ? 'saved/' + last.id : 'new'));
   } catch (e) {
     root.replaceChildren(el('p', {className: 'work', textContent: `The builder could not open. ${e.message}`}));
   }
@@ -88,6 +89,26 @@ function flush() {
   }
   state();
 }
+/** Deletes a saved build. If it is the open one, a new build takes its place. */
+async function remove(id) {
+  const next = b?.id === id && await get(API + 'new');
+  // Or the last change would save it again.
+  if (next) dirty = false;
+  own.remove(id);
+  if (next) use(next);
+}
+/** A button that deletes at the second press. */
+function deleter(onclick, more = {}) {
+  const e = el('button', {className: 'btn quiet', textContent: 'Delete', ...more, onclick: () => {
+    if (e.classList.contains('no')) return onclick();
+    e.className = 'btn no';
+    e.textContent = 'Delete for good?';
+  }, onblur: () => {
+    e.className = 'btn quiet';
+    e.textContent = 'Delete';
+  }});
+  return e;
+}
 async function work_out() {
   const mine = ++ticket, before = result?.report.dps;
   try {
@@ -131,6 +152,7 @@ function draw() {
       el('input', {className: 'name', value: b.name, ariaLabel: 'Build name', maxLength: 80, k: 'name', onchange: e => change(b => (b.name = e.target.value.trim() || 'New build'))}),
       el('button', {className: 'dps', title: 'Show the results', k: 'dps', onclick: () => { tab = 'results'; draw(); }}), el('span', {className: 'mut small', id: 'state'}),
       act('Undo', () => step('undo'), 'btn quiet', {disabled: !undo, title: 'Ctrl+Z'}), act('Redo', () => step('redo'), 'btn quiet', {disabled: !redo, title: 'Ctrl+Y'}),
+      deleter(() => remove(b.id).then(() => toast('Build deleted')).catch(e => toast(e.message)), {k: 'act Delete', title: 'Delete this build'}),
       act('Builds', builds), act('Import', importing), act('Export', exporting, 'btn main')),
     el('div', {className: 'steps', role: 'tablist'}, TABS.map(([id, name]) => {
       const n = {classes: b.classes.length, spells: b.spells.length, passives: b.passives.length}[id];
@@ -149,7 +171,9 @@ function draw() {
 }
 function state() {
   const s = root.querySelector('#state');
-  if (s) s.textContent = problem ? `Not saved: ${problem}` : b.id ? 'Saved' : 'Not saved yet';
+  if (!s) return;
+  s.textContent = problem ? `Not saved: ${problem}` : b.id ? 'Saved' : 'Not saved yet';
+  root.querySelector('[data-k="act Delete"]').hidden = !b.id;
 }
 function work() {
   const box = root.querySelector('.work');
@@ -622,8 +646,7 @@ export async function builds() {
     const {builds, message} = await get(API + 'saved');
     const act = async (what, id) => {
       try {
-        own[what](id);
-        if (what === 'remove' && b?.id === id) use(await get(API + 'new'));
+        await what(id);
       } catch (e) {
         toast(e.message);
       }
@@ -634,15 +657,8 @@ export async function builds() {
       el('div', {className: 'row tools'}, el('button', {className: 'btn main', textContent: 'New build', onclick: () => go('new')}), el('span', {className: 'grow'}),
         el('button', {className: 'btn', textContent: 'Download backup', disabled: !builds.length, onclick: download}), el('button', {className: 'btn', textContent: 'Load backup', onclick: () => pick.click()}), pick),
       el('p', {className: 'mut small', textContent: 'Builds are saved in this browser only. Clearing its data deletes them, and Safari may do so after a week without a visit, so download a backup now and then. Load backup also reads builds.json from the desktop app.'}),
-      ...builds.map(x => {
-        const remove = el('button', {className: 'btn quiet', textContent: 'Delete', onclick: () => {
-          if (remove.classList.contains('no')) return act('remove', x.id);
-          remove.className = 'btn no';
-          remove.textContent = 'Delete for good?';
-        }});
-        return el('div', {className: 'saved'}, el('button', {className: 'open', onclick: () => go('saved/' + x.id)}, el('b', {textContent: x.name + (x.id === b?.id ? ' (open)' : '')}), el('small', {textContent: `${L.short(x.dps)} DPS on ${x.target}. ${x.classes.map(c => classOf(c)?.name).join(', ') || 'No classes'}`})),
-          el('button', {className: 'btn quiet', textContent: 'Copy', onclick: () => act('copy', x.id)}), remove);
-      }),
+      ...builds.map(x => el('div', {className: 'saved'}, el('button', {className: 'open', onclick: () => go('saved/' + x.id)}, el('b', {textContent: x.name + (x.id === b?.id ? ' (open)' : '')}), el('small', {textContent: x.failed ? 'The damage of this build could not be worked out.' : `${L.short(x.dps)} DPS on ${x.target}. ${x.classes.map(c => classOf(c)?.name).join(', ') || 'No classes'}`})),
+          el('button', {className: 'btn quiet', textContent: 'Copy', onclick: () => act(own.copy, x.id)}), deleter(() => act(remove, x.id)))),
       el('h3', {textContent: 'Start from a class build', attrs: {style: 'margin:22px 0 8px'}}),
       ...cat.starters.map(s => el('div', {className: 'saved'}, el('button', {className: 'open', onclick: () => go('start/' + s.class)}, el('b', {textContent: s.name}), el('small', {}, colored(s.class, classOf(s.class)?.name), `. ${s.role}`)))),
     ].filter(Boolean));

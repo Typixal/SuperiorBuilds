@@ -5,12 +5,24 @@ export const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/[‘
 const trim = s => s.replace(/\.0$/, '');
 /** A number the way a player would write it: 7.5, 312, 12.3k, 1.2M. */
 export function short(v) {
+  if (!Number.isFinite(v)) return '?';
   const a = Math.abs(v);
   if (a >= 999950) return trim((v / 1e6).toFixed(1)) + 'M';
   if (a >= 9999.5) return trim((v / 1e3).toFixed(1)) + 'k';
   return a >= 99.95 ? v.toFixed(0) : trim(v.toFixed(1));
 }
-export const gain = v => (Math.abs(v) < 0.05 ? '0' : (v > 0 ? '+' : '') + short(v));
+export const gain = v => (!Number.isFinite(v) ? '?' : Math.abs(v) < 0.05 ? '0' : (v > 0 ? '+' : '') + short(v));
+
+/** Name, classes and damage of every build. `ask` works out a list of them. If that fails, each is tried alone,
+ *  so that one the engine cannot work out can still be seen and deleted. */
+export async function summaries(all, ask) {
+  try {
+    return await ask(all);
+  } catch {}
+  const rows = [];
+  for (const b of all) rows.push(...await ask([b]).catch(() => [{id: b.id, name: b.name, classes: [], dps: null, failed: true}]));
+  return rows;
+}
 
 const texts = new WeakMap();
 const textOf = x => {

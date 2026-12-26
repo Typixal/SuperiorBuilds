@@ -12,20 +12,23 @@ async function load() {
   }
   return (await WebAssembly.instantiate(module, {})).exports;
 }
-async function answer({method, path, body}) {
+async function answer({id, method, path, body}) {
+  let using, ready;
   try {
-    engine ??= load();
-    await engine;
+    // Another request may have brought the engine down while this one waited.
+    do ready = await (using = engine ??= load()); while (using !== engine);
   } catch (e) {
-    engine = null;
+    if (using === engine) engine = null;
     return fail(`The damage engine could not be loaded (${e.message}). Check your connection and try again.`);
   }
+  // From here to the answer nothing else runs, so the page can time it.
+  self.postMessage({id, began: true});
   try {
-    return call(await engine, method, path, body);
+    return call(ready, method, path, body);
   } catch {
     // Its memory may be damaged now, so the next request gets a fresh engine.
     engine = null;
     return fail('The damage engine stopped on this build. Undo the last change and try again.');
   }
 }
-self.onmessage = async ({data}) => self.postMessage({id: data.id, ...await answer(data)});
+self.onmessage = ({data}) => answer(data).then(r => self.postMessage({id: data.id, ...r}));

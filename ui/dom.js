@@ -1,5 +1,6 @@
 // Small helpers shared by every screen.
 import {ask} from './engine.js';
+import {summaries} from './logic.js';
 import {picture} from './pictures.js';
 import {saves, readBackup} from './saves.js';
 
@@ -33,7 +34,7 @@ export const post = (url, body) => ask('POST', url, body);
 async function saved() {
   const all = mine.list();
   if (!all.length) return {builds: [], message: mine.message()};
-  const {builds} = await post(BUILDER + 'summary', {builds: all});
+  const builds = await summaries(all, async builds => (await post(BUILDER + 'summary', {builds})).builds);
   for (const b of builds) if (b.damaged) mine.setAside(b.id);
   return {builds: builds.filter(b => !b.damaged), message: mine.message()};
 }

@@ -162,6 +162,9 @@ impl Roll {
     }
 }
 
+/// No stat or factor counts for more. Far above anything in the game, and low enough that their product is still a number.
+pub const HIGHEST: f64 = 1e12;
+
 /// Pets are kept with the other numbers of a build, so older versions can still read it.
 pub const PET: &str = "Pet: ";
 
@@ -227,6 +230,34 @@ impl Build {
             roll: Roll::default(),
             exploits: false,
         }
+    }
+
+    /// Builds come from strangers too, as codes and backup files. Cuts numbers and lists that would stop the engine
+    /// or keep it busy for minutes, far above what any real build has.
+    pub fn within_limits(mut self) -> Self {
+        const NUMBER: f64 = 1e9;
+        const UPGRADES: usize = 100;
+        const PARTS: usize = 200;
+        let cut = |v: &mut f64| *v = v.clamp(-NUMBER, NUMBER);
+        self.classes.truncate(100);
+        self.curios.truncate(300);
+        self.spells.truncate(1000);
+        self.passives.truncate(1000);
+        self.elixirs.truncate(300);
+        self.extra.truncate(300);
+        self.spells.iter_mut().for_each(|s| cut(&mut s.hits));
+        self.extra.iter_mut().for_each(|e| cut(&mut e.v));
+        self.stacks.values_mut().for_each(cut);
+        cut(&mut self.target.health);
+        cut(&mut self.target.armor);
+        let worn = [&mut self.weapon, &mut self.offhand].into_iter().chain(&mut self.armor).chain(self.curios.iter_mut().map(|c| &mut c.gear));
+        for g in worn {
+            g.affixes.truncate(UPGRADES);
+            g.gems.truncate(UPGRADES);
+            g.enchants.truncate(UPGRADES);
+            g.parts = g.parts.take().filter(|p| p.all().len() <= PARTS);
+        }
+        self
     }
 
     /// Every equipped thing with the name of its place.

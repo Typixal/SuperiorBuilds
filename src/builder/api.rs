@@ -34,7 +34,7 @@ fn read_build(body: &[u8]) -> Result<Build, Answer> {
     if v.get("classes").is_none() {
         return Err(error(400, "That is not a build."));
     }
-    serde_json::from_value(v).map_err(|e| error(400, &format!("The build could not be read ({e}).")))
+    serde_json::from_value(v).map(Build::within_limits).map_err(|e| error(400, &format!("The build could not be read ({e}).")))
 }
 
 /// `path` is what follows `/api/builder/`.
@@ -60,7 +60,7 @@ struct Saved {
 
 fn as_build(v: Value) -> Option<Build> {
     v.get("classes")?;
-    serde_json::from_value(v).ok()
+    serde_json::from_value(v).ok().map(Build::within_limits)
 }
 
 #[derive(Deserialize)]
@@ -199,6 +199,7 @@ fn gear_at<'a>(b: &'a mut Build, on: &str, n: usize) -> Option<&'a mut Gear> {
 /// How much each choice would change the damage per second.
 fn rank(c: &Catalog, ask: Ask) -> Option<Value> {
     let Ask { build, place } = ask;
+    let build = build.within_limits();
     let now = quick(c, &build);
     let mut gains = Map::new();
     let mut b = build.clone();

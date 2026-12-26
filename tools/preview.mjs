@@ -11,11 +11,11 @@ const TYPES = {html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8',
 const port = Number(process.argv[2] ?? 8123), packed = new Map();
 
 createServer(async (request, response) => {
-  const url = decodeURIComponent(new URL(request.url, 'http://x').pathname);
-  const name = config.rewrites.find(r => r.source === url)?.destination ?? (url.endsWith('/') ? url + 'index.html' : url);
-  for (const {source, headers} of config.headers) if (new RegExp(`^${source}$`).test(url)) for (const {key, value} of headers) response.setHeader(key, value);
-  const file = path.join(site, name), type = TYPES[path.extname(file).slice(1)];
   try {
+    const url = decodeURIComponent(new URL(request.url, 'http://x').pathname);
+    const name = config.rewrites.find(r => r.source === url)?.destination ?? (url.endsWith('/') ? url + 'index.html' : url);
+    for (const {source, headers} of config.headers) if (new RegExp(`^${source}$`).test(url)) for (const {key, value} of headers) response.setHeader(key, value);
+    const file = path.join(site, name), type = TYPES[path.extname(file).slice(1)];
     if (!file.startsWith(site + path.sep)) throw Error('outside');
     let body = await readFile(file);
     if (type && !/png|woff2/.test(type) && /\bbr\b/.test(request.headers['accept-encoding'] ?? '')) {

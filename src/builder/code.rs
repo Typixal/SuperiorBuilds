@@ -423,7 +423,7 @@ pub fn decode(c: &Catalog, text: &str) -> Result<Decoded, String> {
         return Err(DAMAGED.into());
     }
     let mut r = Reader { c, rest: body, skipped: Vec::new() };
-    let build = r.build().ok_or(DAMAGED)?;
+    let build = r.build().ok_or(DAMAGED)?.within_limits();
     Ok(Decoded { build, skipped: r.skipped })
 }
 
