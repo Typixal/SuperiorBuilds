@@ -15,7 +15,7 @@ const cargo = (args, env = {}) => new Promise((done, failed) =>
 
 // Edited by hand, so it outlives a rebuild.
 const settings = path.join(site, 'settings.json');
-const chosen = existsSync(settings) ? readFileSync(settings) : '{\n  "hideGuideBuilds": false\n}\n';
+const chosen = existsSync(settings) ? readFileSync(settings) : '{\n  "hideGuideBuilds": false,\n  "hideGuidePages": false\n}\n';
 if (existsSync(site)) rmSync(site, {recursive: true});
 mkdirSync(site);
 writeFileSync(settings, chosen);

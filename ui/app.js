@@ -1,7 +1,7 @@
 // The frame around every screen: menu, search, Back, and the pages drawn from data.
 import {el, get, settings} from './dom.js';
 import {start as warmUp} from './engine.js';
-import {fold, guideShown, short} from './logic.js';
+import {fold, guideShown, pageShown, short} from './logic.js';
 import * as builder from './builder.js';
 
 const $ = id => document.getElementById(id), page = $('page'), view = $('view'), maker = $('builder'), q = $('q');
@@ -108,7 +108,7 @@ addEventListener('popstate', e => {
 async function home() {
   const mine = ticket, saved = await get('/api/builder/saved');
   if (mine !== ticket) return;
-  const G = '/pages/max-damage.html#';
+  const G = '/pages/max-damage.html#', SPELL = '/pages/max-spell.html', top = pageShown(SETTINGS, G), spell = pageShown(SETTINGS, SPELL);
   const start = async url => { await builder.start(url); open(MAKE); };
   const best = (name, num, why, url) => el('button', {onclick: () => open(url)}, el('b', {textContent: name}), el('strong', {textContent: num}), el('span', {textContent: why}));
   const link = (t, u) => el('button', {className: 'btn', textContent: t, onclick: () => open(u)});
@@ -123,13 +123,13 @@ async function home() {
         ...saved.builds.slice(0, 5).map(b => el('button', {className: 'line', onclick: () => start('/api/builder/saved/' + b.id)}, el('b', {textContent: b.name}), el('span', {textContent: short(b.dps) + ' DPS'}))),
         !saved.builds.length && el('p', {textContent: 'None yet. Builds save themselves after the first change.'}),
         saved.builds.length > 5 && el('button', {className: 'btn quiet', textContent: `All ${saved.builds.length} builds`, onclick: () => { open(MAKE); builder.builds(); }}))),
-    el('h2', {textContent: 'Highest damage'}),
+    ...(top || spell ? [el('h2', {textContent: 'Highest damage'}),
     el('p', {textContent: 'Estimates from the pack’s code and data, before armor and critical hits. Not tested in game.'}),
-    el('div', {className: 'top3'},
+    top && el('div', {className: 'top3'},
       best('Endless Greater Lightning Beam', '50,000 to 350,000 per second', 'Per target. Best for groups and anything without a damage cap.', G + 'beam'),
       best('Worldeater Hammerfall', '87,000 to 1.6 million', 'One slam every 2 minutes with 256 Aegis.', G + 'slam'),
       best('Ragnarök execute', 'All remaining health', 'Works from full health at 30 Bleeding stacks.', G + 'execute')),
-    el('div', {className: 'go'}, link('Compare all Greater Beams', G + 'beams'), link('Best spell build', '/pages/max-spell.html')),
+    el('div', {className: 'go'}, top && link('Compare all Greater Beams', G + 'beams'), spell && link('Best spell build', SPELL))].filter(Boolean) : []),
     el('h2', {textContent: 'Builds by class'}),
     el('div', {className: 'cls'}, CLASSES.map(c => el('button', {vars: {'--c': c.color}, onclick: () => open('/pages/all-builds.html#builds/' + c.id)}, el('b', {textContent: c.name}), el('span', {textContent: c.role})))));
   show(view);
@@ -210,7 +210,7 @@ async function table(url, find) {
 }
 
 async function search(text) {
-  const mine = ticket, hits = await get('/api/search?q=' + encodeURIComponent(text));
+  const mine = ticket, found = await get('/api/search?q=' + encodeURIComponent(text)), hits = found.filter(h => pageShown(SETTINGS, h.url));
   if (mine !== ticket) return;
   const groups = [...new Set(hits.map(h => h.section))], list = el('div'), chips = el('div', {className: 'ctl'});
   const draw = g => {
@@ -220,7 +220,7 @@ async function search(text) {
   if (groups.length > 1) chips.append(...['', ...groups].map(g => el('button', {className: 'chip', value: g, textContent: g ? `${g} ${hits.filter(h => h.section === g).length}` : `All ${hits.length}`, onclick: () => draw(g)})));
   draw('');
   view.replaceChildren(el('h1', {textContent: hits.length ? `Results for “${text}”` : `Nothing found for “${text}”`}),
-    ...(!hits.length ? [el('p', {textContent: 'Try fewer words or a shorter part of the name.'})] : hits.length >= 80 ? [el('p', {textContent: 'Showing the first 80. Add a word to narrow it down.'})] : []), chips, list);
+    ...(!hits.length ? [el('p', {textContent: 'Try fewer words or a shorter part of the name.'})] : found.length >= 80 ? [el('p', {textContent: 'Showing the first 80. Add a word to narrow it down.'})] : []), chips, list);
   show(view);
 }
 // Typing replaces the current search instead of adding a Back step for every letter.
@@ -254,7 +254,7 @@ page.addEventListener('load', () => {
 
 Promise.all([get('/api/nav'), get('/api/classes'), settings()]).then(([nav, classes, chosen]) => {
   SETTINGS = chosen;
-  NAV = nav;
+  NAV = nav.map(g => ({...g, items: g.items.filter(i => pageShown(chosen, i.url))})).filter(g => g.items.length);
   CLASSES = classes;
   builder.setup(maker, classes);
   const first = asked();

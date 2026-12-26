@@ -188,3 +188,14 @@ test('the site can hide all guide builds, a group or a single one', () => {
 test('settings that cannot be read hide the guide builds', () => {
   for (const s of [null, undefined, {}, {hideGuideBuilds: 'yes'}]) assert.ok(!L.guideShown(s, 'beam-epic'));
 });
+test('the site can hide the damage guides or single pages', () => {
+  const shown = (hideGuidePages, url) => L.pageShown({hideGuidePages}, url), beam = '/pages/max-damage.html#beam', spell = '/pages/max-spell.html', commands = '/pages/commands.html';
+  assert.ok(shown(false, beam) && shown(undefined, beam), 'shown unless the settings say otherwise');
+  assert.ok(!shown(true, beam) && !shown(true, spell));
+  for (const url of [commands, '/pages/all-builds.html#builds/kensei', '/builder', 'home', '/codex/index.html#all', '/api/table/beams']) assert.ok(shown(true, url), url);
+  assert.ok(!shown(['Max-Spell '], spell) && shown(['max-spell'], beam));
+  assert.ok(!shown(['commands'], commands));
+});
+test('settings that cannot be read hide the damage guides only', () => {
+  for (const s of [null, undefined, {hideGuidePages: 'yes'}]) assert.ok(!L.pageShown(s, '/pages/max-spell.html') && L.pageShown(s, '/pages/commands.html'));
+});

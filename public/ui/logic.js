@@ -173,3 +173,11 @@ export function guideShown(settings, id) {
   if (hide === false) return true;
   return Array.isArray(hide) && !hide.some(h => { const name = String(h).trim().toLowerCase(); return id === name || id.startsWith(name + '-'); });
 }
+
+const GUIDES = ['max-damage', 'max-spell'];
+/** Whether the site's settings let a page be seen. `hideGuidePages` is true for both damage guides, or a list of page names. */
+export function pageShown(settings, url) {
+  const name = url.match(/^\/pages\/([\w-]+)\.html/)?.[1], hide = settings ? settings.hideGuidePages ?? false : true;
+  if (!name || hide === false) return true;
+  return !(Array.isArray(hide) ? hide.map(h => String(h).trim().toLowerCase()) : GUIDES).includes(name);
+}
