@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superior class codex (Copy)</title>
+<meta name="claude:search" content="A class codex for the Minecraft modpack SUPERIOR - RPG. Pick any of 25 classes from the roster, see its skill tree drawn as a constellation in its own color, and read Overview, Mechanics and Skills tabs. A Combos view links two classes by the effects they share. Dark fantasy look; a build planner and class guide.">
+<style>
+:root{color-scheme:dark;--c:#53cda6;--ink:#efe9e2;--mut:#ada3a5;--dk:#141014;--bg:color-mix(in oklab,var(--c) 7%,#110e12);--p:color-mix(in oklab,var(--c) 10%,#1a161b);--p2:color-mix(in oklab,var(--c) 17%,#231d24);--ln:color-mix(in oklab,var(--c) 26%,#332c35);--hi:color-mix(in oklab,var(--c) 72%,#fff)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Grenze,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0 0 10px;max-width:68ch}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>/* app theme: one look for every embedded page */
+@font-face{font-family:Inter;src:url(/font/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+html:root{color-scheme:light dark;--bg:#fff;--ink:#1d1d1f;--fg:var(--ink);--mut:#6b6b70;--dim:var(--mut);--line:#dcdce1;--ln:var(--line);
+ --card:#f5f5f7;--pan:var(--card);--p:var(--card);--p2:#e8e8ed;--slot:#e8e8ed;--hi:var(--line);--lo:#ececf0;--ac:#0070b5;--acc:var(--ac);--key:#6cc4ff;--on-key:#04263b;--tint:#e1f2fe;--hue:58%;scrollbar-color:#c4c4ca transparent}
+@media(prefers-color-scheme:dark){html:root{--bg:#161618;--ink:#f5f5f7;--mut:#a4a4aa;--line:#37373c;--card:#212124;--p2:#2d2d31;--slot:#2d2d31;--lo:#101012;--ac:#7cc8ff;--tint:#17344a;--hue:100%;scrollbar-color:#4c4c52 transparent}}
+html body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+html body :is(h1,h2,h3,h4){font-family:inherit;font-weight:650;letter-spacing:-.018em}
+html body :not(code,pre,code *,pre *),html body ::before{font-family:inherit!important}
+html body h1{font-size:clamp(30px,4.5vw,42px);line-height:1.1;letter-spacing:-.025em}
+html body h2{border:0;font-size:25px;line-height:1.2}
+html body :is(button,select,input){font:inherit;font-size:15px;border:1px solid transparent;border-radius:10px;background:var(--p2);color:var(--ink)}
+html body button{border-radius:20px}
+html body :is(select,input){background:var(--card);border-color:var(--line)}
+html body button:hover{background:var(--line)}
+html body :is(button[aria-pressed=true],button[aria-selected=true],button.ok){background:var(--key);color:var(--on-key);border-color:transparent}
+html body :focus-visible{outline:3px solid var(--key);outline-offset:2px}
+html body :is(table,.card){background:none}
+html body :is(th,td){border:0;border-bottom:1px solid var(--line);padding:11px 16px 11px 0}
+html body th{color:var(--mut);font-weight:500;font-size:14px;background:none}
+html body code{background:var(--card);border:0;border-radius:6px;padding:2px 6px;color:inherit}
+html body pre{background:var(--card);border:0;border-radius:14px;padding:16px 18px;overflow-x:auto}html body pre code{background:none;padding:0}
+html body .note{border:0;border-radius:14px;background:var(--tint);padding:14px 18px}
+html body a{color:var(--ac);text-underline-offset:3px;text-decoration-thickness:1px}
+html body td[data-guide]{white-space:nowrap}
+/* builds page: the app's own tabs replace its header */
+header.top{display:none}
+.hero,.it,details,.wrap,.c,.tot span,dialog,.s{border-radius:14px}
+html body :is(.it,.pick button){border-radius:14px;border:0}html body .it{background:var(--card)}html body button.it:hover{background:var(--p2)}
+html body :is(.s,.hero,.bar,.c){border:0}html body .s{border-radius:12px}html body dialog{border:1px solid var(--line);background:var(--bg)}
+.bar,.bar i{border-radius:6px}
+/* codex: the app's tabs replace its title and links */
+.rail header h1,.rail .nav{display:none}
+.rail header{padding-top:12px}
+.hero h2{font-size:clamp(30px,4vw,44px)}
+.app .hero{border-radius:0}
+body>main#m{padding-top:28px}
+@media(max-width:600px){html body :is(input,select){font-size:16px}html body .pick button{font-size:11.5px;overflow-wrap:normal;letter-spacing:-.01em}html body h2{font-size:22px}html body :is(th,td){padding:9px 12px 9px 0;font-size:14px}}
+</style></head><body>
+<style>
+.app{display:grid;grid-template-columns:282px minmax(0,1fr);min-height:100%}
+.rail{background:var(--p);border-right:1px solid var(--ln);position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.rail header{padding:16px 16px 10px}.rail h1{font-size:27px}
+.nav{display:flex;gap:6px;margin-top:10px}
+.nav a{flex:1 1 auto;white-space:nowrap;text-align:center;padding:9px 6px;background:var(--p2);color:var(--ink);text-decoration:none;border-radius:6px;font-weight:500}
+.nav a[aria-current=page]{background:var(--c);color:var(--dk);font-weight:700}
+#q{width:100%;margin-top:10px;padding:9px 12px;font-size:16px;background:var(--bg);border:1px solid var(--ln);border-radius:6px}
+#list{overflow:auto;padding:0 8px 20px;flex:1}
+.grp{color:var(--mut);font-size:15px;padding:12px 8px 4px}
+.cl{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:5px 8px;border-radius:7px;color:inherit;text-decoration:none;min-height:46px}
+.cl:hover{background:var(--p2)}.cl[aria-current=page]{background:var(--k);color:var(--dk)}
+.cl b{font:600 19px/1.1 Grenze,serif;display:block}.cl small{color:var(--mut);font-size:14px;line-height:1.2;display:block}.cl[aria-current=page] small{color:#141014cc}
+.cl svg{width:32px;height:32px;color:var(--k)}.cl[aria-current=page] svg{color:var(--dk)}
+.cl i{font-style:normal;color:var(--k);font-size:18px}.cl[aria-current=page] i{color:var(--dk)}
+main{min-width:0;padding-bottom:60px}
+@media(max-width:820px){.app{display:block}.rail{position:static;height:auto;border:0}.rail h1{font-size:25px}#list{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 12px}.grp{display:none}.cl{flex:none;grid-template-columns:26px auto;padding:4px 12px 4px 8px;background:var(--p2)}.cl svg{width:24px;height:24px}.cl small,.cl i{display:none}}
+</style>
+<div class="app">
+<aside class="rail"><header><h1>Superior class codex</h1>
+<nav class="nav"><a href="#all" data-v="all">All classes</a><a href="#combos" data-v="combos">Combos</a><a href="#builds" data-v="builds">Builds</a></nav>
+<label class="sr" for="q">Search classes and skills</label><input id="q" type="search" placeholder="Search classes, skills, effects"></header>
+<nav id="list" aria-label="Classes"></nav></aside>
+<main id="m"><p id="wait" style="padding:40px 28px">Loading 25 classes…</p></main></div>
+<style>
+.hero{background:var(--c);color:var(--dk);position:relative;overflow:hidden;padding:26px clamp(16px,3.4vw,44px) 22px}
+.hero h2{font-size:clamp(38px,6vw,64px);font-weight:700}
+.hero .sub{font-weight:700;font-size:18px;margin:2px 0 8px}.hero p{font-size:19px;line-height:1.35;max-width:56ch;margin:0;font-weight:500}
+.hero .in{position:relative;z-index:1;padding-right:min(24%,220px)}
+.hero .gl{position:absolute;right:clamp(-20px,1vw,30px);top:50%;width:min(30%,260px);aspect-ratio:1;transform:translateY(-50%);opacity:.9}
+.star{background:#14101422;border:0;border-radius:6px;padding:8px 14px;min-height:44px;margin-top:14px;font-weight:700}.star[aria-pressed=true]{background:var(--dk);color:var(--c)}
+.lock{background:var(--dk);color:var(--ink);padding:10px clamp(16px,3.4vw,44px);font-weight:500}
+.sky{background:color-mix(in oklab,var(--c) 5%,#0b090c);padding:10px 0 8px;border-bottom:1px solid var(--ln)}
+.sky .sc{overflow-x:auto;padding:0 clamp(16px,3.4vw,44px)}.sky svg{display:block;width:100%;min-width:700px;height:auto}
+.sky .cap{padding:0 clamp(16px,3.4vw,44px);color:var(--mut);font-size:16px;min-height:74px}.sky .cap span{display:block;max-width:110ch}.sky .cap b{color:var(--hi)}
+.nd{cursor:pointer}.nd circle{transition:r .15s}.nd:hover .h,.nd:focus .h,.nd.on .h{r:19;fill:#fff}.nd:focus,.nr:focus{outline:none}.nr{cursor:pointer}.sky svg,.sky svg *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.sky svg{touch-action:manipulation}.sky .cap .sk{min-height:36px;padding:0 10px}.sky .sc{-webkit-user-select:none;user-select:none}.nr .r{transition:r .15s}.nr.on .r{fill:#fff;fill-opacity:.75}.nr.at .r{r:10;fill:#fff;fill-opacity:1}
+.tabs{display:flex;gap:4px;padding:0 clamp(16px,3.4vw,44px);background:var(--p);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;padding:13px 16px 9px;font:600 20px/1 Grenze,serif;color:var(--mut)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--c)}
+.pane{padding:24px clamp(16px,3.4vw,44px)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 40px;max-width:1180px}
+@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}}
+h3{font-size:25px;margin:0 0 10px;color:var(--hi)}h3~h3,section+section{margin-top:28px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--ln);font-size:18px}
+.steps li::before{content:counter(s);font:700 24px/34px Grenze,serif;background:var(--c);color:var(--dk);width:34px;height:34px;border-radius:50%;text-align:center}
+.pl{margin:0;padding:0;list-style:none}.pl li{padding:5px 0 5px 24px;position:relative}.pl li::before{position:absolute;left:2px;font-weight:700;color:var(--hi);content:"+"}.pl.w li::before{content:"!";left:5px;color:#ffb199}
+.pros{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 28px}h4{font-size:19px;margin:0 0 4px}
+.bar{display:grid;grid-template-columns:108px 1fr;gap:10px;align-items:center;padding:4px 0}.bar span:last-child{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.bar i{height:12px;background:var(--p2);border-radius:2px}.bar i.o{background:var(--c)}
+.note{color:var(--mut);font-size:15px;margin-top:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.bt{background:var(--p2);border:1px solid var(--ln);border-radius:7px;padding:8px 13px;min-height:44px;text-align:left}.bt:hover{border-color:var(--c)}
+.pr{display:grid;grid-template-columns:42px 1fr;gap:12px;width:100%;text-align:left;background:var(--p);border:0;border-top:1px solid var(--ln);padding:12px 10px 12px 6px;line-height:1.35}.pr:hover{background:var(--p2)}.pr svg{width:40px;height:40px;color:var(--k)}.pr b{font:600 20px/1.1 Grenze,serif;color:var(--k);display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{background:var(--p2);border-radius:5px;padding:2px 10px;font-size:15px}
+.tq{border-top:1px solid var(--ln);padding:12px 0}.tq p{margin:4px 0 0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--ln)}th{color:var(--mut);font-weight:500;border:0;padding-bottom:4px}td b{color:var(--hi)}
+.fx{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--ln)}.fx b{font:600 19px/1.2 Grenze,serif}.fx small{display:block;color:var(--mut);font-size:14px}
+.sk{background:none;border:0;padding:0;color:var(--hi);text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:3px;text-align:left}.sk:hover{text-decoration-color:var(--c)}
+@media(max-width:600px){.fx{grid-template-columns:1fr}table,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:3px 0}tr{border-top:1px solid var(--ln);padding:10px 0;display:block}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.fl{background:var(--p2);border:1px solid var(--ln);border-radius:7px;padding:7px 14px;min-height:44px}.fl[aria-pressed=true]{background:var(--c);color:var(--dk);font-weight:700;border-color:var(--c)}
+.ab{background:var(--p);border-radius:9px;margin-bottom:10px;scroll-margin-top:70px;border:1px solid transparent;max-width:1060px}.ab.on{border-color:var(--c)}
+.ab summary{list-style:none;cursor:pointer;padding:13px 16px;display:grid;grid-template-columns:38px 1fr;gap:12px}.ab summary::-webkit-details-marker{display:none}
+.ab .no{font:700 18px/36px Grenze,serif;width:36px;height:36px;border-radius:50%;text-align:center;border:2px solid var(--c);color:var(--hi)}.ab[open] .no{background:var(--c);color:var(--dk)}
+.ab h4{font-size:22px;display:inline;margin-right:8px}.ab .k{font-size:14px;color:var(--mut);white-space:nowrap;margin-right:10px}.ab .k.Active,.ab .k.Companion{color:var(--hi);font-weight:700}
+.ab .d{margin:4px 0 0;max-width:76ch}.ab .d span{display:block}
+.ab .bd{padding:0 16px 16px 66px;display:grid;gap:16px}@media(max-width:600px){.ab .bd{padding-left:16px}}
+.rk{display:grid;grid-template-columns:76px 1fr;gap:3px 12px}.rk dt{color:var(--mut)}.rk dd{margin:0}
+.pk{border-left:0;padding:8px 12px;background:var(--p2);border-radius:7px;margin-top:6px}.pk b{color:var(--hi)}.pk em{font-style:normal;color:var(--mut);font-size:15px;float:right;margin-left:10px}.pk div{color:var(--mut);font-size:16px}
+.gt{background:none;border:0;padding:0;font:inherit;color:inherit;border-bottom:1px dotted var(--hi);cursor:help}
+#pop{position:fixed;z-index:20;max-width:min(350px,calc(100vw - 24px));background:var(--dk);border:1px solid var(--c);border-radius:8px;padding:11px 14px;box-shadow:0 8px 30px #000a;font-size:16px;line-height:1.4}#pop b{font:600 19px Grenze,serif;color:var(--hi)}#pop small{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}
+.cd{background:var(--p);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none;display:flex;flex-direction:column}.cd:hover{background:var(--p2)}
+.cd .t{background:var(--k);color:var(--dk);padding:10px 14px;display:grid;grid-template-columns:1fr 46px;align-items:center}.cd .t svg{width:46px;height:46px}.cd .t b{font:700 25px/1 Grenze,serif}.cd .t small{display:block;font-size:15px;font-weight:700}
+.cd p{padding:10px 14px 0;margin:0;line-height:1.35;flex:1}.cd .m{padding:8px 14px 12px;color:var(--mut);font-size:15px}
+.cd.off .t{background:color-mix(in oklab,var(--k) 38%,#29242b);color:var(--ink)}
+.head{padding:28px clamp(16px,3.4vw,44px) 0}.head h2{font-size:clamp(34px,5vw,48px);margin-bottom:8px}
+.pick{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;max-width:900px}.pick>div{background:var(--k);color:var(--dk);border-radius:10px;padding:14px}.pick select{width:100%;font:700 24px Grenze,serif;background:#14101422;border:0;border-radius:6px;padding:8px;min-height:48px}.pick option{background:#1a161b;color:#efe9e2}.pick svg{width:64px;height:64px;display:block;margin:0 auto 6px}
+.pick>button{background:none;border:0;font-size:30px;min-width:44px}
+.lk{border-top:1px solid var(--ln);padding:12px 0;display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:4px 18px}.lk>b{font:600 20px/1.2 Grenze,serif;color:var(--hi)}@media(max-width:600px){.lk{grid-template-columns:1fr}}
+.rank{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.rank button{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;background:var(--p);border:0;border-radius:7px;padding:7px 10px;text-align:left;min-height:46px}.rank button:hover{background:var(--p2)}.rank svg{width:28px;height:28px;color:var(--k)}.bd2{border-top:3px solid var(--k);padding:18px 0 30px;max-width:1180px;scroll-margin-top:10px}.bd2 h3{font-size:30px;margin:0;color:var(--ink)}.bd2 .who{color:var(--k);font-weight:700;font-size:18px;margin:2px 0 10px}.bd2 .two{gap:20px 40px}.pt{border-top:1px solid var(--ln);padding:10px 0}.pt h4{display:flex;justify-content:space-between;gap:12px}.pt p{margin:4px 0}.pt em{font-style:normal;color:var(--mut)}
+.rank [aria-current=true]{outline:2px solid var(--k)}.rank em{font-style:normal;color:var(--mut)}
+</style>
+<div id="pop" hidden role="tooltip"></div>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let C=[],G={},RX=null,tab='overview',flt=new Set(),kind='All',sel=null;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('sup-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('sup-'+k,JSON.stringify(v))}catch{}};
+let stars=new Set(get('stars',[])),duo=get('duo',['conjurer','plague_doctor']);
+/* weapon silhouettes, drawn upright in a 100 box and tilted */
+const W={
+katana:'<path d="M47 6q9 26 5 60h-7Q48 34 47 6z"/><rect x="38" y="66" width="22" height="4"/><rect x="45" y="70" width="8" height="25" rx="2"/>',
+crossbow:'<path d="M8 38Q50 0 92 38l-4 5Q50 14 12 43z"/><path d="M10 40l40 18 40-18-40 12z"/><rect x="45" y="14" width="10" height="74" rx="2"/><rect x="55" y="66" width="12" height="7"/>',
+dirk:'<path d="M50 8l8 16v36H42V24z"/><rect x="32" y="60" width="36" height="6" rx="2"/><rect x="45" y="66" width="10" height="20"/><circle cx="50" cy="90" r="7"/>',
+trident:'<path d="M50 2l7 14-4 2v77h-6V18l-4-2z"/><path d="M28 8l6 12-3 1q0 19 19 19t19-19l-3-1 6-12 5 13-4 1q0 26-23 26T27 22l-4-1z"/>',
+bow:'<path d="M34 4q52 46 0 92l-4-3q40-43 0-86z"/><path d="M32 6l2 0v88h-2z"/><path d="M12 48h60v-6l16 8-16 8v-6H12z"/>',
+shotgun:'<rect x="40" y="4" width="8" height="58"/><rect x="50" y="4" width="8" height="58"/><rect x="37" y="36" width="24" height="17" rx="3"/><path d="M40 60h18l6 34H46z"/>',
+halberd:'<rect x="47" y="16" width="6" height="82"/><path d="M50 0l7 18H43z"/><path d="M55 20q24-6 28 14-4 16-28 12z"/><path d="M45 26L26 33l19 7z"/>',
+greathammer:'<rect x="46" y="30" width="8" height="66"/><path d="M18 8h64l6 7v22l-6 7H18l-6-7V15z"/>',
+axe:'<rect x="46" y="8" width="8" height="88" rx="2"/><path d="M54 12q30-6 34 24-14 14-34 8z"/><path d="M46 16L30 26l16 10z"/>',
+sickle:'<path d="M44 58Q14 22 60 6q32 6 30 34Q76 18 58 22 40 32 54 58z"/><rect x="44" y="58" width="10" height="36" rx="3"/>',
+conductor:'<rect x="46" y="38" width="8" height="58" rx="2"/><path d="M50 2l12 17-12 17-12-17z"/><path d="M26 16q2 30 24 30t24-30l6 2q-3 36-30 36T20 18z"/>',
+scythe:'<path d="M60 14L30 98l-6-2L54 12z"/><path d="M64 8Q14 0 4 46 26 20 60 24z"/>',
+katar:'<path d="M50 2l13 26-5 34H42l-5-34z"/><rect x="28" y="60" width="7" height="36"/><rect x="65" y="60" width="7" height="36"/><rect x="28" y="60" width="44" height="7"/><rect x="34" y="76" width="32" height="7"/>',
+whip:'<path d="M24 94l8-26 9 3-8 26z"/><path d="M36 70Q30 20 62 16q30 2 24 32-8 22-28 14-14-10-2-22 12-6 14 6-8-4-9 2 0 8 9 6 10-6 8-18-6-12-20-8Q42 36 42 70z"/>',
+knuckles:'<path d="M12 34q0-14 11-14 6 0 9 5 4-5 10-5 5 0 8 5 4-5 9-5 6 0 9 5 4-5 10-5 11 0 11 14v14q0 8-8 8l-6 22H26l-6-22q-8 0-8-8z"/><g fill="var(--h)"><circle cx="24" cy="38" r="6"/><circle cx="41" cy="38" r="6"/><circle cx="59" cy="38" r="6"/><circle cx="76" cy="38" r="6"/></g>',
+quarterstaff:'<rect x="46" y="2" width="8" height="96" rx="4"/><rect x="43" y="8" width="14" height="12" rx="2"/><rect x="43" y="80" width="14" height="12" rx="2"/><rect x="44" y="42" width="12" height="16"/>',
+flintlock:'<path d="M8 28h62l10 8q14 12 10 44l-14 2q0-26-12-32H8z"/><path d="M52 50q0 14 12 12v4q-18 2-18-16z"/><path d="M56 28l8-13 7 4-6 9z"/>',
+revolver:'<path d="M6 26h62v-6h8v8q12 8 8 20l6 34-17 3-9-32H48v-8H6z"/><rect x="44" y="23" width="20" height="24" rx="4"/><path d="M50 52q0 14 13 12v4q-19 2-19-16z"/>',
+chainblade:'<path d="M50 2q18 14 8 40H42Q46 20 50 2z"/><rect x="36" y="42" width="28" height="5"/><path fill="none" stroke="currentColor" stroke-width="6" d="M50 47v10"/><g fill="none" stroke="currentColor" stroke-width="5"><ellipse cx="50" cy="62" rx="6" ry="8"/><ellipse cx="55" cy="75" rx="6" ry="8"/><ellipse cx="64" cy="87" rx="8" ry="6"/></g>',
+claws:'<path d="M22 60Q10 26 22 4q2 28 14 54z"/><path d="M43 56Q38 22 50 0q4 26 7 56z"/><path d="M64 58Q74 30 82 6q10 26-4 56z"/><path d="M18 60h64v16q0 18-32 20-32-2-32-20z"/>',
+dagger:'<path d="M50 4l9 14-3 40H44l-3-40z"/><path d="M26 56q24 10 48 0v8q-24 8-48 0z"/><rect x="45" y="66" width="10" height="28" rx="4"/>',
+shuriken:'<path d="M50 2l11 33 37 15-33 11-15 37-11-33L2 50l33-11z"/><circle cx="50" cy="50" r="9" fill="var(--h)"/>',
+runicblade:'<path d="M50 2l10 14v48H40V16z"/><g fill="var(--h)"><path d="M50 16l4 6-4 6-4-6zM50 32l4 6-4 6-4-6zM50 48l4 6-4 6-4-6z"/></g><path d="M24 62h52l-6 8H30z"/><rect x="45" y="70" width="10" height="20"/><path d="M50 86l7 6-7 7-7-7z"/>',
+greatsword:'<path d="M50 0l11 12v54H39V12z"/><rect x="20" y="66" width="60" height="7" rx="2"/><rect x="45" y="73" width="10" height="19"/><circle cx="50" cy="94" r="6"/>'};
+const WM={kensei:'katana',mercenary:'crossbow',shaman:'dirk',stormborn:'trident',nomad:'bow',plague_doctor:'shotgun',guardian:'halberd',juggernaut:'greathammer',berserker:'axe',bloodripper:'sickle',battlemage:'conductor',conjurer:'scythe',disciple:'katar',soulbinder:'whip',warmonger:'knuckles',monk:'quarterstaff',pirate:'flintlock',gunslinger:'revolver',reaper:'chainblade',vampire:'claws',runeweaver:'conductor',trickster:'dagger',shinobi:'shuriken',spellblade:'runicblade',paladin:'greatsword'};
+const flat=new Set(['flintlock','revolver','knuckles','shuriken','claws','scythe']);
+const gl=(c,h='var(--bg)',cls='')=>`<svg class="${cls}" viewBox="0 0 100 100" fill="currentColor" style="--h:${h}" aria-hidden="true"><g ${flat.has(WM[c.id])?'':'transform="rotate(38 50 50) translate(6 6) scale(.88)"'}>${W[WM[c.id]]}</g></svg>`;
+const by=id=>C.find(c=>c.id===id),byN=n=>C.find(c=>c.n===n);
+const stTxt={preview:'Supporters only',testing:'Hidden, in testing'};
+const tx=s=>{let o='',i=0;for(const m of s.matchAll(RX)){o+=E(s.slice(i,m.index))+`<button class="gt" type="button" data-g="${E(m[0])}">${E(m[0])}</button>`;i=m.index+m[0].length}return o+E(s.slice(i))};
+const hay=c=>c._h??=[c.n,c.role,c.w,...c.b,...c.tags,c.pitch,...c.ab.flatMap(a=>[a.n,...a.d,...(a.pk||[]).map(p=>p[1]+' '+p[2]),...(a.ch||[]).flatMap(x=>x[2])])].join(' ').toLowerCase();
+const match=c=>{const q=$('#q').value.trim().toLowerCase();return (!q||hay(c).includes(q))&&[...flt].every(t=>t==='Shortlist'?stars.has(c.id):t==='Playable now'?c.st==='released':c.tags.includes(t))};
+function list(cur){
+ const row=c=>`<a class="cl" href="#${c.id}" style="--k:${c.col}" ${cur===c.id?'aria-current="page"':''}>${gl(c,'var(--p)')}<span><b>${E(c.n)}</b><small>${E(c.role)}</small></span><i>${stars.has(c.id)?'★':''}</i></a>`;
+ const v=C.filter(match),a=v.filter(c=>c.st==='released'),b=v.filter(c=>c.st!=='released');
+ $('#list').innerHTML=(a.length?`<div class="grp">Playable now, ${a.length}</div>`+a.map(row).join(''):'')+(b.length?`<div class="grp">Not open to everyone, ${b.length}</div>`+b.map(row).join(''):'')||'<div class="grp" style="display:block">No class matches that.</div>';
+}
+function theme(col){document.documentElement.style.setProperty('--c',col)}
+/* ---------- all classes */
+function all(){
+ theme('#d8c7a3');const T=['Playable now','Shortlist','Melee','Ranged','Magic','Summoner','Companion','Tank','Support','Stealth','Mobile','Affliction','Control'];
+ const v=C.filter(match).sort((a,b)=>(a.st!=='released')-(b.st!=='released'));
+ $('#m').innerHTML=`<div class="head"><h2>Pick a path</h2><p>Your first class is free. A second costs 5 Class Skill Points and needs Power 1, which takes 4 different bosses. Each one after costs 10 points and more Power. Star the ones you like to build a shortlist.</p></div>
+ <div class="pane"><div class="ctl" role="group" aria-label="Filter">${T.map(t=>`<button class="fl" data-f="${t}" aria-pressed="${flt.has(t)}">${t==='Shortlist'?'★ Shortlist':t}</button>`).join('')}</div>
+ <div class="grid">${v.map(c=>`<a class="cd ${c.st==='released'?'':'off'}" href="#${c.id}" style="--k:${c.col}"><span class="t"><span><b>${E(c.n)}</b><small>${E(c.role)}</small></span>${gl(c,c.col)}</span><p>${E(c.pitch)}</p><span class="m">${E(c.w)} · ${c.tags.map(E).join(', ')}${c.st==='released'?'':'<br>'+stTxt[c.st]}${stars.has(c.id)?' · ★':''}</span></a>`).join('')||'<p>No class matches those filters.</p>'}</div></div>`;
+}
+/* ---------- class page */
+function tree(c){
+ const P=c.tr.p,w=Math.max(...P.map(p=>p[0])),h=Math.max(...P.map(p=>p[1]));
+ return `<svg viewBox="-26 -26 ${w+52} ${h+52}" role="group" aria-label="${E(c.n)} skill tree"><g stroke="${c.col}" stroke-opacity=".38" stroke-width="2">${c.tr.l.map(([a,b])=>`<path d="M${P[a][0]} ${P[a][1]}L${P[b][0]} ${P[b][1]}"/>`).join('')}</g>
+ ${P.map(p=>p[3]>1?`<g class="nr" tabindex="0" role="button" data-a="${p[2]}" data-r="${p[3]}" aria-label="${E(c.ab[p[2]].n)}, rank ${p[3]}"><circle cx="${p[0]}" cy="${p[1]}" r="17" fill="transparent"/><circle class="r" cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${c.col}" fill-opacity=".8"/></g>`:'').join('')}
+ ${P.map(p=>p[2]<0?`<path d="M${p[0]} ${p[1]-20}l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#fff"/>`:p[3]===1?`<g class="nd" tabindex="0" role="button" data-a="${p[2]}" aria-label="${E(c.ab[p[2]].n)}"><circle cx="${p[0]}" cy="${p[1]}" r="24" fill="transparent"/><circle class="h" cx="${p[0]}" cy="${p[1]}" r="15" fill="${c.col}"/><text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#141014" font-family="Alegreya Sans">${p[2]+1}</text></g>`:'').join('')}</svg>`;
+}
+const RN=['Reach','Toughness','Mobility','Allies','Magic','Effort'];
+const skb=(c,n)=>{const i=c.ab.findIndex(a=>a.n===n);return i<0?`${E(n)} (weapon)`:`<button class="sk" data-c="${c.id}" data-s="${i}">${E(n)}</button>`};
+function links(a,b){ /* what a creates that b pays off */
+ const o=[];for(const [k,us] of Object.entries(b.us)){let mk=[];if(k==='Any debuff'){for(const q of['Venom','Bleeding','Ailments','Curses','Slow','Shock','Smoldering','Rend','Wet'])if(a.mk[q])mk.push(...a.mk[q])}else mk=a.mk[k]||[];mk=[...new Set(mk)];if(mk.length)o.push([k,mk,us])}return o}
+const score=(a,b)=>links(a,b).length+links(b,a).length+(a.pairs.some(p=>p[0]===b.n)?1:0)+(b.pairs.some(p=>p[0]===a.n)?1:0);
+function overview(c){return `<div class="two"><div><section><h3>How it plays</h3><ol class="steps">${c.loop.map(l=>`<li><span>${tx(l)}</span></li>`).join('')}</ol></section>
+ <section class="pros"><div><h4>Strengths</h4><ul class="pl">${c.good.map(g=>`<li>${E(g)}</li>`).join('')}</ul></div><div><h4>Watch out for</h4><ul class="pl w">${c.watch.map(g=>`<li>${E(g)}</li>`).join('')}</ul></div></section>
+ <section><h3>Good first skills</h3><div class="btns">${c.first.map(n=>{const i=c.ab.findIndex(a=>a.n===n);return `<button class="bt" data-c="${c.id}" data-s="${i}">${i+1}. ${E(n)}</button>`}).join('')}</div></section></div>
+ <div><section><h3>At a glance</h3>${c.r.map((v,i)=>`<div class="bar" role="img" aria-label="${RN[i]} ${v} of 5"><span>${RN[i]}</span><span>${[1,2,3,4,5].map(k=>`<i class="${k<=v?'o':''}"></i>`).join('')}</span></div>`).join('')}<p class="note">My reading of the skill text, not measured in play. Reach runs from melee to long range; Effort is how much there is to manage.</p></section>
+ <section><h4>Pick it if</h4><p>${E(c.pick)}</p><div class="tags">${c.b.map(b=>`<span class="tag">${E(b)}</span>`).join('')}</div></section>
+ <section><h3>Pairs well with</h3>${c.pairs.map(([n,w])=>{const o=byN(n);return `<button class="pr" data-duo="${c.id},${o.id}" style="--k:${o.col}">${gl(o)}<span><b>${E(n)}</b>${E(w)}</span></button>`}).join('')}</section></div></div>`}
+const XP=l=>{let t=0;for(let i=0;i<l;i++)t+=300+100*i;return t.toLocaleString('en-US')};
+function mech(c){
+ const sec=(t,f)=>{const r=Object.entries(c.g).filter(([n])=>f(G[n].t)).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));return r.length?`<section><h3>${t}</h3>${r.map(([n,u])=>`<div class="fx"><div><b>${E(n)}</b></div><div>${E(G[n].d.replace(/\s*▸\s*/g,' · ').replace(/^ · /,''))}<small>Used by ${u.map(i=>skb(c,c.ab[i].n)).join(', ')}</small></div></div>`).join('')}</section>`:''};
+ const wp=c.ab.filter(a=>a.w).length;
+ const lk=(o,h,no)=>`<div><h4>${h}</h4>${Object.entries(o).map(([k,v])=>`<div class="lk"><b>${k}</b><span>${v.map(n=>skb(c,n)).join(', ')}</span></div>`).join('')||`<p>${no}</p>`}</div>`;
+ return `<div style="max-width:1060px"><section><h3>${E(c.w)}</h3><p>${wp} of ${c.ab.length} skills mention this class's weapon or its technique. The other ${c.ab.length-wp} don't name it, so they are the likeliest to keep working beside another class's weapon.</p>
+ ${c.tech.map(([n,d])=>`<div class="tq"><h4>${E(n)}</h4><p>${tx(d)}</p></div>`).join('')||'<p>I found no special weapon technique for this one in the pack files. It relies on ordinary attacks plus the skills below.</p>'}</section>
+ <section><h3>Weapon Mastery</h3><p>Pick one per tier. Levels come from hits and kills with the weapon in hand; target dummies give nothing.</p><table><thead><tr><th>Weapon level</th><th>Choose this</th><th>or this</th></tr></thead><tbody>${c.mas.map(([l,a,b])=>`<tr><td style="white-space:nowrap">Level ${l}<br><span style="color:var(--mut)">${XP(l)} XP</span></td>${[a,b].map(x=>{const i=x.indexOf(': ');return `<td><b>${E(x.slice(0,i))}</b><br>${tx(x.slice(i+2))}</td>`}).join('')}</tr>`).join('')}</tbody></table></section>
+ <section><h3>What it creates and what it wants</h3><div class="pros">${lk(c.mk,'Creates','Nothing other classes key off.')}${lk(c.us,'Pays off','No skill here needs a particular effect on the enemy, so any partner works.')}</div><p style="margin-top:12px"><a class="sk" href="#combos" data-go="${c.id}">See which classes link up with these</a></p></section>
+ ${sec('Effects',t=>t==='Effect')}${sec('Spells it triggers',t=>t==='Spell')}${sec('Terms and resources',t=>t==='Term')}</div>`}
+const COST=[1,2,3,3,3];
+function ab(c,a,i){
+ const rows=l=>`<dl class="rk">${l.map(x=>{const m=x.match(/^r(\d)(?: \(any option\))?: (.*)$/);return m?`<dt>Rank ${m[1]}</dt><dd>${tx(m[2])}</dd>`:`<dt></dt><dd>${tx(x)}</dd>`}).join('')}</dl>`;
+ const seen=new Set(),ch=(a.ch||[]).map(([r,l,o])=>`<div class="pk"><em>Rank ${r}</em><b>Choose${l?' '+E(l):''}</b>: ${o.map(E).join(' or ')}</div>`).join('');
+ return `<details class="ab" id="s${i}" data-i="${i}"><summary><span class="no">${i+1}</span><span><h4>${E(a.n)}</h4> <span class="k ${a.t}">${a.t}</span>${a.w?`<span class="k">Uses ${E(c.w.split(' or ')[0])}</span>`:''}${a.ch?'<span class="k">Has a choice</span>':''}<span class="d" style="display:block">${a.d.map(x=>`<span>${tx(x.replace(/^▸\s*/,''))}</span>`).join('')||'Depends on the option you choose. Open for details.'}</span></span></summary>
+ <div class="bd">${ch?`<div>${ch}</div>`:''}${a.rk?`<div><h4>Ranks</h4>${rows(a.rk)}</div>`:''}${(a.op||[]).map(o=>`<div><h4>${E(o.o)}</h4>${rows(o.t)}</div>`).join('')}
+ ${a.pk?`<div><h4>Perks</h4>${a.pk.map(([r,n,t])=>{const [f,...u]=t.split('\n');return `<div class="pk"><em>Unlocks at rank ${r||'?'}</em><b>${E(n)}</b><br>${tx(f)}${u.length?`<div>${tx(u.join('\n').replace(/\br(\d):/g,'Rank $1:'))}</div>`:''}</div>`}).join('')}</div>`:''}
+ <div class="note">${a.r>1?`Costs ${COST.slice(0,a.r).join(', ')} Class Skill Points by rank, ${COST.slice(0,a.r).reduce((x,y)=>x+y)} in total.`:''}</div></div></details>`}
+function skills(c){const ks=['All','Active','Companion','Passive','No weapon needed'];return `<div class="ctl">${ks.map(k=>`<button class="fl" data-k="${k}" aria-pressed="${k===kind}">${k}</button>`).join('')}<button class="fl" id="ex" style="margin-left:auto">Open all</button></div><div id="abs">${c.ab.map((a,i)=>[a,i]).filter(([a])=>kind==='All'||a.t===kind||(kind==='No weapon needed'&&!a.w)).map(([a,i])=>ab(c,a,i)).join('')||'<p>No skills of that kind in this class.</p>'}</div>`}
+let cur=null,pin=null;
+function cls(c){
+ cur=c;pin=null;theme(c.col);
+ $('#m').innerHTML=`<header class="hero"><div class="in"><h2>${E(c.n)}</h2><div class="sub">${E(c.role)} · ${E(c.w)}</div><p>${E(c.pitch)}</p><button class="star" id="st" aria-pressed="${stars.has(c.id)}">${stars.has(c.id)?'★ On your shortlist':'☆ Add to shortlist'}</button></div>${gl(c,c.col,'gl')}</header>
+ ${c.st==='released'?'':`<div class="lock">${c.st==='preview'?'Preview class: the pack only lets linked, active Patreon supporters choose it.':'Testing class: hidden from players in this version.'}</div>`}
+ <div class="sky"><div class="sc">${tree(c)}</div><div class="cap" id="cap" aria-live="polite">Its real skill tree. Numbers are skills, and the small dots after each one are its ranks 2 to 5. ${coarse.matches?'Tap to select, or hold and slide to preview. Double-tap':'Hover to preview, click to select. Double-click'} to open the skill.</div></div>
+ <div class="tabs" role="tablist">${['overview','mechanics','skills'].map(t=>`<button role="tab" data-t="${t}" aria-selected="${t===tab}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div><div class="pane" id="pane"></div>`;
+ pane();
+}
+function pane(){$('#pane').innerHTML={overview,mechanics:mech,skills}[tab](cur);$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab))}
+function openSkill(c,i){tab='skills';kind='All';if(cur!==c||!$('#pane')){go(c.id)}else pane();const d=$('#s'+i);if(d){$$('.ab.on').forEach(x=>x.classList.remove('on'));d.open=true;d.classList.add('on');mark(i,pin&&pin[0]===i?pin[1]:1);d.scrollIntoView({block:'start'})}}
+const COSTS=[1,2,3,3,3];
+function rankText(a,r){ /* everything that changes at one rank */
+ const at=l=>(l||[]).map(x=>x.match(/^r(\d)(?: \(any option\))?: (.*)$/)).filter(m=>m&&+m[1]===r).map(m=>m[2]),o=[];
+ at(a.rk).forEach(t=>o.push(E(t)));
+ (a.op||[]).forEach(p=>at(p.t).forEach(t=>o.push(`${E(p.o)}: ${E(t)}`)));
+ (a.op||[]).forEach(p=>p.t.filter(t=>!/^r\d/.test(t)).forEach(t=>{const s=t.replace(/[^\s\/]+(?:\/[^\s\/]+){4}/g,m=>m.split('/')[r-1]);if(s!==t||r===1)o.push(`${E(p.o)}: ${E(s)}`)}));
+ (a.ch||[]).filter(x=>x[0]===r).forEach(x=>o.push(`<b>Choose${x[1]?' '+E(x[1]):''}</b>: ${x[2].map(E).join(' or ')}`));
+ (a.pk||[]).forEach(([k,n,t])=>{if(k===r)o.push(`<b>New perk, ${E(n)}</b>: ${E(t.split(/\n(?=r\d: )/)[0])}`);
+  else for(const m of t.matchAll(/\br(\d): (.*?)(?=;? r\d: |$)/g))if(+m[1]===r)o.push(`${E(n)}: ${E(m[2].replace(/;$/,''))}`)});
+ return o}
+function mark(i,r=1){
+ $$('.nd').forEach(n=>n.classList.toggle('on',+n.dataset.a===i));$$('.nr').forEach(n=>{const s=+n.dataset.a===i;n.classList.toggle('on',s);n.classList.toggle('at',s&&+n.dataset.r===r)});
+ const a=cur.ab[i];if(!a)return;
+ const L=r>1?rankText(a,r):[...a.d.map(x=>E(x.replace(/^▸\s*/,''))),...rankText(a,1)];
+ $('#cap').innerHTML=`<b>${i+1}. ${E(a.n)}${r>1?`, rank ${r}`:''}</b> (${COSTS[r-1]} point${COSTS[r-1]>1?'s':''})<button class="sk" type="button" data-c="${cur.id}" data-s="${i}">Open skill</button>${(L.length?L:[r>1?'The tooltip gives no figures for this rank.':'Depends on the option you choose.']).map(x=>`<span>${x}</span>`).join('')}`}
+/* ---------- combos */
+function combos(){
+ let [a,b]=duo.map(by);a??=C[0];b??=C[1];theme(a.col);
+ const sel=(k,c)=>`<div style="--k:${c.col}">${gl(c,c.col)}<label class="sr" for="d${k}">${k?'Second':'First'} class</label><select id="d${k}" data-d="${k}">${C.map(x=>`<option value="${x.id}" ${x===c?'selected':''}>${E(x.n)}</option>`).join('')}</select></div>`;
+ const L=(x,y)=>links(x,y).map(([k,m,u])=>`<div class="lk"><b>${k}</b><span>${E(x.n)} creates it with ${m.map(n=>skb(x,n)).join(', ')}.<br>${E(y.n)} pays it off with ${u.map(n=>skb(y,n)).join(', ')}.</span></div>`).join('');
+ const w=[...a.pairs.filter(p=>p[0]===b.n),...b.pairs.filter(p=>p[0]===a.n)].slice(0,1).map(p=>`<p style="font-size:19px">${E(p[1])}</p>`).join(''),l1=L(a,b),l2=L(b,a);
+ const fr=c=>c.ab.filter(x=>!x.w).length,sh=a.tags.filter(t=>b.tags.includes(t)),un=[...new Set([...a.tags,...b.tags])];
+ const R=C.filter(x=>x!==a).map(x=>[x,score(a,x)]).sort((p,q)=>(p[0].st!=='released')-(q[0].st!=='released')||q[1]-p[1]);
+ $('#m').innerHTML=`<div class="head"><h2>Class combos</h2><p>Choose two classes to see how they feed each other: what one puts on enemies, and what the other gets for it.</p></div><div class="pane"><div class="pick">${sel(0,a)}<button id="sw" aria-label="Swap classes" title="Swap">⇄</button>${sel(1,b)}</div>
+ ${[a,b].filter(c=>c.st!=='released').map(c=>`<p style="margin-top:14px"><b>${E(c.n)}</b>: ${stTxt[c.st].toLowerCase()} in this version.</p>`).join('')}
+ <div class="two" style="margin-top:26px"><div>${a===b?'<p>Pick two different classes.</p>':`${w?`<section><h3>Why it works</h3>${w}</section>`:''}
+ <section><h3>How they link</h3>${l1+l2||'<p>No direct effect links found. They can still cover for each other, but neither sets the other up.</p>'}</section>`}</div>
+ <div><section><h3>What to expect</h3><p><b>Weapons:</b> ${a.w===b.w?`both use the ${E(a.w)}, so nothing competes for your hand.`:`${E(a.w)} and ${E(b.w)}. You swing one at a time, so choose a main.`}</p><p>${fr(a)} of ${a.ab.length} ${E(a.n)} skills and ${fr(b)} of ${b.ab.length} ${E(b.n)} skills don't name their weapon.</p><p><b>Covers:</b> ${un.map(E).join(', ')}.${sh.length?` Doubles up on ${sh.map(E).join(' and ')}.`:''}</p><p class="note">Links come from the skill text and haven't been tested in play. Some effects triggered by skills may not count as your own cast or hit.</p></section></div></div>
+ <section style="margin-top:28px"><h3>Partners for ${E(a.n)}</h3><p class="note">The number counts effect links plus my own picks. It shows how much two kits interact, not how strong they are.</p><div class="rank">${R.map(([x,s])=>`<button data-p="${x.id}" style="--k:${x.col}" aria-current="${x===b}">${gl(x)}<span>${E(x.n)}${x.st==='released'?'':' <em>locked</em>'}</span><em>${s}</em></button>`).join('')}</div></section></div>`;
+ put('duo',duo);
+}
+/* ---------- builds: s = [stage, total points, [class, [[skill, rank]], filler count]...] */
+const BD=[
+{t:'Execution chain',a:'bloodripper',b:'berserker',f:'Highest ceiling, best for packs',w:'War Sickle. Crimson Cleave and Reap need it.',
+ why:['Ragnarök executes at 10% Health, plus 3% for each Bleeding stack when you pick Odin at rank 3. At 10 stacks that is 40%.','Every Execution then rolls Rip And Tear, which can execute up to 5 more bleeding mobs within 15 blocks: 75% each, or 100% if they also have Laceration.','Strikes feed the stacks. Sanguine Strikes adds Bleeding on half of Strike hits against lacerated enemies, and Einherjar with Fenrir adds one each time a Strike grants Lesser Haste.'],
+ boss:'Reap deals 5% of a boss\'s Max Health per use, with 5 uses on a 60s cooldown. That is up to 25% per cycle if Condemned stays up.',
+ pick:'Hati rank 3: Fenrir. Einherjar rank 5: Fenrir. Ragnarök rank 3: Odin. Weapon Mastery: Swift Harvest, Keep It Open, Double Harvest.',
+ risk:'Expensive. Rip And Tear is the last skill in its tree, so nothing chains until you finish the core.',
+ s:[['Core',86,['berserker',[['Jörmungandr',3],['Hati',3],['Einherjar',5],['Ragnarök',5]],4],['bloodripper',[['Ripping Flesh',3],['To the Bone',5],['Rip And Tear',5]],11]],['Full',131,['berserker',[['Jörmungandr',5],['Hati',3],['Einherjar',5],['Ragnarök',5]],4],['bloodripper',[['Ripping Flesh',5],['To the Bone',5],['Crimson Cleave',5],['Marked For Death',5],['Reap',5],['Rip And Tear',5]],8]]]},
+{t:'Endless Death Sentence',a:'trickster',b:'shaman',f:'Best value, single target',w:'Dagger. Shaman is a cheap dip here, so skip the Dirk.',
+ why:['Death Sentence skips its cooldown when it consumes Invisibility or True Invisibility. Nightwalker grants True Invisibility every time a Combat Roll or Combat Dash ends.','So the loop is roll or dash, Death Sentence, repeat. Phantasm, which you pass on the way, adds a dash charge.','Between teleports, a rank 5 Dancing Daggers volley has 5 projectiles and each hit has a 75% chance to reset Thousand Knives. If each hit rolls separately, a volley that fully lands almost always resets it.'],
+ boss:'Good on paper. Neither the invisibility loop nor the knife reset needs a kill.',
+ pick:'Weapon Mastery: Deadly Shadows, Unbroken Veil, Shadow Echo. Skip Swift Shadows, since the loop ignores the cooldown.',
+ risk:'Fragile, and you have to keep moving. Knives that miss break the reset.',
+ s:[['Core',40,['shaman',[['Nightwalker',3]],3],['trickster',[['Thousand Knives',3],['Dancing Daggers',3],['Storm of Blades',5]],2]],['Full',82,['shaman',[['Nightwalker',5]],3],['trickster',[['Thousand Knives',5],['Dancing Daggers',5],['Storm of Blades',5],['Shatterflask',5],['Mirage',5]],2]]]},
+{t:'Proc storm',a:'runeweaver',b:'battlemage',f:'Best caster',w:'Runic Conductor for both, so nothing competes for your hand.',
+ why:['One spell hit rolls both trees at once. At rank 5, Battlefever, Carnage, Arcane Might, Elemental Nexus, Living Scripture and Astral Armament add up to 0.65 procs per hit.','Apotheosis gives Elemental Prime V, which is 100% increased trigger chance for Spell abilities. If it covers all six, that becomes 1.3 per hit.','Fast multi-hit spells are still the best fuel, because the rolls are per hit and not per cast. Battlefever, Carnage and Arcane Might each trigger at most once per second, and Living Scripture once every 4 seconds, so very fast spells gain less than these numbers suggest.'],
+ boss:'Good on paper. Haste, charge and Arcane Vulnerability all build on one target.',
+ pick:'Weapon Mastery: Deadly Beam and Searing Focus on the Battlemage side, or Sustained Conduit and Conduit Power on the Runeweaver side.',
+ risk:'Apotheosis is the last Runeweaver skill. Until then the build is a solid caster with few procs.',
+ s:[['Core',61,['battlemage',[['Battlefever',5],['Carnage',5]],3],['runeweaver',[['Elemental Nexus',3],['Living Scripture',5],['Binding Sigil',4]],2]],['Full',114,['battlemage',[['Battlefever',5],['Carnage',5],['Arcane Might',5]],6],['runeweaver',[['Elemental Nexus',5],['Living Scripture',5],['Binding Sigil',4],['Astral Armament',5],['Apotheosis',5]],10]]]},
+{t:'Frost gatling',a:'stormborn',b:'mercenary',f:'Best ranged',w:'Two Repeater Crossbows. No Stormborn skill needs the Trident.',
+ why:['Maelstrom has a 15% chance to freeze on each arrow hit, so rate of fire decides how often it freezes: 10 hits give about an 80% chance.','Homing Shot applies Guided by itself, which turns on Skybinder for 25% increased damage. Jetstream adds 10% against Frozen enemies.','Redline Rounds adds 5% per 10 Heat, so staying hot at 100 Heat would be another 50%.'],
+ boss:'Good if the boss can be frozen. If not, you keep Skybinder and Redline Rounds but lose Jetstream\'s higher bonus.',
+ pick:'Frost on Thunderbind, Maelstrom, Stormfront and Skybinder. Weapon Mastery: Focused Repeater, Ready Homing, Stocked Homing.',
+ risk:'Redline Rounds is the last Mercenary skill, so buy the Stormborn side first.',
+ s:[['Core',45,['mercenary',[['Crossbow Specialist',4]],0],['stormborn',[['Thunderbind',3],['Maelstrom',5],['Jetstream',5]],1]],['Full',90,['mercenary',[['Crossbow Specialist',4],['Redline Rounds',5]],10],['stormborn',[['Thunderbind',3],['Maelstrom',5],['Jetstream',5],['Stormfront',3],['Skybinder',5]],6]]]},
+{t:'Unkillable court',a:'guardian',b:'conjurer',f:'Safest, solo or group',w:'Scythe. Only one Guardian skill needs the Halberd.',
+ why:['Soul Cleave is a Strike, so each enemy it hits has a 15% chance to summon a Dark Servant through Soulless Meat.','Sanctified counts companion kills. Inside a Holy Arcane Font its 50% chance gains 150% increased chance, so every kill heals 10% of Max Health, once per second.','Font of Light makes those Fonts from kills, and Divine Resolve takes 25% off incoming damage inside them.'],
+ boss:'Weakest of the five. Most of the healing needs kills, so it fades when no small enemies are around.',
+ pick:'Weapon Mastery: Quick Grasp, Sweeping Souls, Harvested Time.',
+ risk:'Slower kills than the other four.',
+ s:[['Core',37,['conjurer',[['Soulless Meat',5]],1],['guardian',[['Recursive Light',3],['Sanctified',5]],1]],['Full',102,['conjurer',[['Soulless Meat',5],['Accursed Rebirth',5],['Last Words',5]],5],['guardian',[['Recursive Light',5],['Sanctified',5],['Divine Resolve',5],['Font of Light',5]],8]]]}];
+function builds(){
+ theme('#d8c7a3');
+ $('#m').innerHTML=`<div class="head"><h2>Best builds</h2><p>Five pairs where one class multiplies the other, using only classes that are playable now. Point totals include the 5 points for a second class and every filler skill, because each tree is a line and you can't skip ahead.</p><p class="note">Worked out from the skill text, not tested in play. The order is my judgement.</p></div><div class="pane">${BD.map((x,i)=>{const a=by(x.a),b=by(x.b);return `<section class="bd2" style="--k:${a.col}"><h3>${i+1}. ${E(x.t)}</h3><div class="who">${E(a.n)} + ${E(b.n)} · ${E(x.f)}</div><div class="two"><div><h4>Why it multiplies</h4><ul class="pl">${x.why.map(l=>`<li>${tx(l)}</li>`).join('')}</ul><p style="margin-top:10px"><b>Bosses:</b> ${tx(x.boss)}</p><p><b>Weak spot:</b> ${tx(x.risk)}</p><button class="bt" data-duo="${a.id},${b.id}">See every link between them</button></div><div>${x.s.map(([n,p,...k])=>`<div class="pt"><h4><span>${n}</span><span>${p} points</span></h4>${k.map(([id,sk,fl])=>`<p><b>${E(by(id).n)}:</b> ${sk.map(([s,r])=>`${skb(by(id),s)} ${r}`).join(', ')}${fl?` <em>+ ${fl} filler at rank 1</em>`:''}</p>`).join('')}</div>`).join('')}<div class="pt"><p><b>Weapon:</b> ${tx(x.w)}</p><p><b>Choices:</b> ${tx(x.pick)}</p></div></div></div></section>`}).join('')}</div>`;
+}
+/* ---------- routing and events */
+function route(){const h=location.hash.slice(1)||'all',c=by(h);list(c?.id);$$('.nav a').forEach(a=>a.dataset.v===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));hide();if(c){if(cur!==c||!$('#pane')){cls(c)}}else{cur=null;h==='combos'?combos():h==='builds'?builds():all()}if(route.h!==h)scrollTo(0,0);route.h=h}
+function go(h){if(location.hash.slice(1)===h){cur=null;route()}else{history.pushState(null,'','#'+h);route()}}
+const pop=$('#pop');function hide(){pop.hidden=true}
+function tip(b){const n=b.dataset.g,g=G[n];pop.innerHTML=`<b>${E(n)}</b> <small>${g.t}</small><br>${E(g.d.replace(/\s*▸\s*/g,' · ').replace(/^ · /,''))}`;pop.hidden=false;const r=b.getBoundingClientRect(),p=pop.getBoundingClientRect();pop.style.left=Math.max(12,Math.min(r.left,innerWidth-p.width-12))+'px';pop.style.top=(r.bottom+p.height+10>innerHeight?Math.max(8,r.top-p.height-8):r.bottom+8)+'px'}
+document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let b;
+ if(b=q('.gt')){e.preventDefault();return tip(b)} hide();
+ if(b=q('a[data-go]')){duo=[b.dataset.go,duo.find(x=>x!==b.dataset.go)||'plague_doctor'];return}
+ if(b=q('a[href^="#"]')){e.preventDefault();return go(b.getAttribute('href').slice(1))}
+ if(b=q('[data-s]'))return openSkill(by(b.dataset.c),+b.dataset.s);
+ if(q('.sky svg'))return pick(e.clientX,e.clientY);
+ if(b=q('[data-t]')){tab=b.dataset.t;return pane()}
+ if(b=q('[data-k]')){kind=b.dataset.k;return pane()}
+ if(b=q('[data-f]')){flt.has(b.dataset.f)?flt.delete(b.dataset.f):flt.add(b.dataset.f);list();return all()}
+ if(b=q('[data-duo]')){duo=b.dataset.duo.split(',');return go('combos')}
+ if(b=q('[data-p]')){duo[1]=b.dataset.p;combos();return scrollTo(0,0)}
+ if(q('#sw')){duo.reverse();return combos()}
+ if(q('#ex')){const o=q('#ex').textContent==='Open all';$$('.ab').forEach(d=>d.open=o);q('#ex').textContent=o?'Close all':'Open all';return}
+ if(b=q('#st')){stars.has(cur.id)?stars.delete(cur.id):stars.add(cur.id);put('stars',[...stars]);const y=stars.has(cur.id);b.setAttribute('aria-pressed',y);b.textContent=y?'★ On your shortlist':'☆ Add to shortlist';list(cur.id)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.nd,.nr')){e.preventDefault();const d=e.target.dataset,k=[+d.a,+d.r||1];if(pin&&pin[0]===k[0]&&pin[1]===k[1])openSkill(cur,k[0]);else{pin=k;mark(...k)}}});
+document.addEventListener('mouseover',e=>{const n=e.target.closest?.('.nd,.nr');if(n)mark(+n.dataset.a,+n.dataset.r||1)});
+document.addEventListener('mouseout',e=>{if(pin&&cur&&!coarse.matches&&e.target.closest?.('.nd,.nr'))mark(...pin)});
+document.addEventListener('focusin',e=>{if(e.target.matches?.('.nd,.nr'))mark(+e.target.dataset.a,+e.target.dataset.r||1)});
+document.addEventListener('change',e=>{if(e.target.dataset?.d){duo[+e.target.dataset.d]=e.target.value;combos()}});
+$('#q').addEventListener('input',()=>{list(cur?.id);if(!cur&&(location.hash.slice(1)||'all')==='all')all()});
+/* tree: a click or tap selects, a quick second one opens, a touch hold previews and slides */
+let hold=0,held=false,sx=0,sy=0,last=null,lastT=0;
+const coarse=matchMedia('(hover:none)');
+function near(x,y,max){const s=$('.sky svg');if(!s||!cur)return null;const m=s.getScreenCTM();let b=null,d=max*max;for(const p of cur.tr.p){if(p[2]<0)continue;const q=(m.a*p[0]+m.e-x)**2+(m.d*p[1]+m.f-y)**2;if(q<d){d=q;b=p}}return b}
+const slide=(x,y)=>{const p=near(x,y,34);if(p){pin=[p[2],p[3]];mark(...pin)}};
+document.addEventListener('touchstart',e=>{clearTimeout(hold);held=false;if(e.touches.length>1||!e.target.closest?.('.sky svg'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;hold=setTimeout(()=>{held=true;last=null;slide(sx,sy)},220)},{passive:true});
+document.addEventListener('touchmove',e=>{const t=e.touches[0];if(held){e.preventDefault();slide(t.clientX,t.clientY)}else if(Math.hypot(t.clientX-sx,t.clientY-sy)>9)clearTimeout(hold)},{passive:false});
+document.addEventListener('touchend',e=>{clearTimeout(hold);if(held){e.preventDefault();held=false}},{passive:false});
+document.addEventListener('touchcancel',()=>{clearTimeout(hold);held=false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest?.('.sky svg')&&coarse.matches)e.preventDefault()});
+function pick(x,y){const p=near(x,y,coarse.matches?30:18);if(!p)return;const k=p[2]+'-'+p[3],now=performance.now();if(k===last&&now-lastT<400){last=null;return openSkill(cur,p[2])}last=k;lastT=now;pin=[p[2],p[3]];mark(...pin)}
+addEventListener('hashchange',route);addEventListener('popstate',route);addEventListener('scroll',hide,{passive:true});
+fetch('classes.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{for(const x of d)x.k==='c'?C.push(x):G[x.n]=x;C.sort((a,b)=>a.n.localeCompare(b.n));
+ RX=new RegExp("(?<![\\w'])("+Object.keys(G).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+")(?![\\w'])",'g');route()}).catch(()=>{$('#wait').textContent='The class data did not load. Reload the page to try again.'});
+}
+</script></body></html>
