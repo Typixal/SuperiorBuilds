@@ -184,6 +184,60 @@ class Affix(unittest.TestCase):
         self.assertEqual(x.step_range(3), [3, 3])
 
 
+class MorePassives(unittest.TestCase):
+    """The notables that the build guide's own list lacks."""
+    TREE = "data/superior/skills/traits_mandala_v6/"
+
+    def node(self, title, *tags, text=(), native=None, kind="notable"):
+        tags = ["mandala_tree:warlock", "mandala_kind:" + kind, *tags] + (["mandala_native_spell:" + native] if native else [])
+        return {"title": title, "tags": tags, "description": [{"text": t} for t in text], "iconTexture": "m:none.png",
+                "requirements": [{"costs": {"superior_skills:warlock": 5}}]}
+
+    def run_one(self, name, node, effects=None, names=None, listed=(), extra=()):
+        pack = FakePack((self.TREE + name + ".json", node), *extra)
+        pack.names = names or {}
+        pack.file = lambda path: None
+        got = x.more_passives(pack, {"ks": [["X1", n] for n in listed]}, effects or {})
+        return got[0] if got else None
+
+    def test_a_choice_keeps_its_numbers(self):
+        got = self.run_one("school_lightning_attunement__endpoint__attunement", self.node("§f✧ §7Lightning Attunement",
+            "mandala_choice_option:power|Lightning Spell Power", "mandala_choice_effect:power|8%", "mandala_choice_presentation_attribute:power|irons_spellbooks:lightning_spell_power",
+            text=["{attribute:irons_spellbooks:lightning_spell_power}"]))
+        self.assertEqual((got["name"], got["code"], got["tree"], got["points"]), ("Lightning Attunement", "school_lightning_attunement__endpoint__attunement", "warlock", 5))
+        self.assertEqual(got["choices"], [{"name": "8% Lightning Spell Power", "attr": "Lightning spell power", "op": "%", "v": 0.08}])
+        self.assertEqual(got["text"], "Improves Lightning Spell Power.")
+
+    def test_a_plain_bonus_is_read_from_its_text(self):
+        got = self.run_one("warlock_w01__endpoint__cwn16_construct_memory", self.node("✧ Arcane Mastery", text=["8% increased Spell Power.", "{attribute:irons_spellbooks:spell_power}"]))
+        self.assertEqual((got["code"], got["stats"], got["text"]), ("CWN16", [{"attr": "Spell power", "op": "%", "v": 0.08}], "8% increased Spell Power."))
+
+    def test_a_text_with_a_condition_gives_no_plain_bonus(self):
+        for text in ["8% increased Spell Power while blocking.", "10% increased Jewel drop chance. +5% chance for an extra Jewel."]:
+            got = self.run_one("warlock_w01__endpoint__cwn16_x", self.node("✧ A", text=[text, "{attribute:irons_spellbooks:spell_power}"]))
+            self.assertNotIn("stats", got, text)
+
+    def test_things_without_a_name_go_by_their_id(self):
+        got = self.run_one("a", self.node("✧ A", text=["+4 blocks with {definition:superior_lib:ultimine}. {effect:m:slow|Slowness} for 2s."]))
+        self.assertEqual(got["text"], "+4 blocks with Ultimine. Slowness for 2s.")
+
+    def test_effects_are_found_by_name(self):
+        e = [{"kind": "echo"}]
+        self.assertEqual(self.run_one("w__endpoint__wk02_spell_echo", self.node("✧ Spell Echo", text=["a", "b"]), {"mandala_spell_echo": e})["effects"], e)
+
+    def test_spell_upgrades_take_their_text_from_the_spell(self):
+        spell = {"passive": {"triggers": [{"chance": 0.2}]}, "impacts": [{"action": {"status_effect": {"duration": 2.0}}}]}
+        got = self.run_one("rpg_fire_1", self.node("✧ Hot Impact", native="s:fire_1"), names={"spell.s.fire_1.description": "Has {trigger_chance} chance to {effect:a:stun|stun} for {effect_duration} sec. 10%% more {damage}."},
+                           extra=[("data/s/spell/fire_1.json", spell)])
+        self.assertEqual(got["text"], "Has 20% chance to stun for 2 sec. 10% more X.")
+        self.assertEqual(got["code"], "rpg_fire_1")
+
+    def test_known_nodes_small_nodes_and_sockets_are_left_out(self):
+        self.assertIsNone(self.run_one("a__endpoint__wn31_critical_hex", self.node("✧ Critical Hex"), listed=["Critical Hex"]))
+        for kind in ("minor", "jewel", "start"):
+            self.assertIsNone(self.run_one("a", self.node("A", kind=kind)))
+
+
 class PassiveText(unittest.TestCase):
     def test_increased_is_a_percentage(self):
         self.assertEqual(x.bonus("1% increased Pet Damage."), (0.01, "%"))

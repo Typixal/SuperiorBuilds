@@ -1661,6 +1661,71 @@ def passives(pack, data, effects):
     return {"nodes": known, "small": small}
 
 
+def named_things(text):
+    """`{spell:some:id|Name}` as `Name`, and `{definition:some:id}` as `Id`."""
+    text = re.sub(r"\{[a-z_]+:[^|{}]*\|([^{}]*)\}", r"\1", text)
+    return re.sub(r"\{[a-z_]+:(?:[^{}|]*[:/])?([^{}|:/]+)\}", lambda m: m[1].replace("_", " ").title(), text)
+
+
+def spell_text(text, spell):
+    """A spell upgrade's description, with the numbers of its spell. Numbers the game works out while playing stay `X`."""
+    text = named_things(text).replace("%%", "%")
+    chances = [t["chance"] for t in (spell.get("passive") or {}).get("triggers", []) if "chance" in t]
+    states = [i["action"]["status_effect"] for i in spell.get("impacts", []) if "status_effect" in i.get("action", {})]
+    known = {f"trigger_chance_{n}": f"{c * 100:g}%" for n, c in enumerate(chances, 1)}
+    if chances:
+        known["trigger_chance"] = known["trigger_chance_1"]
+    if states and "duration" in states[0]:
+        known["effect_duration"] = f"{states[0]['duration']:g}"
+    if states and "amplifier_cap" in states[0]:
+        known["effect_amplifier_cap"] = f"{states[0]['amplifier_cap'] + 1:g}"
+    return re.sub(r"\{([a-z_0-9]+)\}", lambda m: known.get(m[1], "X"), text)
+
+
+def more_passives(pack, data, effects):
+    """The notables that the build guide does not list."""
+    listed, taken = {k[1] for k in data["ks"]}, {k[0] for k in data["ks"]}
+    spells = {tuple(re.match(r"data/([^/]+)/spell/(.*)\.json$", n).groups()): d for n, d in pack.read(r"data/[^/]+/spell/.*\.json$")}
+    plain = lambda t: named_things(re.sub("§.", "", t)).replace("♡", "").replace(" .", ".").strip()
+    out = {}
+    for path, d in pack.read(r"data/superior/skills/traits_mandala_v6/.*\.json$"):
+        file, tags = path.split("/")[-1][:-5], d.get("tags", [])
+        name = re.sub(r"^\W+", "", re.sub("§.", "", d["title"]))
+        if "mandala_kind:notable" not in tags or name in listed:
+            continue
+        tagged = lambda key: {t.split(":", 1)[1].split("|")[0]: t.split("|", 1)[1] for t in tags if t.startswith(key + ":")}
+        one = lambda key: next((t.split(":", 1)[1] for t in tags if t.startswith(key + ":")), "")
+        lines = [re.sub("§.", "", part.get("text", "")) for part in d["description"]]
+        attrs = [m[1] for line in lines if (m := re.fullmatch(r"\{attribute:([^|{}]+)\}", line.strip()))]
+        texts = [plain(line) for line in lines if line.strip() and not line.strip().startswith("{attribute:")]
+        named, values, about = tagged("mandala_choice_option"), tagged("mandala_choice_effect"), tagged("mandala_choice_presentation_attribute")
+        # The tree gives most nodes a short code. The others go by their file.
+        code = file.split("__")[-1].split("_")[0].upper()
+        if not re.fullmatch(r"C?[BVRW][NK]\d+", code) or code in taken:
+            code = file
+        taken.add(code)
+        entry = {"code": code, "name": name, "tree": one("mandala_tree"), "points": sum(d["requirements"][0]["costs"].values())}
+        if native := one("mandala_native_spell"):
+            space, ident = native.split(":")
+            texts = [spell_text(pack.names.get(f"spell.{space}.{ident}.description", ""), spells.get((space, ident), {}))]
+        if named and not texts:
+            texts = ["Improves " + ", ".join(named.values()) + "."] if about else ["Choose one: " + ", ".join(named.values()) + "."]
+        entry["text"] = "\n".join(texts)
+        choices = [{"name": f"{values[k]} {named[k]}", "attr": label(about[k]), "v": b[0], "op": b[1]}
+                   for k in named if k in values and k in about and (b := bonus(values[k]))]
+        if choices:
+            entry["choices"] = choices
+        elif len(texts) == 1 and len(attrs) == 1 and (b := bonus(texts[0])) and re.fullmatch(r"(\+[\d.]+%? to|[\d.]+% (increased|reduced)) [A-Z][A-Za-z ]*\.", texts[0]) \
+                and not re.search(r" (while|when|against|per|if|for) ", texts[0]):
+            entry["stats"] = [{"attr": label(attrs[0]), "v": b[0], "op": b[1]}]
+        if e := effects.get("mandala_" + slug(name)) or effects.get(slug(name)):
+            entry["effects"] = e
+        if png := pack.file("assets/{}/{}".format(*d["iconTexture"].split(":"))):
+            entry["icon"] = base64.b64encode(png).decode()
+        out[code] = entry
+    return sorted(out.values(), key=lambda e: (e["tree"], e["name"], e["code"]))
+
+
 def write(name, value):
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, name + ".json"), "w", encoding="utf8", newline="\n") as h:
@@ -1686,6 +1751,11 @@ def main(root):
     write("skills", skills)
     write("mastery", mastery)
     write("passives", passives(pack, data, passive))
+    more = more_passives(pack, data, passive)
+    # Nodes name their picture by number, so that the browser engine can leave the pictures out.
+    pictures = sorted({n["icon"] for n in more if "icon" in n})
+    write("passives_more", [{**n, "icon": pictures.index(n["icon"])} if "icon" in n else n for n in more])
+    write("passives_pictures", pictures)
     read = [s for s in sp["spells"].values() if s["formula"]]
     print(f"{len(p['modules'])} weapon parts, {len(sp['spells'])} spells ({len(read)} with a damage formula), "
           f"{sum(1 for e in skills.values() if e)} of {len(skills)} skills with effects")

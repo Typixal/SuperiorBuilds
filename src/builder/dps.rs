@@ -568,6 +568,7 @@ fn measure(c: &Catalog, b: &Build, s: &Sheet) -> (Report, Rates) {
         r.spells.push(SpellLine { id: sp.id.clone(), name: sp.name.clone(), hit, hits, cast: all * casts_landing, ..Default::default() });
         hits_per_cast.push(hits);
     }
+    let instants: Vec<String> = casts.iter().filter(|c| c.ticks == 0 && !c.beam && c.helpers.is_none()).map(|c| r.spells[c.line].id.clone()).collect();
     // The best use of time first. A spell slower than the weapon is not worth stopping for.
     casts.retain(|c| c.damage > 0.0 && (c.ticks == 0 || c.damage / c.ticks as f64 * 20.0 > landed * rate));
     let worth = |c: &Cast| c.damage / c.ticks.max(1) as f64;
@@ -741,11 +742,17 @@ fn measure(c: &Catalog, b: &Build, s: &Sheet) -> (Report, Rates) {
         add(format!("{} ({})", spell_name(&e.spell), e.from), d * uses, d * uses, detail);
     }
     let minute_casts = r.spells.iter().map(|s| f64::from(s.casts)).sum::<f64>();
+    // Casts and damage of the spells that take no time to cast.
+    let instant = r.spells.iter().zip(&spell_damage).fold((0.0, 0.0), |(casts, all), (line, damage)| {
+        let now = instants.contains(&line.id);
+        if now { (casts + f64::from(line.casts), all + damage) } else { (casts, all) }
+    });
     let mut rates = Rates {
         weapon_hits: all_hits,
         melee: w.kind == "melee",
         spell_hits,
         casts: minute_casts / minute,
+        instants: instant.0 / minute,
         crits: all_hits * chance.min(1.0),
         up: s.up.clone(),
         stacks: s.averages.clone(),
@@ -794,6 +801,7 @@ fn measure(c: &Catalog, b: &Build, s: &Sheet) -> (Report, Rates) {
             _ if repeated.is_some() => ("Echo".to_string(), repeated.map(|r| r.0 * e.share)),
             _ => ("Echo".to_string(), Some(e.share * match e.on.as_str() {
                 "cast" => per(all_spells, minute_casts / minute),
+                "instant" => per(instant.1, instant.0),
                 "spell_hit" => per(all_spells, spell_hits),
                 "crit" => landed / crit * k.v("Critical damage"),
                 "hit" => per(swings + all_spells, weapon_hits + spell_hits),
@@ -942,7 +950,10 @@ fn stats(s: &Sheet) -> Vec<Stat> {
         .into_iter()
         .map(|name| {
             let value = s.value(name);
+            let shares: f64 = s.lines.iter().filter(|l| l.bonus.attr == name && l.bonus.op == Op::Base).map(|l| l.bonus.v).sum();
             let text = match name {
+                // Its start is not known, only what the build adds to it.
+                _ if value == 0.0 && shares != 0.0 => format!("{}{}", if shares > 0.0 { "+" } else { "" }, percent(shares)),
                 _ if is_factor(name) => format!("{}{}", if value >= 1.0 { "+" } else { "" }, percent(value - 1.0)),
                 _ if is_share(name) => percent(value),
                 _ => short(value),

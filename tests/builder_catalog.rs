@@ -62,7 +62,7 @@ fn catalog_holds_everything_the_builder_offers() {
     assert_eq!(c.classes.len(), 25);
     // 1892 from the guide and the curios its list lacks.
     assert_eq!(c.items.len(), 1892 + 68);
-    assert_eq!(c.passives.len(), 183);
+    assert_eq!(c.passives.len(), 183 + 494);
     assert_eq!(c.elixirs.len(), 38);
     assert!(c.spells.len() > 800 && c.parts.len() > 150 && c.materials.len() > 300);
     assert!(c.affixes.len() > 80 && c.gems.len() > 60 && c.enchants.len() > 150);

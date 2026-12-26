@@ -27,5 +27,15 @@
  "CWK11": {"effects": [{"kind": "more", "for": "spell", "v": [0.6, 0.6, 0.6, 0.6, 0.6], "when": "Casting the primed school"}, {"kind": "more", "for": "spell", "v": [-0.2, -0.2, -0.2, -0.2, -0.2], "when": "Not: casting the primed school"}]},
  "WK01": {"stats": [{"attr": "Spell power", "op": "x", "v": 0.25}, {"attr": "Blood spell power", "op": "x", "v": 0.5}, {"attr": "Spell crit damage", "op": "x", "v": 0.25}, {"attr": "Max mana", "op": "x", "v": -1.0}]},
  "USURPER": {"stats": [{"attr": "Max health", "op": "x", "v": -0.5}, {"attr": "Attack damage", "op": "x", "v": -0.5}]},
- "TITANS_GRIP": {"stats": [{"attr": "Attack speed", "op": "x", "v": -0.2}]}
+ "TITANS_GRIP": {"stats": [{"attr": "Attack speed", "op": "x", "v": -0.2}]},
+ "WK02": {"effects": [{"kind": "echo", "for": "spell", "v": [1, 1, 1, 1, 1], "on": "instant", "cooldown": 8}]},
+ "VN37": {"effects": [{"kind": "echo", "for": "spell", "v": [0.15, 0.15, 0.15, 0.15, 0.15], "on": "cast", "cooldown": 6}]},
+ "VN12": {"effects": [{"kind": "buff", "effect": "attributeslib:bleeding", "name": "Bleeding", "v": [1, 1, 1, 1, 1], "stacks": [1, 1, 1, 1, 1], "max": [1, 1, 1, 1, 1], "seconds": [4, 4, 4, 4, 4], "mode": "level", "on": "melee_hit", "cooldown": 15}]},
+ "VN13": {"effects": []},
+ "VN16": {"effects": []},
+ "CVN03": {"effects": []},
+ "WN19": {"effects": []},
+ "WN39": {"effects": []},
+ "CBK04": {"stats": [{"attr": "Tamed attack damage multiplier", "op": "%", "v": 0.25}, {"attr": "Spirit", "op": "+", "v": 25}]},
+ "CBK05": {"stats": [{"attr": "Summon attack damage multiplier", "op": "%", "v": 0.25}]}
 }

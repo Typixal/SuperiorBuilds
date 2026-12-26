@@ -137,6 +137,8 @@ pub struct Rates {
     pub melee: bool,
     pub spell_hits: f64,
     pub casts: f64,
+    /// Casts of spells without a cast time.
+    pub instants: f64,
     pub crits: f64,
     /// Casts and hits per second of the spells each skill sets off.
     pub skills: BTreeMap<String, (f64, f64)>,
@@ -163,6 +165,7 @@ impl Rates {
             "projectile_hit" => if self.melee { 0.0 } else { self.weapon_hits },
             "spell_hit" => self.spell_hits,
             "cast" => self.casts,
+            "instant" => self.instants,
             "crit" => self.crits,
             // Once per swing, shot or cast, no matter how much it hits.
             "attack" => self.weapon_hits + self.casts,

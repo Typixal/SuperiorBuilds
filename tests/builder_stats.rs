@@ -216,7 +216,8 @@ fn every_attribute_a_checked_passive_names_is_known() {
     let c = Catalog::get();
     for n in &c.passives {
         for s in &n.stats {
-            assert!(BASES.iter().any(|(a, _)| *a == s.attr) || s.attr.ends_with("spell power") || s.attr == "Spell resist", "{} {}", n.code, s.attr);
+            let small = || c.small.iter().any(|n| n.attr == s.attr);
+            assert!(BASES.iter().any(|(a, _)| *a == s.attr) || small() || s.attr.ends_with("spell power") || s.attr == "Spell resist", "{} {}", n.code, s.attr);
         }
     }
 }

@@ -773,6 +773,7 @@ impl Catalog {
         let mut passive: PassiveData = data!("passives");
         // Texts read by hand, where the files alone give a wrong or incomplete picture.
         let checked: BTreeMap<String, NodeData> = data!("passives_checked");
+        let checked_nodes = checked.clone();
         for (code, n) in checked {
             passive.nodes.insert(code, n);
         }
@@ -819,6 +820,25 @@ impl Catalog {
             let groups = parts.materials.get(&id).map(|d| texts(&d["groups"])).unwrap_or_else(|| guess_groups(&id));
             Material { name: text(&m[0]), hardness: num(&m[1]), density: num(&m[2]), flexibility: num(&m[3]), icon: icon(&m[5]), groups, id }
         });
+        let more: Vec<Extra> = data!("passives_more");
+        let first = icons.len();
+        icons.extend(passive_pictures(more.iter().filter_map(|n| n.icon).max().map_or(0, |n| n + 1)));
+        let more = more.into_iter().map(|n| {
+            let d = checked_nodes.get(&n.code).cloned().unwrap_or(n.data);
+            Node {
+                code: n.code,
+                name: n.name,
+                tree: n.tree,
+                keystone: false,
+                points: n.points,
+                text: n.text,
+                conflicts: Vec::new(),
+                icon: n.icon.map(|i| first + i),
+                choices: d.choices,
+                stats: d.stats,
+                effects: d.effects,
+            }
+        });
         let passives = list(&guide["ks"]).map(|k| {
             let d = passive.nodes.get(k[0].as_str().unwrap_or("")).cloned().unwrap_or_default();
             Node {
@@ -855,11 +875,11 @@ impl Catalog {
             spells,
             classes,
             materials: materials.collect(),
-            passives: passives.collect(),
+            passives: passives.chain(more).map(additive).collect(),
             elixirs: elixirs.collect(),
             sets: sets.collect(),
             starters: starters.collect(),
-            small: passive.small,
+            small: passive.small.into_iter().map(|n| SmallNode { op: added(&n.attr, n.op), ..n }).collect(),
             parts: parts.modules,
             roots: parts.roots,
             class_parts: parts.class_parts,
@@ -1186,6 +1206,40 @@ struct CheckedCurio {
     category: Option<String>,
     kind: Option<String>,
     stats: Vec<Bonus>,
+}
+
+/// A node of the passive tree that the build guide does not list.
+#[derive(Deserialize)]
+struct Extra {
+    code: String,
+    name: String,
+    tree: String,
+    points: u32,
+    text: String,
+    icon: Option<usize>,
+    #[serde(flatten)]
+    data: NodeData,
+}
+
+/// The browser gets these as files, so its engine only needs to know how many there are.
+#[cfg(target_arch = "wasm32")]
+fn passive_pictures(count: usize) -> Vec<String> {
+    vec![String::new(); count]
+}
+#[cfg(not(target_arch = "wasm32"))]
+fn passive_pictures(_: usize) -> Vec<String> {
+    data!("passives_pictures")
+}
+
+/// Mana cost reduction starts at zero, where a share of the start would be nothing. The game adds these up.
+fn added(attr: &str, op: Op) -> Op {
+    if attr == "Mana cost reduction" { Op::Add } else { op }
+}
+
+fn additive(mut n: Node) -> Node {
+    n.choices.iter_mut().for_each(|o| o.op = added(&o.attr, o.op));
+    n.stats.iter_mut().for_each(|b| b.op = added(&b.attr, b.op));
+    n
 }
 
 fn add_curios(items: &mut Vec<Item>, icons: &mut Vec<String>) {
