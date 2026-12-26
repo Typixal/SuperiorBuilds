@@ -13,7 +13,7 @@ let saveTimer, dirty = false, problem = '';
 const title = s => s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 const by = (list, id) => list.find(x => x.id === id);
 const classOf = id => by(cat.classes, id);
-const colored = (id, name) => el('b', {textContent: name, attrs: {style: `color:${colors[id]}`}});
+const colored = (id, name) => el('b', {className: 'who', textContent: name, vars: {'--c': colors[id]}});
 
 export function setup(where, classes) {
   root = where;
@@ -129,7 +129,7 @@ function draw() {
   root.replaceChildren(
     el('div', {className: 'bar'},
       el('input', {className: 'name', value: b.name, ariaLabel: 'Build name', maxLength: 80, k: 'name', onchange: e => change(b => (b.name = e.target.value.trim() || 'New build'))}),
-      el('span', {className: 'dps'}), el('span', {className: 'mut small', id: 'state'}),
+      el('button', {className: 'dps', title: 'Show the results', k: 'dps', onclick: () => { tab = 'results'; draw(); }}), el('span', {className: 'mut small', id: 'state'}),
       act('Undo', () => step('undo'), 'btn quiet', {disabled: !undo, title: 'Ctrl+Z'}), act('Redo', () => step('redo'), 'btn quiet', {disabled: !redo, title: 'Ctrl+Y'}),
       act('Builds', builds), act('Import', importing), act('Export', exporting, 'btn main')),
     el('div', {className: 'steps', role: 'tablist'}, TABS.map(([id, name]) => {
@@ -142,6 +142,8 @@ function draw() {
   work();
   results();
   root.querySelector('.work').scrollTop = scroll;
+  const row = root.querySelector('.steps'), chosen = row.querySelector('[aria-selected=true]');
+  row.scrollLeft = chosen.offsetLeft - row.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2;
   root.querySelector('.results').scrollTop = side;
   if (k) root.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({preventScroll: true});
 }
@@ -233,6 +235,8 @@ function press(p) {
   const g = L.gearAt(b, p);
   at = p;
   work();
+  // On a phone the details stand above the slots.
+  if (matchMedia('(max-width:860px)').matches) root.querySelector('.work').scrollTop = 0;
   if (!g.item && !g.parts) (p.on === 'weapon' ? workshop : chooseItem)(p);
 }
 function slot(p) {
@@ -258,7 +262,7 @@ function gear() {
         el('button', {className: 'step', textContent: '−', k: 'less ' + g.slot, ariaLabel: `Remove a ${title(g.slot)} slot`, disabled: !g.at.length, onclick: () => { at = null; change(b => L.removeSlot(b, g.slot)); }}),
         el('button', {className: 'step', textContent: '+', k: 'add ' + g.slot, ariaLabel: `Add a ${title(g.slot)} slot`, onclick: () => { at = null; change(b => L.addSlot(b, g.slot)); }})))),
       others.length > 0 && select({k: 'other', ariaLabel: 'Add another kind of slot', onchange: e => change(b => L.addSlot(b, e.target.value))}, [['', 'Add another kind of slot'], ...others.map(s => [s, title(s)])], '')));
-  return el('div', {className: 'sheet'}, doll, at && L.gearAt(b, at) ? look(at) : el('div', {className: 'look'}, el('p', {className: 'mut', textContent: 'Select a slot to choose an item. Affixes, gems, enchantments and weapon parts show up here.'})));
+  return el('div', {className: 'sheet'}, doll, at && L.gearAt(b, at) ? look(at) : el('div', {className: 'look hint'}, el('p', {className: 'mut', textContent: 'Select a slot to choose an item. Affixes, gems, enchantments and weapon parts show up here.'})));
 }
 function chooseItem(p) {
   const here = {

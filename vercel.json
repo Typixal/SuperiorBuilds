@@ -14,6 +14,6 @@
         {"key": "Referrer-Policy", "value": "same-origin"}
       ]
     },
-    {"source": "/(pictures|font)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}
+    {"source": "/font/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}
   ]
 }

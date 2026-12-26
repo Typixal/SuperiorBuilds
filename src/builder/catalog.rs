@@ -1,7 +1,7 @@
 //! Everything a build can be made of, read once from the embedded data.
 use super::buffs::{Buff, Mode};
 use super::model::*;
-use crate::text::{fold, title_case};
+use crate::text::{clean, fold, title_case};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -883,7 +883,7 @@ impl Catalog {
             elixirs: elixirs.collect(),
             sets: sets.collect(),
             starters: starters.collect(),
-            small: passive.small.into_iter().map(|n| SmallNode { op: added(&n.attr, n.op), ..n }).collect(),
+            small: passive.small.into_iter().map(|n| SmallNode { op: added(&n.attr, n.op), name: clean(&n.name), ..n }).collect(),
             parts: parts.modules,
             roots: parts.roots,
             class_parts: parts.class_parts,

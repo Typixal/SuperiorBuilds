@@ -226,3 +226,12 @@ fn a_whole_weapon_can_be_made_of_one_material() {
     // A string cannot be gold, so it stays as it was.
     assert_eq!(of(&gold, "bow_string"), if c.fits("bow_string_normal", c.material("gold").unwrap()) { "gold".into() } else { of(&bow, "bow_string") });
 }
+
+#[test]
+fn small_nodes_show_names_instead_of_markup() {
+    let c = Catalog::get();
+    assert!(c.small.iter().all(|n| !n.name.contains('{')), "{:?}", c.small.iter().find(|n| n.name.contains('{')).map(|n| &n.name));
+    // Saved builds keep the node by its id, so the id stays as the desktop app has it.
+    let orb = c.small.iter().find(|n| n.name.starts_with("+3% chance for an extra Orb")).expect("an Orb node");
+    assert!(orb.id.contains("orb"), "{}", orb.id);
+}
