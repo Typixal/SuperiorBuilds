@@ -1,4 +1,16 @@
+# Compiled files. The finished site in public/ is kept, because Vercel only serves it and builds nothing.
 target/
+__pycache__/
 # Backups of saved builds
 builds.json
 superior-builds-*.json
+# Local tools and leftovers
+node_modules/
+.vercel/
+.env*
+.vscode/
+.idea/
+.tmp/
+*.log
+Thumbs.db
+.DS_Store

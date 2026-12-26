@@ -210,7 +210,7 @@ fn every_combo_in_the_library_loads_as_a_build() {
     let all = combos(c());
     assert!(all.len() >= 5 + 25);
     for (n, k) in all.iter().enumerate() {
-        assert!(!k.name.is_empty() && !k.why.is_empty() && k.classes.len() >= 2, "{}", k.name);
+        assert!(!k.name.is_empty() && !k.why.is_empty() && (k.classes.len() >= 2 || k.kind == "Guide build"), "{}", k.name);
         assert!(!k.strengths.is_empty() && !k.weaknesses.is_empty(), "{}", k.name);
         let b = combo_build(c(), n).unwrap();
         for id in &k.classes {

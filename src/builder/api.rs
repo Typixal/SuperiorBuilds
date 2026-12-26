@@ -1,5 +1,5 @@
 //! Answers the builder page's requests.
-use super::analysis::{analyse, combo_build, combos};
+use super::analysis::{analyse, combo_build, combos, guide_build};
 use super::catalog::Catalog;
 use super::code::{decode, encode};
 use super::dps::{quick, report, written};
@@ -45,6 +45,7 @@ pub fn get(path: &str) -> Answer {
         ("catalog", "") => (200, catalog(c)),
         ("new", "") => (200, json!(Build::new())),
         ("start", id) => found(c.starter(id)),
+        ("guide", id) => found(guide_build(id)),
         ("combos", "") => (200, json!(combos(c))),
         ("combos", n) => found(n.parse().ok().and_then(|n| combo_build(c, n))),
         _ => error(404, "Not found"),

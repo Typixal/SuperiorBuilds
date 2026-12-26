@@ -695,7 +695,7 @@ impl Sheet {
 
     fn effect(&mut self, cx: &Cx, e: &Effect, rank: u8, from: &str) {
         let at = |v: &[f64]| v.get(usize::from(rank) - 1).or(v.last()).copied().unwrap_or(0.0);
-        let mut v = at(&e.v);
+        let (mut v, mut share) = (at(&e.v), if e.share.is_empty() { 1.0 } else { at(&e.share) });
         if v == 0.0 || e.kind == "use" {
             return;
         }
@@ -706,7 +706,9 @@ impl Sheet {
                 Some(a) => self.stack(cx.build, &format!("Average {}", e.stack), "average", Some(*a)),
                 None => self.stack(cx.build, &e.stack, "count", None),
             };
-            v *= self.most(cx.build, &e.stack, count);
+            let count = self.most(cx.build, &e.stack, count);
+            // More stacks make an echo stronger. They do not make it come more often.
+            if e.kind == "echo" { (v, share) = (v * count.min(1.0), share * count) } else { v *= count }
         }
         let mut parts: Vec<String> = e.when.split(", ").filter(|p| !p.is_empty()).map(str::to_string).collect();
         let own = e.kind != "attr" && take(&mut parts, "From the ability");
@@ -736,7 +738,7 @@ impl Sheet {
             parts,
             stack: e.stack.clone(),
             active: holds > 0.0 && v != 0.0,
-            share: if e.share.is_empty() { 1.0 } else { at(&e.share) },
+            share,
             rate: None,
             own,
             chained: false,

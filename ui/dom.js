@@ -1,5 +1,6 @@
 // Small helpers shared by every screen.
 import {ask} from './engine.js';
+import {picture} from './pictures.js';
 import {saves, readBackup} from './saves.js';
 
 /** Makes an element. `k` names it, so focus can return to it after a redraw. Empty children are left out. */
@@ -19,6 +20,8 @@ async function file(name) {
   if (!r.ok) throw Error(`The site answered with ${r.status}.`);
   return r.json();
 }
+/** What the owner of the site has switched off. See README.md. */
+export const settings = () => fetch('/settings.json', {cache: 'no-cache'}).then(r => (r.ok ? r.json() : null)).catch(() => null);
 /** Everything the page needs to know: saved builds, lists from the site, and answers from the engine. */
 export async function get(url) {
   if (url === BUILDER + 'saved') return saved();
@@ -57,9 +60,10 @@ export async function copy(text, button) {
   setTimeout(() => (button.textContent = label), 1200);
 }
 
+const drawn = (img, n) => (picture(img, n), img);
 export const icon = (n, size = 32) =>
   Number.isInteger(n)
-    ? el('img', {className: 'pic', src: `/icon/${n}.png`, alt: '', width: size, height: size, loading: 'lazy'})
+    ? drawn(el('img', {className: 'pic', alt: '', width: size, height: size}), n)
     : el('span', {className: 'pic none', attrs: {style: `width:${size}px;height:${size}px`, 'aria-hidden': 'true'}});
 
 export function select(props, options, value) {

@@ -85,6 +85,8 @@ pub struct Formula {
     pub school: Grow,
     /// A share of one weapon hit, times Spell power and the school.
     pub echo: Grow,
+    /// A share of the weapon's Attack damage, times Spell power and the school.
+    pub blade: Grow,
     /// How many times one cast hits one target.
     pub times: Grow,
 }
@@ -92,7 +94,7 @@ pub struct Formula {
 impl Default for Formula {
     fn default() -> Self {
         let no = Grow::default();
-        Formula { add: no, power: no, level: no, weapon: no, mult: no, school: no, echo: no, times: Grow::Same(1.0) }
+        Formula { add: no, power: no, level: no, weapon: no, mult: no, school: no, echo: no, blade: no, times: Grow::Same(1.0) }
     }
 }
 
@@ -797,7 +799,9 @@ impl Catalog {
                 skills.insert(name, serde_json::from_value(by_hand).expect("a skill's effects"));
             }
         }
-        let mastery: HashMap<String, Vec<Effect>> = data!("mastery");
+        let mut mastery: HashMap<String, Vec<Effect>> = data!("mastery");
+        let checked: HashMap<String, Vec<Effect>> = data!("mastery_checked");
+        mastery.extend(checked);
         let mut affixes: Vec<Affix> = data!("affixes");
         affixes.retain(|a| !a.values.is_empty());
         let mut icons = match guide["ic"].take() {

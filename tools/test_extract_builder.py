@@ -184,6 +184,16 @@ class Affix(unittest.TestCase):
         self.assertEqual(x.step_range(3), [3, 3])
 
 
+class Waves(unittest.TestCase):
+    def test_a_variant_keeps_its_share_of_the_weapon(self):
+        plain = {"mode": "spell", "fallback_base": 8, "fallback_per_level": 2}
+        d = {"family": "ground_wave", "template": {"type": "expanding_ground_wave", "damage": plain},
+             "variants": {"superior_lib:ice_wave": {}, "superior_lib:geo_wave": {"damage": {"mode": "spell_and_weapon", "weapon_multiplier_base": 0.5, "weapon_multiplier_per_level": 0.1}}}}
+        got = x.library_spells([("elemental_waves", d)], {}, ["superior_lib:ice_wave", "superior_lib:geo_wave"])
+        self.assertEqual(got["superior_lib:ice_wave"]["formula"], {"mult": [6, 2]})
+        self.assertEqual(got["superior_lib:geo_wave"]["formula"], {"mult": [6, 2], "blade": [0.4, 0.1]})
+
+
 class MorePassives(unittest.TestCase):
     """The notables that the build guide's own list lacks."""
     TREE = "data/superior/skills/traits_mandala_v6/"

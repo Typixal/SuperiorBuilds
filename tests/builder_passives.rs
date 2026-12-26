@@ -72,9 +72,8 @@ fn spell_echo_repeats_an_instant_spell_every_eight_seconds() {
     };
     let (without, echo) = (cast("irons_spellbooks:acupuncture", &[]), cast("irons_spellbooks:acupuncture", &["Spell Echo"]));
     assert_eq!(c().spell("irons_spellbooks:acupuncture").unwrap().cast_ticks, 0.0);
-    // The spell is slower than the echo, so nearly every cast is repeated.
-    let (one, gain) = (without.spells[0].dps, echo.dps - without.dps);
-    assert!(gain > one * 0.6 && gain <= one, "{gain} on top of {one}");
+    // The spell is slower than the echo, so every cast is repeated.
+    near(echo.dps - without.dps, without.spells[0].dps);
     // Beams and spells with a cast time are not repeated.
     let slow = c().spells.iter().find(|s| s.cast == "Charged" && s.cast_ticks > 0.0 && s.formula.is_some()).unwrap();
     for id in ["superior_lib:greater_lightning_beam", slow.id.as_str()] {

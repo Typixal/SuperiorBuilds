@@ -1,12 +1,12 @@
 // The frame around every screen: menu, search, Back, and the pages drawn from data.
-import {el, get} from './dom.js';
+import {el, get, settings} from './dom.js';
 import {start as warmUp} from './engine.js';
-import {fold, short} from './logic.js';
+import {fold, guideShown, short} from './logic.js';
 import * as builder from './builder.js';
 
 const $ = id => document.getElementById(id), page = $('page'), view = $('view'), maker = $('builder'), q = $('q');
-const HOME = 'home', MAKE = '/builder', COMBOS = '/api/builder/combos';
-let NAV = [], CLASSES = [], here = null, ticket = 0;
+const HOME = 'home', MAKE = '/builder', COMBOS = '/api/builder/combos', GUIDE = '/api/builder/guide/';
+let NAV = [], CLASSES = [], SETTINGS = null, here = null, ticket = 0;
 
 function show(which) {
   for (const part of [page, view, maker]) part.hidden = part !== which;
@@ -41,7 +41,7 @@ function jump(find) {
 }
 /** Each screen has its own address, so the browser's Back button, bookmarks and links work. */
 const address = url => url === HOME ? '/' : '/#' + url;
-const known = url => url === HOME || url === MAKE || url === COMBOS || url.startsWith('search:') || NAV.some(g => g.items.some(i => i.url.split('#')[0] === url.split('#')[0]));
+const known = url => url === HOME || url === MAKE || url === COMBOS || url.startsWith(GUIDE) || url.startsWith('search:') || NAV.some(g => g.items.some(i => i.url.split('#')[0] === url.split('#')[0]));
 function open(url, find = '', keep = true) {
   if (keep && here && here.url !== url) history.pushState({url, find, depth: (history.state?.depth ?? 0) + 1}, '', address(url));
   else history.replaceState({url, find, depth: history.state?.depth ?? 0}, '', address(url));
@@ -57,6 +57,7 @@ function turnTo(url, find) {
   if (url.startsWith('search:')) return search(url.slice(7));
   if (url === MAKE) return show(maker), builder.shown();
   if (url === COMBOS) return combos();
+  if (url.startsWith(GUIDE)) return guide(url);
   const [base, hash = ''] = url.split('#');
   if (base.startsWith('/api/table/')) return table(base, find);
   show(page);
@@ -70,6 +71,24 @@ function turnTo(url, find) {
   page.dataset.base = base;
   page.onload = () => setTimeout(() => jump(find), 80);
   page.contentWindow.location.replace(url);
+}
+/** Opens a guide build, unless the site hides it. */
+async function guide(url) {
+  const mine = ticket;
+  try {
+    if (!guideShown(SETTINGS, url.slice(GUIDE.length))) throw Error('This guide build is not available at the moment.');
+    await builder.start(url);
+    if (mine === ticket) open(MAKE, '', false);
+  } catch (e) {
+    if (mine !== ticket) return;
+    view.replaceChildren(el('h1', {textContent: 'No build here'}), el('p', {textContent: e.message}), el('button', {className: 'btn', textContent: 'Combo library', onclick: () => open(COMBOS)}));
+    show(view);
+  }
+}
+/** The guide pages keep their build links hidden until the settings allow them. */
+function offerBuilds(d) {
+  for (const cell of d.querySelectorAll('[data-guide]')) cell.hidden = !guideShown(SETTINGS, cell.dataset.guide);
+  for (const head of d.querySelectorAll('[data-guides]')) head.hidden = !head.closest('table').querySelector('[data-guide]:not([hidden])');
 }
 const back = () => { if (history.state?.depth) history.back(); };
 /** The address someone came with. An unknown one leads home. */
@@ -118,14 +137,15 @@ async function home() {
 
 const points = (kind, list) => el('ul', {className: 'pm ' + kind}, list.map(t => el('li', {textContent: t})));
 async function combos() {
-  const mine = ticket, all = await get(COMBOS);
+  const mine = ticket, every = (await get(COMBOS)).map((c, n) => ({...c, n}));
   if (mine !== ticket) return;
-  const NAMES = {'Class pair': 'Class pairs', 'Class build': 'Class builds', Mechanic: 'Shared mechanics'};
+  const all = every.filter(c => !c.guide || guideShown(SETTINGS, c.guide));
+  const NAMES = {'Class pair': 'Class pairs', 'Class build': 'Class builds', 'Guide build': 'Guide builds', Mechanic: 'Shared mechanics'};
   let kind = '';
-  const cards = all.map((c, n) => ({c, text: fold(JSON.stringify(c)), node: el('article', {className: 'combo'},
+  const cards = all.map(c => ({c, text: fold(JSON.stringify(c)), node: el('article', {className: 'combo'},
     el('div', {}, el('h2', {textContent: c.name}), el('span', {className: 'mut small', textContent: c.classes.map(id => CLASSES.find(x => x.id === id)?.name ?? id).join(', ')})),
     ...c.why.map(w => el('p', {textContent: w})), points('good', c.strengths), points('bad', c.weaknesses),
-    el('button', {className: 'btn', textContent: 'Open in the builder', onclick: async () => { await builder.start(`${COMBOS}/${n}`); open(MAKE); }}))}));
+    el('button', {className: 'btn', textContent: 'Open in the builder', onclick: async () => { await builder.start(`${COMBOS}/${c.n}`); open(MAKE); }}))}));
   const box = el('input', {type: 'search', placeholder: 'Filter by name, skill or effect', ariaLabel: 'Filter combos'}), count = el('output'), list = el('div', {className: 'combos'});
   const who = el('select', {ariaLabel: 'Class'}, el('option', {value: '', textContent: 'Any class'}), CLASSES.map(c => el('option', {value: c.id, textContent: c.name})));
   const chips = ['', ...new Set(all.map(c => c.kind))].map(k => el('button', {className: 'chip', textContent: NAMES[k] ?? 'All', onclick: () => { kind = k; draw(); }, value: k}));
@@ -227,9 +247,13 @@ const keys = e => {
 };
 addEventListener('keydown', keys);
 addEventListener('keydown', e => { if (!maker.hidden) builder.keys(e); });
-page.addEventListener('load', () => page.contentWindow.addEventListener('keydown', keys));
+page.addEventListener('load', () => {
+  page.contentWindow.addEventListener('keydown', keys);
+  offerBuilds(page.contentDocument);
+});
 
-Promise.all([get('/api/nav'), get('/api/classes')]).then(([nav, classes]) => {
+Promise.all([get('/api/nav'), get('/api/classes'), settings()]).then(([nav, classes, chosen]) => {
+  SETTINGS = chosen;
   NAV = nav;
   CLASSES = classes;
   builder.setup(maker, classes);

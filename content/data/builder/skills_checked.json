@@ -126,6 +126,71 @@
  "guardian/Sacred Pool": "none",
  "guardian/Sanctified": "none",
  "juggernaut/Harbinger": "none",
+ "juggernaut/Worldeater": [
+  {
+   "effect": "superior_lib:lesser_haste",
+   "kind": "buff",
+   "linked": true,
+   "max": [
+    256,
+    256,
+    256,
+    256,
+    256
+   ],
+   "mode": "stack",
+   "name": "Lesser Haste",
+   "on": "hit",
+   "perk": "Worldbreaking Pace",
+   "seconds": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "self": true,
+   "stacks": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "v": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "when": "Special condition in range, From the ability"
+  },
+  {
+   "cooldown": 120.0,
+   "kind": "use"
+  },
+  {
+   "kind": "echo",
+   "on": "technique:Hammerfall",
+   "stack": "Aegis",
+   "share": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "v": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cooldown": 120
+  }
+ ],
  "kensei/Anaconda": "none",
  "kensei/Boa": "none",
  "kensei/Naga": "none",

@@ -600,7 +600,10 @@ def library_spell(d, family, native):
     if kind == "orb_strikes":
         return {"formula": {"mult": grow(damage), "times": d["delivery"]["count"]}}
     if kind == "expanding_ground_wave":
-        return {"formula": {"mult": grow({"base": damage["fallback_base"], "per_level": damage["fallback_per_level"]})}}
+        formula = {"mult": grow({"base": damage["fallback_base"], "per_level": damage["fallback_per_level"]})}
+        if damage.get("mode") == "spell_and_weapon":
+            formula["blade"] = grow({"base": damage["weapon_multiplier_base"], "per_level": damage["weapon_multiplier_per_level"]})
+        return {"formula": formula}
     if kind == "phases":
         return {"formula": {"mult": grow(d["power"])}} if d.get("power") else {"kind": "none"}
     if kind == "actions" and "values" in d:
@@ -621,7 +624,9 @@ def library_spells(files, native, ids):
         else:
             mine = [i for i in ids if i == "superior_lib:" + name]
         for ident in mine:
-            if ident not in out and (got := library_spell(inner, family, native)):
+            changed = own.get(ident, {}).get("damage") if "template" in d else None
+            this = {**inner, "damage": {**inner.get("damage", {}), **changed}} if isinstance(changed, dict) else inner
+            if ident not in out and (got := library_spell(this, family, native)):
                 out[ident] = {"base": 1, "per": 0, "formula": None, **got}
     return out
 

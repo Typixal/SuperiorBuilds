@@ -21,13 +21,14 @@ const SHELL: &str = include_str!("../ui/index.html");
 #[cfg(target_arch = "wasm32")]
 pub const UI: [(&str, &str, &str); 0] = [];
 #[cfg(not(target_arch = "wasm32"))]
-pub const UI: [(&str, &str, &str); 8] = [
+pub const UI: [(&str, &str, &str); 9] = [
     ("/ui/app.css", "text/css; charset=utf-8", include_str!("../ui/app.css")),
     ("/ui/app.js", SCRIPT, include_str!("../ui/app.js")),
     ("/ui/builder.js", SCRIPT, include_str!("../ui/builder.js")),
     ("/ui/dom.js", SCRIPT, include_str!("../ui/dom.js")),
     ("/ui/engine.js", SCRIPT, include_str!("../ui/engine.js")),
     ("/ui/logic.js", SCRIPT, include_str!("../ui/logic.js")),
+    ("/ui/pictures.js", SCRIPT, include_str!("../ui/pictures.js")),
     ("/ui/saves.js", SCRIPT, include_str!("../ui/saves.js")),
     ("/ui/worker.js", SCRIPT, include_str!("../ui/worker.js")),
 ];

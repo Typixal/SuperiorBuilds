@@ -2,6 +2,9 @@
 use std::{fs, io, path::Path};
 use superior_builds::app::{files, pictures, App};
 
+/// Pictures per file. `ui/pictures.js` knows the same number.
+const PACK: usize = 256;
+
 fn main() -> io::Result<()> {
     let out = std::env::args().nth(1).expect("the folder to write");
     let (out, app) = (Path::new(&out), App::new());
@@ -21,8 +24,15 @@ fn main() -> io::Result<()> {
     for list in ["nav", "classes", "table/skills", "table/passives", "table/multipliers", "table/beams"] {
         write(&format!("data/{}.json", list.replace('/', "-")), &page(&format!("/api/{list}")))?;
     }
-    for (n, png) in pictures().iter().enumerate() {
-        write(&format!("icon/{n}.png"), png)?;
+    // A few packs instead of thousands of files: where each picture ends, then the pictures.
+    for (n, pack) in pictures().chunks(PACK).enumerate() {
+        let mut end = 0;
+        let ends = pack.iter().flat_map(|png| {
+            end += u32::try_from(png.len()).expect("a small picture");
+            end.to_le_bytes()
+        });
+        let body: Vec<u8> = ends.chain(pack.iter().flatten().copied()).collect();
+        write(&format!("pictures/{n}.bin"), &body)?;
     }
     Ok(())
 }

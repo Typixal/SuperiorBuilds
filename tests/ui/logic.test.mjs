@@ -177,3 +177,14 @@ test('a condition of an older build can be switched off again', () => {
 test('a weapon is not named after its adapter or handle', () => {
   assert.deepEqual(['tool_adapter', 'handheld_handle', 'axe_throwing', 'blade_katana'].map(L.isMainPart), [false, false, true, true]);
 });
+test('the site can hide all guide builds, a group or a single one', () => {
+  const shown = (hideGuideBuilds, id) => L.guideShown({hideGuideBuilds}, id);
+  assert.ok(shown(false, 'beam-epic') && shown([], 'beam-epic'));
+  assert.ok(!shown(true, 'beam-epic'));
+  assert.ok(!shown(['beam-epic'], 'beam-epic') && shown(['beam-epic'], 'beam-mythic'));
+  assert.ok(!shown(['slam'], 'slam-crafted') && shown(['slam'], 'beam-crafted'));
+  assert.ok(!shown([' Slam '], 'slam-epic'), 'capitals and spaces do not matter');
+});
+test('settings that cannot be read hide the guide builds', () => {
+  for (const s of [null, undefined, {}, {hideGuideBuilds: 'yes'}]) assert.ok(!L.guideShown(s, 'beam-epic'));
+});

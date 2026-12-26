@@ -4,7 +4,7 @@ use super::dps::{short, soft_cap, Report};
 use super::model::*;
 use super::stats::*;
 use crate::text::fold;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize)]
 pub struct Rating {
@@ -34,13 +34,16 @@ pub struct Analysis {
 #[derive(Debug, Clone, Default, Serialize)]
 pub struct Combo {
     pub name: String,
-    /// `Class pair`, `Mechanic` or `Class build`.
+    /// `Class pair`, `Mechanic`, `Class build` or `Guide build`.
     pub kind: String,
     /// Class ids.
     pub classes: Vec<String>,
     pub why: Vec<String>,
     pub strengths: Vec<String>,
     pub weaknesses: Vec<String>,
+    /// The id of a guide build, by which the site can hide it. Empty for the others.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub guide: String,
 }
 
 /// A learned skill or perk whose text mentions one of these words.
@@ -285,12 +288,49 @@ struct Entry {
 }
 
 pub fn combos(c: &Catalog) -> Vec<Combo> {
-    entries(c).into_iter().map(|e| e.combo).collect()
+    entries(c).into_iter().map(|e| e.combo).chain(guides().into_iter().map(Guide::combo)).collect()
+}
+
+/// A stage of the Max Damage or Max Spell Damage guide. `tools/guide_builds.py` writes them.
+#[derive(Deserialize)]
+struct Guide {
+    id: String,
+    why: Vec<String>,
+    strengths: Vec<String>,
+    weaknesses: Vec<String>,
+    build: Build,
+}
+
+impl Guide {
+    fn combo(self) -> Combo {
+        Combo {
+            name: self.build.name,
+            kind: "Guide build".into(),
+            classes: self.build.classes.into_iter().map(|p| p.id).collect(),
+            why: self.why,
+            strengths: self.strengths,
+            weaknesses: self.weaknesses,
+            guide: self.id,
+        }
+    }
+}
+
+fn guides() -> Vec<Guide> {
+    serde_json::from_str(include_str!("../../content/data/builder/guide_builds.json")).expect("guide_builds")
+}
+
+/// One stage of a guide by its id, such as `beam-epic`.
+pub fn guide_build(id: &str) -> Option<Build> {
+    guides().into_iter().find(|g| g.id == id).map(|g| g.build)
 }
 
 /// The combo as a build, on top of its main class's gear.
 pub fn combo_build(c: &Catalog, n: usize) -> Option<Build> {
-    let e = entries(c).into_iter().nth(n)?;
+    let mut all = entries(c);
+    if n >= all.len() {
+        return guides().into_iter().nth(n - all.len()).map(|g| g.build);
+    }
+    let e = all.swap_remove(n);
     let mut b = c.starter(&e.weapon)?;
     b.name = e.combo.name.clone();
     b.notes = e.combo.why.first().cloned().unwrap_or_default();
@@ -335,6 +375,7 @@ fn entries(c: &Catalog) -> Vec<Entry> {
                 strengths: vec![sentence(&text(&p["tag"])), text(&p["B"])],
                 weaknesses: vec![text(&p["W"])],
                 classes,
+                guide: String::new(),
             },
         });
     }
@@ -350,6 +391,7 @@ fn entries(c: &Catalog) -> Vec<Entry> {
                 why: [text(&b["why"])].into_iter().chain(combo.into_iter().map(|(_, why)| why)).collect(),
                 strengths: class.map(|k| k.strengths.iter().map(|t| sentence(t)).collect()).unwrap_or_default(),
                 weaknesses: vec![text(&b["weak"])],
+                guide: String::new(),
             },
             picks: Vec::new(),
             weapon: main,
@@ -373,6 +415,7 @@ fn entries(c: &Catalog) -> Vec<Entry> {
                 why: vec![format!("{} starts {} with {}. {} gains from it with {}.", a.name, m.name, some(&maker.1), z.name, some(&user.1))],
                 strengths: z.strengths.iter().take(2).map(|t| sentence(t)).collect(),
                 weaknesses,
+                guide: String::new(),
             },
             picks: vec![c.pick(&z.id, &user.1), c.pick(&a.id, &maker.1)],
             weapon: z.id.clone(),

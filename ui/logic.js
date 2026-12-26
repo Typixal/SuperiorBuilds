@@ -165,3 +165,11 @@ export function switchTo(list, name, on) {
   const same = x => fold(x) === fold(name);
   return list.flatMap(x => (!same(x) && x.split(', ').some(same) ? x.split(', ') : [x])).filter(x => !same(x));
 }
+
+/** Whether the site's settings let a guide build be seen. `hideGuideBuilds` is true for all of them, or a list of names
+ *  such as "beam-epic" or just "beam". Settings that cannot be read hide them, since a slip must not bring back what was hidden. */
+export function guideShown(settings, id) {
+  const hide = settings?.hideGuideBuilds;
+  if (hide === false) return true;
+  return Array.isArray(hide) && !hide.some(h => { const name = String(h).trim().toLowerCase(); return id === name || id.startsWith(name + '-'); });
+}

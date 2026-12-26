@@ -137,7 +137,7 @@ pub struct Rates {
     pub melee: bool,
     pub spell_hits: f64,
     pub casts: f64,
-    /// Casts of spells without a cast time.
+    /// Casts of the strongest spell without a cast time.
     pub instants: f64,
     pub crits: f64,
     /// Casts and hits per second of the spells each skill sets off.

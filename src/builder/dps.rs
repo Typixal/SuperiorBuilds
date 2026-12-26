@@ -374,7 +374,7 @@ let two_handed = takes_two_hands(self.c, p);
         let m = self.mods("spell", &s.id, skill);
         let one = |f: &Formula| {
             let plain = f.add.at(level) + f.level.at(level) * level + f.weapon.at(level) * self.v("Attack damage");
-            let echo = f.echo.at(level) * mult * self.swing;
+            let echo = (f.echo.at(level) * self.swing + f.blade.at(level) * self.v("Attack damage")) * mult;
             (plain + echo + f.power.at(level) * power + f.mult.at(level) * mult + f.school.at(level) * school) * (1.0 + m.increased) * m.more
         };
         let (mut hits, mut all) = (0.0, 0.0);
@@ -742,11 +742,9 @@ fn measure(c: &Catalog, b: &Build, s: &Sheet) -> (Report, Rates) {
         add(format!("{} ({})", spell_name(&e.spell), e.from), d * uses, d * uses, detail);
     }
     let minute_casts = r.spells.iter().map(|s| f64::from(s.casts)).sum::<f64>();
-    // Casts and damage of the spells that take no time to cast.
-    let instant = r.spells.iter().zip(&spell_damage).fold((0.0, 0.0), |(casts, all), (line, damage)| {
-        let now = instants.contains(&line.id);
-        if now { (casts + f64::from(line.casts), all + damage) } else { (casts, all) }
-    });
+    // Casts and damage per cast of the strongest spell without a cast time.
+    let instant = r.spells.iter().zip(&spell_damage).filter(|(line, _)| line.casts > 0 && instants.contains(&line.id));
+    let instant = instant.map(|(line, all)| (f64::from(line.casts), all / f64::from(line.casts))).max_by(|a, b| a.1.total_cmp(&b.1)).unwrap_or_default();
     let mut rates = Rates {
         weapon_hits: all_hits,
         melee: w.kind == "melee",
@@ -793,7 +791,8 @@ fn measure(c: &Catalog, b: &Build, s: &Sheet) -> (Report, Rates) {
         if per_second <= 0.0 {
             continue;
         }
-        let times = 1.0 / (e.cooldown + 1.0 / per_second);
+        // Your own casts come evenly, so one that is slower than the cooldown never waits for it.
+        let times = if e.on == "instant" { (1.0 / e.cooldown.max(1e-9)).min(per_second) } else { 1.0 / (e.cooldown + 1.0 / per_second) };
         let (name, damage) = match e.kind.as_str() {
             "cast" => (spell_name(&e.spell), hit.map(|(_, d)| d)),
             // A strike repeats a swing, an echo what set it off.
@@ -801,7 +800,7 @@ fn measure(c: &Catalog, b: &Build, s: &Sheet) -> (Report, Rates) {
             _ if repeated.is_some() => ("Echo".to_string(), repeated.map(|r| r.0 * e.share)),
             _ => ("Echo".to_string(), Some(e.share * match e.on.as_str() {
                 "cast" => per(all_spells, minute_casts / minute),
-                "instant" => per(instant.1, instant.0),
+                "instant" => instant.1,
                 "spell_hit" => per(all_spells, spell_hits),
                 "crit" => landed / crit * k.v("Critical damage"),
                 "hit" => per(swings + all_spells, weapon_hits + spell_hits),
