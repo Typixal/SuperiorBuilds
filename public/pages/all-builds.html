@@ -42,9 +42,10 @@ dialog{background:var(--pan);color:var(--ink);border:3px solid;border-color:var(
 @media(max-width:600px){.pick{grid-template-columns:repeat(4,minmax(0,1fr))}.pick button{font-size:12.5px;overflow-wrap:anywhere}.lad{grid-template-columns:110px 1fr 46px}th,td{padding:6px 5px;font-size:13px}td .s{display:none}.top nav button{padding:8px 10px}}
 </style><style>/* app theme: one look for every embedded page */
 @font-face{font-family:Inter;src:url(/font/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
-html:root{color-scheme:light dark;--bg:#fff;--ink:#1d1d1f;--fg:var(--ink);--mut:#6b6b70;--dim:var(--mut);--line:#dcdce1;--ln:var(--line);
- --card:#f5f5f7;--pan:var(--card);--p:var(--card);--p2:#e8e8ed;--slot:#e8e8ed;--hi:var(--line);--lo:#ececf0;--ac:#0070b5;--acc:var(--ac);--key:#6cc4ff;--on-key:#04263b;--tint:#e1f2fe;--hue:58%;scrollbar-color:#c4c4ca transparent}
-@media(prefers-color-scheme:dark){html:root{--bg:#161618;--ink:#f5f5f7;--mut:#a4a4aa;--line:#37373c;--card:#212124;--p2:#2d2d31;--slot:#2d2d31;--lo:#101012;--ac:#7cc8ff;--tint:#17344a;--hue:100%;scrollbar-color:#4c4c52 transparent}}
+html:root{color-scheme:light dark;--bg:#fff;--ink:#1d1d1f;--fg:var(--ink);--mut:#626267;--dim:var(--mut);--line:#dcdce1;--ln:var(--line);
+ --card:#f5f5f7;--pan:var(--card);--p:var(--card);--p2:#e8e8ed;--slot:#e8e8ed;--hi:var(--line);--lo:#ececf0;--ac:#0070b5;--acc:var(--ac);--key:#6cc4ff;--on-key:#04263b;--tint:#e1f2fe;--good:#1b7a3d;--care:#a14400;--warn:#fff3d6;--on-warn:#574000;--dim-l:0;--top-l:.5;
+ --Vanguard:#c0341d;--Ranger:#3a771c;--Warlock:#7340c4;--Beastmaster:#855e00;scrollbar-color:#c4c4ca transparent}
+@media(prefers-color-scheme:dark){html:root{--bg:#161618;--ink:#f5f5f7;--mut:#a4a4aa;--line:#37373c;--card:#212124;--p2:#2d2d31;--slot:#2d2d31;--lo:#101012;--ac:#7cc8ff;--tint:#17344a;--good:#86d49b;--care:#ffb38a;--warn:#30270f;--on-warn:#ffe0a0;--dim-l:.72;--top-l:1;--Vanguard:#ff7a6b;--Ranger:#8ed46a;--Warlock:#b79bff;--Beastmaster:#f2c14e;scrollbar-color:#4c4c52 transparent}}
 html body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
 html body :is(h1,h2,h3,h4){font-family:inherit;font-weight:650;letter-spacing:-.018em}
 html body :not(code,pre,code *,pre *),html body ::before{font-family:inherit!important}
@@ -70,12 +71,9 @@ header.top{display:none}
 html body :is(.it,.pick button){border-radius:14px;border:0}html body .it{background:var(--card)}html body button.it:hover{background:var(--p2)}
 html body :is(.s,.hero,.bar,.c){border:0}html body .s{border-radius:12px}html body dialog{border:1px solid var(--line);background:var(--bg)}
 .bar,.bar i{border-radius:6px}
-/* codex: the app's tabs replace its title and links */
-.rail header h1,.rail .nav{display:none}
-.rail header{padding-top:12px}
-.hero h2{font-size:clamp(30px,4vw,44px)}
-.app .hero{border-radius:0}
-body>main#m{padding-top:28px}
+html body>main{max-width:1200px;padding:44px 40px 80px}html body>main>h1:first-child+p{color:var(--mut);font-size:17px}
+html body .warn{color:var(--care)}html body .st{color:var(--ink)}html body .bar i{background:var(--key)}html body .bar{height:8px;background:var(--p2)}
+@media(max-width:820px){html body>main{padding:22px 16px 60px}}
 @media(max-width:600px){html body :is(input,select){font-size:16px}html body .pick button{font-size:11.5px;overflow-wrap:normal;letter-spacing:-.01em}html body h2{font-size:22px}html body :is(th,td){padding:9px 12px 9px 0;font-size:14px}}
 </style></head><body>
 <header class="top"><b>Superior RPG build guide</b><nav role="tablist" id="nav"></nav></header>
@@ -109,7 +107,7 @@ function build(id){const b=D.bd.find(x=>x.c===id)||D.bd[0],c=cl[b.c],col=`var(--
  return `<h1>Best build for every class</h1><p style="margin-top:8px">Pick a class. Each build shows the class combination, gear, curios, gems, spells and how to play it. Select any item for its full stats and source.</p>
  ${[0,1].map(z=>`${z?'<p style="margin:14px 0 6px"><small>Not open to everyone: supporters only, or still in testing</small></p>':''}<div class="pick">${D.bd.filter(x=>!!cl[x.c].lk===!!z).map(x=>`<button data-b="${x.c}" aria-pressed="${x.c===b.c}">${im(cl[x.c].a.find(a=>a[0]===x.ord[0])?.[3]??-1)}${e(cl[x.c].n)}</button>`).join('')}</div>`).join('')}
  <section class="hero" style="--c:${col}">${sl(c.a.find(a=>a[0]===b.ord[0])?.[3]??-1,c.n,'b')}<div><h1>${e(c.n)}: ${e(b.name[0].toLowerCase()+b.name.slice(1))}</h1>${c.lk?`<p class="warn" style="margin:6px 0 0">${e(c.lk)}. You may not be able to pick this class.</p>`:''}<p style="margin:8px 0 0">${e(c.cx[1])}</p><p style="margin:8px 0 0">${e(b.why)}</p><small>${e(c.cx[0])}. ${e(c.cx[2])}. ${e(b.role)} build. Main side of the passive tree: <span style="color:${col}">${b.trait}</span>. Class weapon: ${e(c.w)}.</small></div>
- <div class="rate">${R.map((r,i)=>`<span>${r}</span><span class="bar" role="img" aria-label="${b.rate[i]} of 5"><i style="width:${b.rate[i]*20}%"></i></span>`).join('')}<small style="grid-column:1/-1">Ratings are my judgement from the data, not tests.</small></div></section>
+ <div class="rate">${R.map((r,i)=>`<span>${r}</span><span class="bar" role="img" aria-label="${b.rate[i]} of 5"><i style="width:${b.rate[i]*20}%"></i></span>`).join('')}<small style="grid-column:1/-1">Ratings are judged from the data, not tested.</small></div></section>
  <div class="two"><section><h2>Class combination</h2><ol><li><b>${e(c.n)}</b>, your first class. Free.</li>${b.combo.map((q,i)=>`<li><b>${e(cl[q[0]].n)}</b> at Power ${[1,3,5][i]}, ${[5,10,10][i]} points. ${e(q[1])}${cl[q[0]].lk?` <span class="warn">${e(cl[q[0]].lk)}.</span>`:''}</li>`).join('')}</ol>${b.sup?`<p><small><b>If you have access:</b> ${b.sup.map(q=>`${e(cl[q[0]].n)} (${e(cl[q[0]].lk.toLowerCase())}). ${e(q[1])}`).join(' ')} Use it instead of the last class above.</small></p>`:''}</section>
  <section><h2>How to play</h2><ol>${b.rot.map(r=>`<li>${e(r)}</li>`).join('')}</ol><p class="warn">${e(b.weak)}</p></section></div>
  <details style="margin-top:14px"><summary>What the class codex says about ${e(c.n)}</summary><div><p><b>Strengths:</b> ${c.st.map(e).join('. ')}.</p><p><b>Watch out for:</b> ${c.wo.map(e).join('. ')}.</p><p><b>Good first skills:</b> ${c.fs.map(e).join(', ')}.</p><ol>${c.lp.map(x=>`<li>${e(x)}</li>`).join('')}</ol><p><b>Pairs it suggests:</b></p><ul>${c.pr.map(q=>`<li><button data-b="${q[0]}" style="min-height:0;padding:2px 8px">${e(cl[q[0]].n)}</button> ${e(q[1])}${cl[q[0]].lk&&!/upporters only/.test(q[1])?` <span class="warn">${e(cl[q[0]].lk)}.</span>`:''}</li>`).join('')}</ul></div></details>

@@ -250,6 +250,10 @@ addEventListener('keydown', e => { if (!maker.hidden) builder.keys(e); });
 page.addEventListener('load', () => {
   page.contentWindow.addEventListener('keydown', keys);
   offerBuilds(page.contentDocument);
+  // Links inside a page can lead to another entry of the menu.
+  const w = page.contentWindow, moved = () => { if (!page.hidden) mark(w.location.pathname + w.location.hash); };
+  w.addEventListener('moved', moved);
+  w.addEventListener('hashchange', moved);
 });
 
 Promise.all([get('/api/nav'), get('/api/classes'), settings()]).then(([nav, classes, chosen]) => {
