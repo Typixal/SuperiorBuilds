@@ -1,4 +1,4 @@
-// Runs the engine: the same Rust code as in the desktop app, compiled for browsers.
+// Runs the engine, compiled from Rust.
 import {call} from './engine.js';
 
 let module, engine;

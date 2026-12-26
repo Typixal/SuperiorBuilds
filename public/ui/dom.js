@@ -20,7 +20,7 @@ async function file(name) {
   if (!r.ok) throw Error(`The site answered with ${r.status}.`);
   return r.json();
 }
-/** What the owner of the site has switched off. See README.md. */
+/** Site settings, such as hidden guide builds. */
 export const settings = () => fetch('/settings.json', {cache: 'no-cache'}).then(r => (r.ok ? r.json() : null)).catch(() => null);
 /** Everything the page needs to know: saved builds, lists from the site, and answers from the engine. */
 export async function get(url) {

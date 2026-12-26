@@ -1,7 +1,7 @@
 """Reads weapon parts, spell damage, affixes, enchantments, skill effects and passives from the
 pack and writes them to content/data/builder/. It only reads the pack.
 
-    python -B tools/extract_builder.py "D:/MC/Instances/SUPERIOR - RPG (1)"
+    python -B tools/extract_builder.py <modpack folder>
 
 A value that can't be read for certain is left out, never guessed.
 """

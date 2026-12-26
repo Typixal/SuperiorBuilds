@@ -114,7 +114,7 @@ async function home() {
   const link = (t, u) => el('button', {className: 'btn', textContent: t, onclick: () => open(u)});
   view.replaceChildren(
     el('h1', {textContent: 'Superior Builds'}),
-    el('p', {textContent: 'Builds, damage math and class data for SUPERIOR - RPG (1).'}),
+    el('p', {textContent: 'Builds, damage math and class data for Superior RPG.'}),
     el('div', {className: 'start'},
       el('div', {}, el('h2', {textContent: 'Make your own build'}),
         el('p', {textContent: 'Choose classes, skills, gear, curios, spells and passives. The app works out the damage while you build, and writes the result as text for Discord.'}),

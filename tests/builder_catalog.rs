@@ -231,7 +231,7 @@ fn a_whole_weapon_can_be_made_of_one_material() {
 fn small_nodes_show_names_instead_of_markup() {
     let c = Catalog::get();
     assert!(c.small.iter().all(|n| !n.name.contains('{')), "{:?}", c.small.iter().find(|n| n.name.contains('{')).map(|n| &n.name));
-    // Saved builds keep the node by its id, so the id stays as the desktop app has it.
+    // Saved builds keep the node by its id, so the id must not change.
     let orb = c.small.iter().find(|n| n.name.starts_with("+3% chance for an extra Orb")).expect("an Orb node");
     assert!(orb.id.contains("orb"), "{}", orb.id);
 }

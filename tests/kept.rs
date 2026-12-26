@@ -1,4 +1,4 @@
-//! Everything that was in version 1.0.0 must stay in the app, except the exploits page.
+//! Pages, items and builds that must stay in the app.
 use serde_json::Value;
 use superior_builds::app::App;
 

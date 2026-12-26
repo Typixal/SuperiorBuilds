@@ -1,4 +1,4 @@
-// The browser engine must give the numbers of the desktop app. Run `node tools/build.mjs` first.
+// Checks the finished engine. Run `node tools/build.mjs` first.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
