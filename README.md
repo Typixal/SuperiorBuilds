@@ -1,6 +1,6 @@
 # Superior Builds Web
 
-A build planner for the Minecraft modpack SUPERIOR - RPG (1). Choose classes, skills, gear, curios, spells and passives, and it works out the damage while you build. It also has the guides, the class codex and the data tables of the Superior Builds desktop app.
+A build planner for the Minecraft modpack SUPERIOR - RPG. Choose classes, skills, gear, curios, spells and passives, and it works out the damage while you build. It also has the guides, the class codex and the data tables of the Superior Builds desktop app.
 
 Everything runs in the visitor's browser. The site is a folder of files, so it needs no server, no database and no account. Saved builds stay in the browser they were made in. **Builds > Download backup** saves them to a file, and the same window loads that file, or the desktop app's `builds.json`, back in.
 
