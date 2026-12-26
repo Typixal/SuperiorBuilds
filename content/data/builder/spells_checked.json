@@ -1,0 +1,370 @@
+{
+ "darkdoppelganger:doppel_portal": {
+  "kind": "none"
+ },
+ "gtbcs_geomancy_plus:crystalline_conduit": {
+  "kind": "none"
+ },
+ "gtbcs_geomancy_plus:geo_conductor": {
+  "kind": "none"
+ },
+ "gtbcs_geomancy_plus:seismic_surf": {
+  "kind": "none"
+ },
+ "gtbcs_geomancy_plus:weeping_wall": {
+  "kind": "none"
+ },
+ "ias_spellbooks:dragline": {
+  "kind": "none"
+ },
+ "ias_spellbooks:restorative_rain": {
+  "kind": "none"
+ },
+ "ias_spellbooks:snack_attack": {
+  "kind": "none"
+ },
+ "irons_spellbooks:abyssal_shroud": {
+  "kind": "none"
+ },
+ "irons_spellbooks:acid_orb": {
+  "kind": "none"
+ },
+ "irons_spellbooks:angel_wing": {
+  "kind": "none"
+ },
+ "irons_spellbooks:arcane_shackle": {
+  "kind": "none"
+ },
+ "irons_spellbooks:blessing_of_life": {
+  "kind": "none"
+ },
+ "irons_spellbooks:blizzard": {
+  "kind": "none"
+ },
+ "irons_spellbooks:blood_needles": {
+  "formula": {
+   "power": 1,
+   "times": 5
+  }
+ },
+ "irons_spellbooks:blood_step": {
+  "kind": "none"
+ },
+ "irons_spellbooks:charge": {
+  "kind": "none"
+ },
+ "irons_spellbooks:cleanse": {
+  "kind": "none"
+ },
+ "irons_spellbooks:cloud_of_regeneration": {
+  "kind": "none"
+ },
+ "irons_spellbooks:counterspell": {
+  "kind": "none"
+ },
+ "irons_spellbooks:echoing_strikes": {
+  "formula": {
+   "echo": 0.75,
+   "times": [
+    2,
+    1
+   ]
+  }
+ },
+ "irons_spellbooks:evasion": {
+  "kind": "none"
+ },
+ "irons_spellbooks:fortify": {
+  "kind": "none"
+ },
+ "irons_spellbooks:frostwave": {
+  "kind": "none"
+ },
+ "irons_spellbooks:gluttony": {
+  "kind": "none"
+ },
+ "irons_spellbooks:gravity_fissure": {
+  "kind": "none"
+ },
+ "irons_spellbooks:greater_heal": {
+  "kind": "none"
+ },
+ "irons_spellbooks:haste": {
+  "kind": "none"
+ },
+ "irons_spellbooks:heal": {
+  "kind": "none"
+ },
+ "irons_spellbooks:healing_circle": {
+  "kind": "none"
+ },
+ "irons_spellbooks:heartstop": {
+  "kind": "none"
+ },
+ "irons_spellbooks:heat_surge": {
+  "kind": "none"
+ },
+ "irons_spellbooks:ice_tomb": {
+  "kind": "none"
+ },
+ "irons_spellbooks:invisibility": {
+  "kind": "none"
+ },
+ "irons_spellbooks:oakskin": {
+  "kind": "none"
+ },
+ "irons_spellbooks:planar_sight": {
+  "kind": "none"
+ },
+ "irons_spellbooks:pocket_dimension": {
+  "kind": "none"
+ },
+ "irons_spellbooks:portal": {
+  "kind": "none"
+ },
+ "irons_spellbooks:recall": {
+  "kind": "none"
+ },
+ "irons_spellbooks:root": {
+  "kind": "none"
+ },
+ "irons_spellbooks:scapegoat": {
+  "kind": "none"
+ },
+ "irons_spellbooks:shield": {
+  "kind": "none"
+ },
+ "irons_spellbooks:slow": {
+  "kind": "none"
+ },
+ "irons_spellbooks:snowball": {
+  "kind": "none"
+ },
+ "irons_spellbooks:spectral_hammer": {
+  "kind": "none"
+ },
+ "irons_spellbooks:summon_ender_chest": {
+  "kind": "none"
+ },
+ "irons_spellbooks:summon_horse": {
+  "kind": "none"
+ },
+ "irons_spellbooks:telekinesis": {
+  "kind": "none"
+ },
+ "irons_spellbooks:teleport": {
+  "kind": "none"
+ },
+ "irons_spellbooks:thunderstorm": {
+  "formula": {
+   "mult": [
+    0,
+    1
+   ],
+   "times": [
+    9,
+    1
+   ]
+  }
+ },
+ "irons_spellbooks:touch_dig": {
+  "kind": "none"
+ },
+ "irons_spellbooks:wall_of_fire": {
+  "formula": {
+   "add": 0,
+   "level": 0,
+   "power": 1,
+   "weapon": 0
+  }
+ },
+ "irons_spellbooks:wololo": {
+  "kind": "none"
+ },
+ "iss_magicfromtheeast:cloud_ride": {
+  "kind": "none"
+ },
+ "iss_magicfromtheeast:drapes_of_reflection": {
+  "kind": "none"
+ },
+ "legendary_spellbooks:ambush_thorns": {
+  "kind": "none"
+ },
+ "legendary_spellbooks:annihilation_shockwave": {
+  "base": 6,
+  "per": 2,
+  "formula": {
+   "power": 1
+  }
+ },
+ "legendary_spellbooks:flameborn_drift": {
+  "base": 4,
+  "per": 1,
+  "formula": {
+   "power": 1
+  }
+ },
+ "legendary_spellbooks:possessed_wing": {
+  "kind": "none"
+ },
+ "legendary_spellbooks:quad_tornado": {
+  "kind": "none"
+ },
+ "legendary_spellbooks:tornado": {
+  "kind": "none"
+ },
+ "refined_mod:create_bonfire": {
+  "kind": "none"
+ },
+ "roacw:burning_meteor": {
+  "more": [
+   {
+    "add": 2,
+    "power": 0.35
+   }
+  ]
+ },
+ "somakespells:blessed_connection": {
+  "kind": "none"
+ },
+ "somakespells:blessing": {
+  "kind": "none"
+ },
+ "somakespells:blood_rush": {
+  "kind": "none"
+ },
+ "somakespells:bloodmark": {
+  "formula": {
+   "add": 2.5,
+   "level": 1.5,
+   "power": 0.35,
+   "weapon": 0.0,
+   "times": [
+    16,
+    2
+   ]
+  }
+ },
+ "somakespells:chain_connection": {
+  "kind": "none"
+ },
+ "somakespells:comforting_lullaby": {
+  "kind": "none"
+ },
+ "somakespells:custodia_caeli": {
+  "kind": "none"
+ },
+ "somakespells:devil_trigger": {
+  "formula": {
+   "add": 4,
+   "level": 2
+  }
+ },
+ "somakespells:earthbound": {
+  "kind": "none"
+ },
+ "somakespells:eldritch_gambit": {
+  "kind": "none"
+ },
+ "somakespells:ender_corruption": {
+  "kind": "none"
+ },
+ "somakespells:evocation_fortitude": {
+  "kind": "none"
+ },
+ "somakespells:guardian_connection": {
+  "kind": "none"
+ },
+ "somakespells:render_rush": {
+  "formula": {
+   "add": 5,
+   "level": 1
+  }
+ },
+ "somakespells:reverberation": {
+  "kind": "none"
+ },
+ "somakespells:ritual_flame": {
+  "kind": "none"
+ },
+ "somakespells:rose_secret": {
+  "kind": "none"
+ },
+ "somakespells:slumber_melody": {
+  "kind": "none"
+ },
+ "somakespells:spirit_empowerment": {
+  "kind": "none"
+ },
+ "somakespells:submerge": {
+  "kind": "none"
+ },
+ "somakespells:symmetry_empowerment": {
+  "kind": "none"
+ },
+ "superior_lib:sky_edge": {
+  "formula": {
+   "weapon": 1,
+   "times": [
+    3,
+    1
+   ]
+  }
+ },
+ "traveloptics:apex_harvest": {
+  "kind": "none"
+ },
+ "traveloptics:astral_sense": {
+  "kind": "none"
+ },
+ "traveloptics:beast_beneath": {
+  "formula": {
+   "mult": [
+    0,
+    3
+   ]
+  }
+ },
+ "traveloptics:blackout": {
+  "kind": "none"
+ },
+ "traveloptics:blink": {
+  "kind": "none"
+ },
+ "traveloptics:call_forth_the_dead_king": {
+  "kind": "none"
+ },
+ "traveloptics:em_pulse": {
+  "kind": "none"
+ },
+ "traveloptics:flames_reborn": {
+  "kind": "none"
+ },
+ "traveloptics:jet_steam": {
+  "kind": "none"
+ },
+ "traveloptics:lingering_strain": {
+  "kind": "none"
+ },
+ "traveloptics:rainfall": {
+  "kind": "none"
+ },
+ "traveloptics:reversal": {
+  "kind": "none"
+ },
+ "traveloptics:spectral_blink": {
+  "kind": "none"
+ },
+ "traveloptics:vigor_siphon": {
+  "kind": "none"
+ },
+ "wind_spellbooks:almighty_push": {
+  "kind": "none"
+ },
+ "wind_spellbooks:tailwind": {
+  "kind": "none"
+ },
+ "wind_spellbooks:wind_jump": {
+  "kind": "none"
+ }
+}

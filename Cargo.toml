@@ -1,0 +1,22 @@
+[package]
+name = "superior-builds-web"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "superior_builds"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[profile.release]
+strip = true
+
+# The engine for the browser: small and fast matter more than build time.
+[profile.web]
+inherits = "release"
+lto = true
+codegen-units = 1
+panic = "abort"

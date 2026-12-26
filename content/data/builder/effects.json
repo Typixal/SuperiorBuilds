@@ -1,0 +1,512 @@
+{
+ "attributeslib:bleeding": {
+  "dot": 0.5,
+  "name": "Bleeding"
+ },
+ "attributeslib:sundering": {
+  "for": "any",
+  "taken": 0.2,
+  "name": "Sundering"
+ },
+ "irons_spellbooks:charged": {
+  "stats": [
+   {
+    "attr": "Attack damage",
+    "op": "x",
+    "v": 0.05
+   },
+   {
+    "attr": "Movement speed",
+    "op": "x",
+    "v": 0.05
+   },
+   {
+    "attr": "Lightning spell power",
+    "op": "x",
+    "v": 0.05
+   }
+  ],
+  "name": "Charged"
+ },
+ "irons_spellbooks:hastened": {
+  "stats": [
+   {
+    "attr": "Movement speed",
+    "op": "x",
+    "v": 0.025
+   },
+   {
+    "attr": "Attack speed",
+    "op": "x",
+    "v": 0.025
+   },
+   {
+    "attr": "Cast speed",
+    "op": "x",
+    "v": 0.025
+   }
+  ],
+  "name": "Hastened"
+ },
+ "irons_spellbooks:immolate": {
+  "burst": 10,
+  "every": 3,
+  "school": "fire",
+  "name": "Immolation"
+ },
+ "irons_spellbooks:rend": {
+  "name": "Rend",
+  "stats": [
+   {
+    "attr": "Armor shred",
+    "op": "+",
+    "v": 0.05
+   }
+  ],
+  "target": true
+ },
+ "minecraft:haste": {
+  "stats": [
+   {
+    "attr": "Attack speed",
+    "op": "x",
+    "v": 0.1
+   }
+  ],
+  "name": "Haste"
+ },
+ "minecraft:poison": {
+  "dot": 0.8,
+  "name": "Poison"
+ },
+ "minecraft:speed": {
+  "stats": [
+   {
+    "attr": "Movement speed",
+    "op": "x",
+    "v": 0.2
+   }
+  ],
+  "name": "Speed"
+ },
+ "minecraft:strength": {
+  "stats": [
+   {
+    "attr": "Attack damage",
+    "op": "+",
+    "v": 3
+   }
+  ],
+  "name": "Strength"
+ },
+ "minecraft:weakness": {
+  "stats": [
+   {
+    "attr": "Attack damage",
+    "op": "+",
+    "v": -4
+   }
+  ],
+  "name": "Weakness"
+ },
+ "minecraft:wither": {
+  "dot": 0.5,
+  "name": "Wither"
+ },
+ "projectile_damage:impact": {
+  "stats": [
+   {
+    "attr": "Ranged damage",
+    "op": "%",
+    "v": 0.2
+   }
+  ],
+  "name": "Impact"
+ },
+ "superior_lib:aqua_affinity": {
+  "stats": [
+   {
+    "attr": "Aqua spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Aqua Affinity"
+ },
+ "superior_lib:aqua_vulnerability": {
+  "for": "aqua spell",
+  "taken": 0.03,
+  "name": "Aqua Vulnerability"
+ },
+ "superior_lib:arcane_vulnerability": {
+  "for": "spell",
+  "taken": 0.03,
+  "name": "Arcane Vulnerability"
+ },
+ "superior_lib:blood_affinity": {
+  "stats": [
+   {
+    "attr": "Blood spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Blood Affinity"
+ },
+ "superior_lib:blood_vulnerability": {
+  "for": "blood spell",
+  "taken": 0.03,
+  "name": "Blood Vulnerability"
+ },
+ "superior_lib:double_tap": {
+  "for": "ranged",
+  "taken": 0.05,
+  "name": "Double Tap",
+  "own": true
+ },
+ "superior_lib:eldritch_affinity": {
+  "stats": [
+   {
+    "attr": "Eldritch spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Eldritch Affinity"
+ },
+ "superior_lib:eldritch_vulnerability": {
+  "for": "eldritch spell",
+  "taken": 0.03,
+  "name": "Eldritch Vulnerability"
+ },
+ "superior_lib:ender_affinity": {
+  "stats": [
+   {
+    "attr": "Ender spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Ender Affinity"
+ },
+ "superior_lib:ender_vulnerability": {
+  "for": "ender spell",
+  "taken": 0.03,
+  "name": "Ender Vulnerability"
+ },
+ "superior_lib:evocation_affinity": {
+  "stats": [
+   {
+    "attr": "Evocation spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Evocation Affinity"
+ },
+ "superior_lib:evocation_vulnerability": {
+  "for": "evocation spell",
+  "taken": 0.03,
+  "name": "Evocation Vulnerability"
+ },
+ "superior_lib:exposed": {
+  "for": "any",
+  "taken": 0.05,
+  "name": "Exposed"
+ },
+ "superior_lib:fire_affinity": {
+  "stats": [
+   {
+    "attr": "Fire spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Fire Affinity"
+ },
+ "superior_lib:fire_vulnerability": {
+  "for": "fire spell",
+  "taken": 0.03,
+  "name": "Fire Vulnerability"
+ },
+ "superior_lib:fortitude": {
+  "stats": [
+   {
+    "attr": "Max health",
+    "op": "%",
+    "v": 0.05
+   }
+  ],
+  "name": "Fortitude"
+ },
+ "superior_lib:geo_affinity": {
+  "stats": [
+   {
+    "attr": "Geo spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Geo Affinity"
+ },
+ "superior_lib:geo_vulnerability": {
+  "for": "geo spell",
+  "taken": 0.03,
+  "name": "Geo Vulnerability"
+ },
+ "superior_lib:holy_affinity": {
+  "stats": [
+   {
+    "attr": "Holy spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Holy Affinity"
+ },
+ "superior_lib:holy_vulnerability": {
+  "for": "holy spell",
+  "taken": 0.03,
+  "name": "Holy Vulnerability"
+ },
+ "superior_lib:ice_affinity": {
+  "stats": [
+   {
+    "attr": "Ice spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Ice Affinity"
+ },
+ "superior_lib:ice_vulnerability": {
+  "for": "ice spell",
+  "taken": 0.03,
+  "name": "Ice Vulnerability"
+ },
+ "superior_lib:jolly_roger": {
+  "stats": [
+   {
+    "attr": "Firearm damage",
+    "op": "%",
+    "v": 0.05
+   }
+  ],
+  "name": "Jolly Roger"
+ },
+ "superior_lib:lesser_haste": {
+  "stats": [
+   {
+    "attr": "Attack speed",
+    "op": "%",
+    "v": 0.05
+   }
+  ],
+  "name": "Lesser Haste"
+ },
+ "superior_lib:lesser_speed": {
+  "stats": [
+   {
+    "attr": "Movement speed",
+    "op": "%",
+    "v": 0.05
+   }
+  ],
+  "name": "Lesser Speed"
+ },
+ "superior_lib:lesser_strength": {
+  "stats": [
+   {
+    "attr": "Attack damage",
+    "op": "x",
+    "v": 0.05
+   }
+  ],
+  "name": "Lesser Strength"
+ },
+ "superior_lib:life_steal": {
+  "stats": [
+   {
+    "attr": "Life steal",
+    "op": "+",
+    "v": 0.03
+   }
+  ],
+  "name": "Life Steal"
+ },
+ "superior_lib:lightning_affinity": {
+  "stats": [
+   {
+    "attr": "Lightning spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Lightning Affinity"
+ },
+ "superior_lib:lightning_vulnerability": {
+  "for": "lightning spell",
+  "taken": 0.03,
+  "name": "Lightning Vulnerability"
+ },
+ "superior_lib:melee_vulnerability": {
+  "for": "melee",
+  "taken": 0.03,
+  "name": "Melee Vulnerability"
+ },
+ "superior_lib:nature_affinity": {
+  "stats": [
+   {
+    "attr": "Nature spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Nature Affinity"
+ },
+ "superior_lib:nature_vulnerability": {
+  "for": "nature spell",
+  "taken": 0.03,
+  "name": "Nature Vulnerability"
+ },
+ "superior_lib:projectile_vulnerability": {
+  "for": "ranged",
+  "taken": 0.03,
+  "name": "Projectile Vulnerability"
+ },
+ "superior_lib:rapid_fire": {
+  "stats": [
+   {
+    "attr": "Fire rate",
+    "op": "%",
+    "v": 0.05
+   }
+  ],
+  "name": "Rapid Fire"
+ },
+ "superior_lib:rapid_shot": {
+  "stats": [
+   {
+    "attr": "Draw speed",
+    "op": "%",
+    "v": 0.05
+   },
+   {
+    "attr": "Throwable use speed",
+    "op": "%",
+    "v": 0.05
+   },
+   {
+    "attr": "Reload speed multiplier",
+    "op": "%",
+    "v": 0.05
+   }
+  ],
+  "name": "Rapid Shot"
+ },
+ "superior_lib:smoldering": {
+  "burn": 1,
+  "name": "Smoldering"
+ },
+ "superior_lib:speed_cola": {
+  "stats": [
+   {
+    "attr": "Reload speed multiplier",
+    "op": "%",
+    "v": 0.05
+   }
+  ],
+  "name": "Speed Cola"
+ },
+ "superior_lib:spirit_affinity": {
+  "stats": [
+   {
+    "attr": "Spirit spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Spirit Affinity"
+ },
+ "superior_lib:spirit_vulnerability": {
+  "for": "spirit spell",
+  "taken": 0.03,
+  "name": "Spirit Vulnerability"
+ },
+ "superior_lib:static_shock": {
+  "cast": "irons_spellbooks:chain_lightning",
+  "on": "hit",
+  "chance": 0.05,
+  "name": "Static Shock"
+ },
+ "superior_lib:storm_charge": {
+  "cast": "superior_lib:lightning_despair",
+  "on": "melee_hit",
+  "name": "Storm Charge",
+  "own": true
+ },
+ "superior_lib:strong_armor": {
+  "stats": [
+   {
+    "attr": "Armor",
+    "op": "x",
+    "v": 0.05
+   },
+   {
+    "attr": "Armor toughness",
+    "op": "+",
+    "v": 1
+   }
+  ],
+  "name": "Strong Armor"
+ },
+ "superior_lib:symmetry_affinity": {
+  "stats": [
+   {
+    "attr": "Symmetry spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Symmetry Affinity"
+ },
+ "superior_lib:symmetry_vulnerability": {
+  "for": "symmetry spell",
+  "taken": 0.03,
+  "name": "Symmetry Vulnerability"
+ },
+ "superior_lib:touch_of_divinity": {
+  "stats": [
+   {
+    "attr": "Attack damage",
+    "op": "x",
+    "v": 0.05
+   },
+   {
+    "attr": "Attack speed",
+    "op": "%",
+    "v": 0.05
+   }
+  ],
+  "name": "Touch of Divinity"
+ },
+ "superior_lib:venom": {
+  "dot": 0.5,
+  "name": "Venom"
+ },
+ "superior_lib:wind_affinity": {
+  "stats": [
+   {
+    "attr": "Wind spell power",
+    "op": "%",
+    "v": 0.1
+   }
+  ],
+  "name": "Wind Affinity"
+ },
+ "superior_lib:wind_vulnerability": {
+  "for": "wind spell",
+  "taken": 0.03,
+  "name": "Wind Vulnerability"
+ }
+}

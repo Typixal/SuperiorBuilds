@@ -1,0 +1,177 @@
+{
+ "nav": [
+  "/pages/max-damage.html",
+  "/pages/max-spell.html",
+  "/pages/commands.html",
+  "/pages/all-builds.html#builds",
+  "/pages/all-builds.html#pairs",
+  "/pages/all-builds.html#start",
+  "/pages/all-builds.html#curses",
+  "/pages/all-builds.html#tree",
+  "/pages/all-builds.html#gear",
+  "/pages/all-builds.html#spells",
+  "/pages/all-builds.html#mats",
+  "/pages/all-builds.html#terms",
+  "/codex/index.html#all",
+  "/codex/index.html#combos",
+  "/codex/index.html#builds",
+  "/api/table/skills",
+  "/api/table/passives",
+  "/api/table/multipliers",
+  "/api/table/beams"
+ ],
+ "builds": [
+  [
+   "kensei",
+   "Venom crit duelist"
+  ],
+  [
+   "mercenary",
+   "Twin repeater storm"
+  ],
+  [
+   "shaman",
+   "Backstab assassin"
+  ],
+  [
+   "stormborn",
+   "Frozen lightning thrower"
+  ],
+  [
+   "nomad",
+   "Mounted phantom archer"
+  ],
+  [
+   "plague_doctor",
+   "Rat swarm shotgun"
+  ],
+  [
+   "guardian",
+   "Holy sanctuary healer"
+  ],
+  [
+   "juggernaut",
+   "War cry fortress"
+  ],
+  [
+   "berserker",
+   "Bloodlust axe thrower"
+  ],
+  [
+   "bloodripper",
+   "Bleed and execute"
+  ],
+  [
+   "battlemage",
+   "Chain-casting storm mage"
+  ],
+  [
+   "conjurer",
+   "Endless servant army"
+  ],
+  [
+   "disciple",
+   "Invisible fire monk"
+  ],
+  [
+   "monk",
+   "Harmony strike cleric"
+  ],
+  [
+   "vampire",
+   "Night stalker"
+  ],
+  [
+   "runeweaver",
+   "Font-weaving archmage"
+  ],
+  [
+   "trickster",
+   "Thousand knife volley"
+  ],
+  [
+   "shinobi",
+   "Shuriken ghost"
+  ],
+  [
+   "spellblade",
+   "Combo spellsword"
+  ],
+  [
+   "soulbinder",
+   "Dominion warlord"
+  ],
+  [
+   "warmonger",
+   "Thunder drop-kick brawler"
+  ],
+  [
+   "pirate",
+   "Rum-soaked broadside"
+  ],
+  [
+   "gunslinger",
+   "Freedom headshot engine"
+  ],
+  [
+   "reaper",
+   "Hellfire grappler"
+  ],
+  [
+   "paladin",
+   "Twin greatsword crusader"
+  ]
+ ],
+ "pairs": [
+  "Execution chain",
+  "Endless Death Sentence",
+  "Proc storm",
+  "Frost gatling",
+  "Unkillable court"
+ ],
+ "counts": {
+  "it": 1892,
+  "cl": 25,
+  "sp": 847,
+  "mt": 330,
+  "ks": 183,
+  "gm": 28,
+  "el": 38,
+  "as": 20,
+  "gl": 228
+ },
+ "anchors": {
+  "max-damage": [
+   "answer",
+   "beam",
+   "beams",
+   "execute",
+   "other",
+   "slam"
+  ],
+  "max-spell": [
+   "classes",
+   "gear",
+   "passives",
+   "rotation",
+   "stages",
+   "why"
+  ],
+  "commands": [
+   "avoid",
+   "boss",
+   "damage",
+   "gear",
+   "move",
+   "reset",
+   "save",
+   "skills",
+   "spells",
+   "start",
+   "stats"
+  ],
+  "all-builds": [
+   "list"
+  ]
+ }
+}

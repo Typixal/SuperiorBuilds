@@ -1,0 +1,20 @@
+/* app theme: one look for every embedded page */
+html:root{color-scheme:dark;--bg:#131517;--ink:#ecebe7;--fg:#ecebe7;--mut:#a4a8ad;--dim:#a4a8ad;--line:#33383e;--ln:#33383e;
+ --card:#1b1e21;--pan:#1b1e21;--p:#1b1e21;--p2:#262a2f;--slot:#262a2f;--lo:#0c0d0f;--ac:#f2b84b;--acc:#86c5f7;scrollbar-color:#4a5057 transparent}
+html body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-size:16px;background:var(--bg)}
+html body :is(h1,h2,h3,h4),html body :is(.cl,.cd .t,.pr,.fx,.lk>,.tq) b,html body .tabs button{font-family:Bahnschrift,"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+html body h1{font-size:30px}
+button,select,input{border:1px solid var(--line);border-radius:6px}
+button:hover{background:#33383e}
+button[aria-pressed=true],button[aria-selected=true],button.ok{background:var(--ac);color:#1b1405;border-color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac)}
+/* builds page: the app's own tabs replace its header */
+header.top{display:none}
+.hero,.it,details,.wrap,.c,.tot span,dialog,.s{border-radius:8px}
+.s,dialog{border:1px solid var(--line)}
+/* codex: the app's tabs replace its title and links */
+.rail header h1,.rail .nav{display:none}
+.rail header{padding-top:12px}
+.hero h2{font-size:clamp(30px,4vw,44px)}
+.app .hero{border-radius:0}
+body>main#m{padding-top:22px}

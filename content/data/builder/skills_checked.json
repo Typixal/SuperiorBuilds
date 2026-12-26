@@ -1,0 +1,323 @@
+{
+ "battlemage/Arcane Refraction": "none",
+ "battlemage/Arcane Synergy": "none",
+ "battlemage/Covenant of Power": [
+  {
+   "kind": "buff",
+   "effect": "superior_lib:{school}_affinity",
+   "name": "School Affinity",
+   "on": "state",
+   "v": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "stacks": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "max": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "mode": "level",
+   "self": true
+  }
+ ],
+ "battlemage/Warpath": "none",
+ "berserker/Valkyrja": "none",
+ "bloodripper/Spray Of Blood": "none",
+ "disciple/Hellfire": "none",
+ "guardian/Brotherhood": "none",
+ "guardian/Burden of Oaths": [
+  {
+   "kind": "buff",
+   "effect": "superior_lib:strong_armor",
+   "name": "Strong Armor",
+   "on": "state",
+   "v": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "stacks": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "max": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "mode": "level",
+   "self": true,
+   "when": "At least 10 enemies near you"
+  },
+  {
+   "kind": "buff",
+   "effect": "superior_lib:lesser_haste",
+   "name": "Lesser Haste",
+   "on": "state",
+   "v": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "stacks": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "max": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "seconds": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "mode": "level",
+   "self": true,
+   "when": "At least 10 enemies near you",
+   "perk": "March Unbowed"
+  }
+ ],
+ "guardian/Inspire": "none",
+ "guardian/Recursive Light": "none",
+ "guardian/Sacred Pool": "none",
+ "guardian/Sanctified": "none",
+ "juggernaut/Harbinger": "none",
+ "kensei/Anaconda": "none",
+ "kensei/Boa": "none",
+ "kensei/Naga": "none",
+ "kensei/Viper": [
+  {
+   "kind": "buff",
+   "effect": "superior_lib:venom",
+   "name": "Venom",
+   "on": "crit",
+   "v": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "stacks": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "max": [
+    256,
+    256,
+    256,
+    256,
+    256
+   ],
+   "seconds": [
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "mode": "stack",
+   "self": false
+  }
+ ],
+ "mercenary/Pursuit": "none",
+ "mercenary/Shatterpoint": "none",
+ "nomad/Avarice": "none",
+ "nomad/Beast Whisperer": "none",
+ "nomad/Full Tilt": "none",
+ "nomad/Seismic Shot": "none",
+ "nomad/Sisyphean Thrall": "none",
+ "nomad/Zipline": "none",
+ "paladin/Oriflamme": "none",
+ "paladin/The Tithe": "none",
+ "pirate/Buckshot and Bilgewater": "none",
+ "pirate/Silver and Gold": "none",
+ "pirate/Skull and Crossbones": [
+  {
+   "kind": "buff",
+   "effect": "superior_lib:jolly_roger",
+   "name": "Jolly Roger",
+   "on": "state",
+   "v": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "stacks": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "max": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seconds": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "mode": "level",
+   "self": true
+  }
+ ],
+ "plague_doctor/Pied Piper": "none",
+ "reaper/Cinderchain": "none",
+ "runeweaver/Concentrated Sorcery": "none",
+ "runeweaver/Elemental Nexus": [
+  {
+   "kind": "buff",
+   "effect": "superior_lib:{school}_vulnerability",
+   "name": "School Vulnerability",
+   "on": "spell_hit",
+   "v": [
+    0.02,
+    0.04,
+    0.06,
+    0.08,
+    0.1
+   ],
+   "stacks": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "max": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "seconds": [
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "mode": "level",
+   "perk": "Hostile Nexus"
+  }
+ ],
+ "runeweaver/Runic Reclamation": "none",
+ "shaman/Parallax": "none",
+ "shaman/Shaman's Edge": "none",
+ "shaman/Temporal Recall": "none",
+ "shinobi/Echoing Steel": [
+  {
+   "kind": "echo",
+   "on": "projectile_hit",
+   "share": [
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "v": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25
+   ],
+   "weapon": true
+  }
+ ],
+ "shinobi/Recall Storm": "none",
+ "shinobi/Shadow Deflection": "none",
+ "shinobi/Shadow Pierce": "none",
+ "shinobi/Shadow Step": [
+  {
+   "kind": "strike",
+   "on": "use",
+   "share": [
+    0.75,
+    1.4,
+    2.25,
+    3.3,
+    5.25
+   ],
+   "v": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cooldown": [
+    20,
+    17.5,
+    15,
+    12.5,
+    10
+   ],
+   "when": "You are invisible"
+  }
+ ],
+ "shinobi/Spiritbound Leap": "none",
+ "soulbinder/Kneel... Or Be Ripped Asunder": "none",
+ "trickster/Hogpothecary": "none",
+ "vampire/Blood Bath": "none",
+ "vampire/Bloodletting": "none",
+ "vampire/Dark Flight": "none"
+}

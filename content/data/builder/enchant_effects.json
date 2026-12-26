@@ -1,0 +1,11 @@
+{
+ "minecraft:sharpness": {"for": "melee", "flat": 0.5, "base": 0.5},
+ "minecraft:smite": {"for": "melee", "flat": 2.5, "when": "Target is undead"},
+ "minecraft:bane_of_arthropods": {"for": "melee", "flat": 2.5, "when": "Target is an arthropod"},
+ "minecraft:impaling": {"for": "melee", "flat": 2.5, "when": "Target is a water creature"},
+ "minecraft:power": {"for": "ranged", "more": 0.08},
+ "minecraft:fire_aspect": {"for": "melee", "burn": 1.0},
+ "minecraft:flame": {"for": "ranged", "burn": 1.0},
+ "apotheosis:bane_of_illagers": {"for": "melee", "flat": 1.5, "when": "Target is an illager"},
+ "minecraft:sweeping": {"for": "melee"}
+}

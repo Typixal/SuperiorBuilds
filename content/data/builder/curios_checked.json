@@ -1,0 +1,8 @@
+{
+  "artifacts:crystal_heart": {"stats": [{"attr": "Max health", "op": "+", "v": 10}]},
+  "artifacts:feral_claws": {"stats": [{"attr": "Attack speed", "op": "+", "v": 0.4}]},
+  "artifacts:power_glove": {"stats": [{"attr": "Attack damage", "op": "+", "v": 4}]},
+  "artifacts:steadfast_spikes": {"stats": [{"attr": "Knockback resistance", "op": "+", "v": 1}]},
+  "roacw:elemental_gauntlet": {"category": "Curio", "kind": "Hands", "stats": [{"attr": "Attack damage", "op": "+", "v": 5}, {"attr": "Attack speed", "op": "%", "v": 0.15}, {"attr": "Critical chance", "op": "%", "v": 0.15}]},
+  "roacw:elemental_quiver": {"stats": [{"attr": "Arrow damage", "op": "%", "v": 0.3}, {"attr": "Arrow velocity", "op": "%", "v": 1}, {"attr": "Draw speed", "op": "%", "v": 0.5}, {"attr": "Critical chance", "op": "%", "v": 0.25}]}
+}

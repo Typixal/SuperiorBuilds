@@ -1,0 +1,67 @@
+{
+  "axe_throwing": [{ "name": "Throw", "shots": 1, "time": 0.55, "when": "Throwing instead of swinging" }],
+  "blade_spear": [{ "name": "Throw", "shots": 1, "time": 0.55, "when": "Throwing instead of swinging" }],
+  "blade_throwing_knife": [{ "name": "Throw", "shots": 1, "time": 0.55, "when": "Throwing instead of swinging" }],
+  "hammer": [{ "name": "Throw", "shots": 1, "time": 0.55, "when": "Throwing instead of swinging" }],
+  "shuriken": [
+    { "name": "Threefold Throw", "shots": 3, "time": 1, "cooldown": [1, -0.225], "material": "-0.05 * [material.flexibility]", "least": 0.2,
+      "echoes": ["Charged Throws", "Frozen Throws", "Elemental Impact", "Threefold Strike"] }
+  ],
+  "bow_arms_recurve": [{ "name": "Crouching Volley", "hit": [1.5, 0], "every": [1, 0], "when": "Crouching" }],
+  "crossbow_stock_repeater": [{ "name": "Homing Shot", "plain": true }],
+  "cutlass": [{ "name": "Finishing Thrust", "hit": [1.25, 0.55], "crit": [0.05, 0.45], "every": [4, 0] }],
+  "cleaver": [
+    { "name": "Cleaving Spin", "hit": [0.5, 0.5], "times": 4, "time": 0.9, "cooldown": [9.5, -5],
+      "material": "0.1 * [material.density] - 0.4 * [material.flexibility]" }
+  ],
+  "blade_dirk": [
+    { "name": "Disembowel", "hit": [1, 0], "per": { "stack": "Laceration", "each": [0.06, 0.09], "max": 3 }, "time": 0.85, "cooldown": [14, -9], "levels": [0, 2], "echoes": ["Echoing Disembowel"] },
+    { "name": "Disembowel", "hit": [2, 0], "per": { "stack": "Laceration", "each": [0.06, 0.09], "max": 3 }, "time": 1.85, "cooldown": [14, -9], "levels": [3, 10], "echoes": ["Echoing Disembowel"] }
+  ],
+  "blade_trident": [
+    { "name": "Throw", "shots": 1, "time": 0.55, "when": "Throwing instead of swinging" },
+    { "name": "Trident Storm Charge", "spell": "superior_lib:electric_rain", "level": [1, 10], "every": [10, -5], "extra": true },
+    { "name": "Trident Storm Surge", "spell": "superior_lib:lightning_wave", "level": [1, 0], "every": [10, -5], "extra": true, "levels": [10, 10] }
+  ],
+  "blade_greathammer": [
+    { "name": "Pulverize", "spell": "gtbcs_geomancy_plus:eroding_boulder", "level": [1, 5], "cooldown": [1, 0], "echoes": ["Boulder Aftershock"] },
+    { "name": "Hammerfall", "spell": "superior_lib:geo_wave", "level": [1, 5], "time": 1, "cooldown": [14, -9] }
+  ],
+  "blade_war_sickle": [{ "name": "Harvest", "strikes": ["rpg_series:swipe"], "hit": [1, 1], "cooldown": [8, 0] }],
+  "blade_scythe": [{ "name": "Reaping Grasp", "plain": true }, { "name": "Soul Cleave", "strikes": ["rpg_series:cleave"], "cooldown": [15, -10], "when": "Target is cursed" }],
+  "blade_sickle": [{ "name": "Grave Harvest", "skip": "raises a helper from a kill" }],
+  "quarterstaff": [
+    { "name": "Harmony Strike", "strikes": ["rpg_series:swift_strikes", "rpg_series:smash", "rpg_series:cleave"], "chain": true, "cooldown": [15, -10] }
+  ],
+  "blade_katana": [{ "name": "Flowing Edge", "hit": [1, 0], "crit_damage": [0.05, 0.45], "chain": true, "cooldown": [8, -2.5] }],
+  "handheld_claws": [{ "name": "Eviscerate", "strikes": ["rpg_series:thrust"], "cooldown": [3, 0] }],
+  "blade_greatsword": [
+    { "name": "Whirling Blade", "strikes": ["rpg_series:whirlwind"], "hold": 0.4, "mana": [0.1, -0.05] },
+    { "name": "Holy Shield", "plain": true }
+  ],
+  "handheld_knuckles": [
+    { "name": "Drop Kick", "hit": [0.6, 0], "rate": "Kicks per minute", "extra": true },
+    { "name": "Elbow Drop", "spell": "superior_lib:geo_wave", "level": [1, 5], "rate": "Elbow drops per minute", "time": 1 }
+  ],
+  "blade_dagger": [
+    { "name": "Death Sentence", "spell": "superior_lib:ender_slash", "level": [1, 4], "cooldown": [15, -10], "echoes": ["Shadow Echo"] },
+    { "name": "Backstab Veil", "plain": true }
+  ],
+  "handheld_gauntlets": [{ "name": "Tectonic Fist", "hit": [1, 0.9], "school": "Nature", "time": 1.5, "cooldown": [10, -5] }],
+  "blade_battleaxe": [
+    { "name": "Bloodied Arc", "hit": [1, 0], "per": { "stack": "Missing health (percent)", "each": [0.015, 0.01], "max": 100 }, "time": 1, "cooldown": [14, -4] }
+  ],
+  "blade_zweihaender": [{ "name": "Heavenfall", "hit": [2, 0.85], "time": 1.5, "cooldown": [18, -5] }],
+  "blade_longsword": [{ "name": "Measured Counter", "skip": "needs an enemy's hit to answer" }],
+  "blade_rapier": [{ "name": "Duelist Mark", "plain": true }],
+  "blade_halberd": [{ "name": "Font of Light", "plain": true }],
+  "handheld_katar": [{ "name": "Abaddon", "plain": true }],
+  "blade_whip": [{ "name": "Soul Drinker", "plain": true }, { "name": "Enslaved Corpse", "skip": "raises a helper from a kill" }],
+  "blade_runic": [{ "name": "Kinetic Conversion", "plain": true }],
+  "blade_runic_conductor": [
+    { "name": "Runic Beam", "skip": "add a beam spell of your school to count it" },
+    { "name": "Conduit Harvest", "plain": true },
+    { "name": "Conduit Siphon", "plain": true }
+  ],
+  "blade_chain_blade": [{ "name": "Grapple", "plain": true }]
+}

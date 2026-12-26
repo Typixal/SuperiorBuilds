@@ -1,0 +1,1142 @@
+[
+ {
+  "name": "Absorption",
+  "type": "Effect",
+  "text": "Unused absorption hearts expire when the effect ends."
+ },
+ {
+  "name": "Adaptation",
+  "type": "Effect",
+  "text": "Critical hits, headshots, backstabs, and hits received while Frozen or affected by Gravity Well grant one level. Each level reduces damage from these hits by 5%, up to 50%."
+ },
+ {
+  "name": "Aegis",
+  "type": "Effect",
+  "text": "Grants Armor and Spell Resistance to any element"
+ },
+ {
+  "name": "Ailment",
+  "type": "Term",
+  "text": "Bleeding, Venom and Poison."
+ },
+ {
+  "name": "Almighty Push",
+  "type": "Spell",
+  "text": "Create a area of wind around you knocking back creatures in every directions, causing damage if they impact a wall"
+ },
+ {
+  "name": "Angel Wings",
+  "type": "Effect",
+  "text": "Grants spectral elytra wings"
+ },
+ {
+  "name": "Aqua Blade",
+  "type": "Spell",
+  "text": "Launch a spectral sword toward your crosshair."
+ },
+ {
+  "name": "Arcane Charge",
+  "type": "Effect",
+  "text": "Spellblade abilities consume one level instead of Mana."
+ },
+ {
+  "name": "Arcane Essence",
+  "type": "Term",
+  "text": "A resource consumed by Beams. At 25, your next Beam consumes all of it to empower that Beam."
+ },
+ {
+  "name": "Arcane Font",
+  "type": "Term",
+  "text": "An area of one spell school that benefits you and allies inside it. ▸ Fire   ▸ Ice   ▸ Lightning   ▸ Aqua   ▸ Earth   ▸ Nature   ▸ Blood   ▸ Holy   ▸ Ender   ▸ Evocation"
+ },
+ {
+  "name": "Arcane Shackle",
+  "type": "Spell",
+  "text": "Hurl a bundle of arcane chains. Upon hitting a creature, cause three chains to bind it to the ground, each applying a tethering force. On miss, three chains lash out to unique nearby creatures. Chains can be damaged or dispelled."
+ },
+ {
+  "name": "Arcane Vulnerability",
+  "type": "Effect",
+  "text": "Each level reduces spell resistance by 3% of base."
+ },
+ {
+  "name": "Ascension",
+  "type": "Effect",
+  "text": "Provides lingering weightlessness from the Ascension spell"
+ },
+ {
+  "name": "Backstab",
+  "type": "Term",
+  "text": "Every valid hit from behind lands a Backstab when the equipped weapon provides MIAPI Backstab. A Backstab is always a critical hit, so Critical Damage scales it."
+ },
+ {
+  "name": "Bagua Array Circle",
+  "type": "Spell",
+  "text": "Summon a Bagua Circle at designated area, damaging undead mob inside and give its owner Reversal Healing effect"
+ },
+ {
+  "name": "Ball Lightning",
+  "type": "Spell",
+  "text": "Conjure an orb of lightning that slowly moves forward, damaging creatures it phases through and bouncing off blocks."
+ },
+ {
+  "name": "Battle Banner",
+  "type": "Effect",
+  "text": "Increases attack speed and knockback resistance"
+ },
+ {
+  "name": "Beams",
+  "type": "Term",
+  "text": "The spells listed below consume Mana while channeled. Aim at an allied object to build Supercharge from Mana spent when the corresponding skill or perk is learned. Other ray and beam-shaped spells do not build charge. ▸ Lesser Aqua Beam   ▸ Lesser Blood Beam   ▸ Lesser Geo Beam   ▸ Lesser Ender Beam   ▸ Lesser Evocation Beam   ▸ Lesser Fire Beam   ▸ Lesser Ice Beam   ▸ Lesser Holy Beam   ▸ Lesser Lightning Beam   ▸ L"
+ },
+ {
+  "name": "Berserk",
+  "type": "Effect",
+  "text": "At 25% health, each level grants +1% to critical hit chance and +1% to critical hit damage. Each full 1% of maximum health lost below 25% adds the same bonuses again."
+ },
+ {
+  "name": "Blood Affinity",
+  "type": "Effect",
+  "text": "Each level increases blood spell power by 10% of base."
+ },
+ {
+  "name": "Blood Despair",
+  "type": "Spell",
+  "text": "Launch a flat blade in the direction you face."
+ },
+ {
+  "name": "Blood Latch",
+  "type": "Spell",
+  "text": "Bind an enemy and pull it toward you, slowing and weakening it. The binding ends with a damaging burst. A successful burst restores your health and knocks the enemy away."
+ },
+ {
+  "name": "Blood Needles",
+  "type": "Spell",
+  "text": "Create a ring of needles made from blood and fire them forward, skewering targets and healing you for 25% of damage done"
+ },
+ {
+  "name": "Blood Pillar",
+  "type": "Spell",
+  "text": "Raise a pillar that launches Blood Despair at the nearest enemy within its Arcane Font. Higher ranks launch it more often."
+ },
+ {
+  "name": "Blood Slash",
+  "type": "Spell",
+  "text": "Lunge forward and slash around the nearest target in your path. Deflect projectiles caught in the slash."
+ },
+ {
+  "name": "Blood Wave",
+  "type": "Spell",
+  "text": "Release an expanding ring of rising blocks that damages enemies and pushes them away. Higher levels increase the damage, radius and knockback."
+ },
+ {
+  "name": "Bloodlust",
+  "type": "Term",
+  "text": "Bloodlust empowers abilities as it builds. Some abilities consume Bloodlust. Bonuses scale with every point, including partial amounts. ▸ Base capacity: 100   ▸ Decay begins after 5s without gaining or spending Bloodlust   ▸ Decay: 5 Bloodlust per second   ▸ Lost on death"
+ },
+ {
+  "name": "Brew Buffs",
+  "type": "Term",
+  "text": "▸ Lesser Haste   ▸ Lesser Speed"
+ },
+ {
+  "name": "Burning Dash",
+  "type": "Spell",
+  "text": "Quickly launch yourself forward in a haze of fire, searing creatures you pass through while in a blaze."
+ },
+ {
+  "name": "Catalytic Cask",
+  "type": "Spell",
+  "text": "Create a cloud that grants Lesser Speed and Lesser Haste to you and allies every 0.5 seconds."
+ },
+ {
+  "name": "Chain Lightning",
+  "type": "Spell",
+  "text": "Start a chain of lightning from a targeted creature, causing waves of zapping magic to cascade to nearby creatures"
+ },
+ {
+  "name": "Charged",
+  "type": "Effect",
+  "text": "Increases attack damage by 10% per level, spell power by 5% per level, and speed by 20% per level"
+ },
+ {
+  "name": "Chilled",
+  "type": "Effect",
+  "text": "Decreases movement speed and doubles incoming freeze time"
+ },
+ {
+  "name": "Combat Dash",
+  "type": "Term",
+  "text": "Activate to dash in your movement direction, or where you look while stationary. Briefly evade attacks. Each skill that grants Combat Dash adds 1 charge, up to the charge cap."
+ },
+ {
+  "name": "Condemned",
+  "type": "Effect",
+  "text": "A mark whose level and source are tracked."
+ },
+ {
+  "name": "Consume",
+  "type": "Effect",
+  "text": "Grants bonus attack speed."
+ },
+ {
+  "name": "Curses",
+  "type": "Term",
+  "text": "Wither, Weakness, Lesser Weakness, Arcane Vulnerability and Soulburn."
+ },
+ {
+  "name": "Dark Servant",
+  "type": "Term",
+  "text": "Allied summons unlocked through skill choices. Each choice adds one creature to the summon pool. Random summons choose equally among unlocked creatures. Duration depends on the summoning ability. Dark Servants can be recalled by Convocation, receive summon effects, and earn Beastmaster combat XP for their owner. ▸ Royal Draugr   ▸ Elite Draugr   ▸ Spirit Samurai   ▸ Haunted Knight   ▸ Fractured Apostle   ▸ Ancient Kn"
+ },
+ {
+  "name": "Death Sentence",
+  "type": "Term",
+  "text": "Press Weapon Ability to teleport toward the enemy you are looking at within 25 blocks and cast Ender Slash. If invisible, consume Invisibility or True Invisibility to skip the dagger cooldown. Dagger mastery increases spell rank and reduces cooldown."
+ },
+ {
+  "name": "Despair",
+  "type": "Spell",
+  "text": "Launches a magical Axe Blade forward on the look direction piercing through entities in its path. Deals damage to all caught in its trajectory."
+ },
+ {
+  "name": "Disembowel",
+  "type": "Term",
+  "text": "Lunge through enemies and consume Laceration to deal more damage. Dirk mastery unlocks a charged lunge."
+ },
+ {
+  "name": "Diversion",
+  "type": "Effect",
+  "text": "Each level increases dodge chance by 5% of base."
+ },
+ {
+  "name": "Divine Chain",
+  "type": "Term",
+  "text": "Damage spreads through linked enemies, retaining 75% per link. Each enemy takes damage once. Each enemy can have up to 2 links. Links cannot form a closed loop. Linked enemies count as Shackled by the player who created the links."
+ },
+ {
+  "name": "Dominate",
+  "type": "Term",
+  "text": "Temporarily turns a valid non-boss enemy into your controlled ally. Each source states its duration and active limit."
+ },
+ {
+  "name": "Dominated",
+  "type": "Effect",
+  "text": "Fights for the player who dominated it until the effect ends. Applying it with a player as the source dominates the target; removing it frees the target."
+ },
+ {
+  "name": "Double Tap",
+  "type": "Effect",
+  "text": "Each level adds 5% projectile repeat chance."
+ },
+ {
+  "name": "Double Tap Rootbeer Cask",
+  "type": "Spell",
+  "text": "Create a cloud that grants Double Tap to you and allies every 0.5 seconds."
+ },
+ {
+  "name": "Doused",
+  "type": "Effect",
+  "text": "Each level reduces movement speed by 5%. Detonators consume Doused and apply Smoldering at its level for 4 seconds."
+ },
+ {
+  "name": "Dragon Glide",
+  "type": "Spell",
+  "text": "Cast a unstoppable force dragon ahead the caster, deal damage to anything on its path, can break magic shield with a chance"
+ },
+ {
+  "name": "Drop Kick",
+  "type": "Term",
+  "text": "The hold begins when Drop Kick is ready, including after Elbow Drop recovery, and slows your fall. Holding builds Thunder Clap Charge. After a Flash Kick, releasing ends the hold."
+ },
+ {
+  "name": "Earthquake",
+  "type": "Spell",
+  "text": "Conjure an earthquake around a targeted creature or location, causing tremors to ripple through the ground, damaging and slowing creatures in the area."
+ },
+ {
+  "name": "Elbow Drop",
+  "type": "Term",
+  "text": "Launching clears Slow Falling. Landing triggers Geo Wave. Every 2 Knuckles Mastery levels raises its spell level by 1."
+ },
+ {
+  "name": "Electric Rain",
+  "type": "Spell",
+  "text": "Summon 8 lightning orbs above an enemy. Each orb strikes a nearby enemy and chains lightning from successful hits. Chain damage retains 70% of its previous value with each jump."
+ },
+ {
+  "name": "Elemental Conduit",
+  "type": "Effect",
+  "text": "Weapon swings cast a free projectile from your last elemental spell school. Held modular weapons gain matching runes."
+ },
+ {
+  "name": "Elemental Magic Resistance",
+  "type": "Effect",
+  "text": "Each level grants 2% increased fire, ice, lightning, nature, geo, and aqua magic resistance. Increased resistance scales the base resistance attribute, not the percentage of damage prevented. It does not grant immunity."
+ },
+ {
+  "name": "Elemental Prime",
+  "type": "Effect",
+  "text": "Each level gives Spell abilities 20% increased trigger chance."
+ },
+ {
+  "name": "Elemental Vulnerability",
+  "type": "Term",
+  "text": "▸ Fire Vulnerability   ▸ Ice Vulnerability   ▸ Lightning Vulnerability   ▸ Aqua Vulnerability   ▸ Geo Vulnerability"
+ },
+ {
+  "name": "Ember Fire Slash",
+  "type": "Spell",
+  "text": "Launch a fiery crescent that pierces enemies, deals 25% weapon damage, and applies Smoldering and 1 level of Fire Vulnerability. Fire Vulnerability lasts 4s, plus 2s per additional spell level. Repeat Ember Slash hits add 1 level and refresh its duration, up to 3 times the spell level."
+ },
+ {
+  "name": "Ender Slash",
+  "type": "Spell",
+  "text": "Lunge forward and slash around the nearest target in your path. Deflect projectiles caught in the slash."
+ },
+ {
+  "name": "Ender Throw",
+  "type": "Spell",
+  "text": "Throw a copy of your held item with a chance to apply the matching school Vulnerability."
+ },
+ {
+  "name": "Eroding Boulder",
+  "type": "Spell",
+  "text": "Shoots out a small boulder that explodes on contact, dealing damage to nearby enemies and applying the Erode effect."
+ },
+ {
+  "name": "Evasion",
+  "type": "Effect",
+  "text": "Each stack grants 3% evade chance, up to 10 stacks."
+ },
+ {
+  "name": "Eviscerate",
+  "type": "Term",
+  "text": "Right-click with Claws to dash. Contacting an enemy attaches you briefly. Claws mastery increases attachment duration and reduces its cooldown. The attachment cooldown starts when the attachment ends."
+ },
+ {
+  "name": "Execute",
+  "type": "Term",
+  "text": "Attempts to kill an enemy directly or deals base damage equal to the enemy's remaining Health. Damage mitigation can prevent the kill. Each ability specifies the conditions for an Execution."
+ },
+ {
+  "name": "Exposed",
+  "type": "Effect",
+  "text": "Take 5% more damage from all sources per level."
+ },
+ {
+  "name": "Finisher Readiness",
+  "type": "Effect",
+  "text": "Raises the health threshold of your next qualifying execution attack. Acceptance of that attack consumes the stored stacks."
+ },
+ {
+  "name": "Finishing Thrust",
+  "type": "Term",
+  "text": "The fourth Cutlass attack lunges forward. Cutlass mastery increases its damage, critical hit chance and chance to apply Wet to each enemy hit."
+ },
+ {
+  "name": "Fire Affinity",
+  "type": "Effect",
+  "text": "Each level increases fire spell power by 10% of base."
+ },
+ {
+  "name": "Fire Exposure",
+  "type": "Effect",
+  "text": "Each level adds 10 percentage points to tagged fire-application proc chances, up to the proc's normal cap."
+ },
+ {
+  "name": "Fire Pillar",
+  "type": "Spell",
+  "text": "Raise a pillar that releases Heat Surge and grants nearby allies Fire Resistance."
+ },
+ {
+  "name": "Fire Spit",
+  "type": "Spell",
+  "text": "Spit a cone of fire that damages enemies in front of you and sets them on fire. Walls block the cone."
+ },
+ {
+  "name": "Firebolt",
+  "type": "Spell",
+  "text": "Shoot a small projectile of fire, igniting whatever it hits."
+ },
+ {
+  "name": "Flaming Strike",
+  "type": "Spell",
+  "text": "Unleash a sweeping melee attack in the form of a wreath of flames. This spell is uninterruptible. The damage scales off of your held weapon's melee damage and enchantments."
+ },
+ {
+  "name": "Flash Kick",
+  "type": "Term",
+  "text": "Hits kick enemies upward and apply Slow Falling for 5s."
+ },
+ {
+  "name": "Flood Slash",
+  "type": "Spell",
+  "text": "Unleashes a aqua-infused slash projectile that deals damage and converts damage dealt into Mana for the caster. Hitting multiple entities increases the caster's Mana regeneration temporarily."
+ },
+ {
+  "name": "Flowing Edge",
+  "type": "Term",
+  "text": "Chain forward katana cuts with Good or Perfect timing. A miss ends the chain unless your mastery forgives it."
+ },
+ {
+  "name": "Flurry",
+  "type": "Spell",
+  "text": "Hold to unleash a rapid series of strikes, while also gaining momentum."
+ },
+ {
+  "name": "Fortitude",
+  "type": "Effect",
+  "text": "Each stack increases maximum health by 5%."
+ },
+ {
+  "name": "Frostwave",
+  "type": "Spell",
+  "text": "Cascade a wave of frost magic in a radius around you, afflicting creatures with chilled. Chilled creatures become entombed in ice when fully frozen."
+ },
+ {
+  "name": "Gang",
+  "type": "Term",
+  "text": "A group of companions with one leader and any followers. When the leader dies, all followers die and the ability that summoned the leader goes on cooldown. Dismissing the leader also dismisses all followers."
+ },
+ {
+  "name": "Geo Affinity",
+  "type": "Effect",
+  "text": "Each level increases geo spell power by 10% of base."
+ },
+ {
+  "name": "Geo Pillar",
+  "type": "Spell",
+  "text": "Raise a pillar that launches Eroding Boulders at the nearest enemy within its Arcane Font. On impact, cast Stomp toward the nearest surviving enemy within 8 blocks, if one is visible. Higher ranks launch boulders more often."
+ },
+ {
+  "name": "Geo Vulnerability",
+  "type": "Effect",
+  "text": "Reduces geo magic resistance by 3% per level."
+ },
+ {
+  "name": "Geo Wave",
+  "type": "Spell",
+  "text": "Release an expanding ring of rising earth that damages enemies and pushes them away. Higher levels increase the damage, radius and knockback."
+ },
+ {
+  "name": "Gravity Well",
+  "type": "Effect",
+  "text": "Each level reduces the bearer's tick rate by 2 ticks per second, to a minimum of 2 ticks per second."
+ },
+ {
+  "name": "Guided",
+  "type": "Effect",
+  "text": "Nearby projectiles are attracted towards you."
+ },
+ {
+  "name": "Guiding Bolt",
+  "type": "Spell",
+  "text": "Fire a slow bolt of holy energy. Creatures hit will gain the Guided effect, homing nearby projectiles in towards them"
+ },
+ {
+  "name": "Hammerfall",
+  "type": "Term",
+  "text": "Press Weapon Ability while airborne to leap in the aimed direction, protect against up to 16 blocks of descent and cast Geo Wave after landing without mana cost. Every two equipment levels increase its spell level by one."
+ },
+ {
+  "name": "Harmony Strike",
+  "type": "Term",
+  "text": "Activate Harmony Strike, then press Attack in the Good or Perfect zone to lunge forward and cast Swift Strikes, Smash, or Cleave at random. Perfect also fires a spread of 3 Guiding Bolts. Each hit narrows the zones and speeds up the cursor. A miss or timeout ends the chain."
+ },
+ {
+  "name": "Haste",
+  "type": "Spell",
+  "text": "To a targeted creature, or yourself if no creature is targeted, apply the Hastened effect, increasing movement speed, attack speed, mining speed, and cast time reduction for a duration."
+ },
+ {
+  "name": "Hastened",
+  "type": "Effect",
+  "text": "Increases movement speed, attack speed, mining speed, and cast time reduction"
+ },
+ {
+  "name": "Heat",
+  "type": "Term",
+  "text": "A resource that builds as you use certain weapons and abilities. Heat cools over time when you stop generating it."
+ },
+ {
+  "name": "Heat Surge",
+  "type": "Spell",
+  "text": "Emanate a surge of fiery magic, igniting and rending creatures in a radius around you. Rended creatures have reduced armor."
+ },
+ {
+  "name": "Holy Blade",
+  "type": "Spell",
+  "text": "Launch a spectral sword toward your crosshair."
+ },
+ {
+  "name": "Holy Blade Eruption",
+  "type": "Spell",
+  "text": "Raise a ring of swords around you. Each sword strikes as it rises and plunges back into the ground."
+ },
+ {
+  "name": "Holy Despair",
+  "type": "Spell",
+  "text": "Launch a flat blade in the direction you face."
+ },
+ {
+  "name": "Holy Falling Blade",
+  "type": "Spell",
+  "text": "Drop a greatsword onto the landing point."
+ },
+ {
+  "name": "Holy Grapple",
+  "type": "Spell",
+  "text": "Rush to an enemy, grab them, and carry them into the air. Slam them into the ground to knock them down and send out a wave of the spell's school."
+ },
+ {
+  "name": "Holy Hydra",
+  "type": "Spell",
+  "text": "Summon hydra heads that throw Holy Splitting Shuriken at enemies."
+ },
+ {
+  "name": "Holy Pillar",
+  "type": "Spell",
+  "text": "Raise a pillar that sends one healing beam to an injured ally within its Arcane Font. It prioritizes you, then the ally with the lowest health percentage. When ready, it waits for an eligible target. The beam follows that ally until its duration ends, they are fully healed, or they leave the Font. Obstructions pause healing."
+ },
+ {
+  "name": "Holy Sentinel",
+  "type": "Term",
+  "text": "A planted blade that creates a Holy. Every 2s, it triggers Holy Chain on the nearest visible enemy within 8 blocks."
+ },
+ {
+  "name": "Holy Shield",
+  "type": "Spell",
+  "text": "Raise a shield that follows your aim and blocks incoming attacks."
+ },
+ {
+  "name": "Holy Volt Strike",
+  "type": "Spell",
+  "text": "Dash forward. Hitting an enemy or a block releases a blast that hits enemies within 4 blocks. Blast damage falls off with distance."
+ },
+ {
+  "name": "Holy Vulnerability",
+  "type": "Effect",
+  "text": "Reduces holy magic resistance by 3% per level."
+ },
+ {
+  "name": "Holy Wave",
+  "type": "Spell",
+  "text": "Release an expanding ring of rising blocks that damages enemies and pushes them away. Higher levels increase the damage, radius and knockback."
+ },
+ {
+  "name": "Homing Shot",
+  "type": "Term",
+  "text": "Spend a charge to fire an arrow that applies Guided on hit. Repeater mastery extends Guided, speeds up recharge, and unlocks tracking."
+ },
+ {
+  "name": "Ice Pillar",
+  "type": "Spell",
+  "text": "Raise a pillar that fires Icicles at the nearest enemy within its Arcane Font and slows enemies inside."
+ },
+ {
+  "name": "Icicle",
+  "type": "Spell",
+  "text": "Fire a piercing bolt of cold energy in the form of an icicle, freezing those it touches."
+ },
+ {
+  "name": "Immolation",
+  "type": "Effect",
+  "text": "Upon reaching 3 stacks of Immolation, the creature explodes, dealing damage and Immolating nearby creatures"
+ },
+ {
+  "name": "Impale",
+  "type": "Spell",
+  "text": "The longer the throw is charged, the harder it hits and the further it flies."
+ },
+ {
+  "name": "Invisibility",
+  "type": "Spell",
+  "text": "Cast to briefly grant yourself true invisibility, which hides armor and held items, but immediately wears off upon dealing damage. Mobs also lose aggro."
+ },
+ {
+  "name": "Jiangshi Invoke",
+  "type": "Spell",
+  "text": "Summon 3 fast and furious Jiangshi to aid in your battle"
+ },
+ {
+  "name": "Jolly Roger",
+  "type": "Effect",
+  "text": "5% increased firearm damage per level."
+ },
+ {
+  "name": "Kinetic Conversion",
+  "type": "Term",
+  "text": "Hold Weapon Ability to guard and convert a portion of blocked damage into Mana."
+ },
+ {
+  "name": "Knockdown",
+  "type": "Term",
+  "text": "Knocks the target to the ground and applies Stunned for the knockdown's duration."
+ },
+ {
+  "name": "Laceration",
+  "type": "Effect",
+  "text": "A stackable wound."
+ },
+ {
+  "name": "Leg Sweep",
+  "type": "Term",
+  "text": "Sweep hits turn enemies away in place."
+ },
+ {
+  "name": "Lesser Haste",
+  "type": "Effect",
+  "text": "Each level increases base attack speed by 5%."
+ },
+ {
+  "name": "Lesser Resistance",
+  "type": "Effect",
+  "text": "Reduces damage taken by 5% per level."
+ },
+ {
+  "name": "Lesser Slowness",
+  "type": "Effect",
+  "text": "Each level reduces base movement speed by 3%."
+ },
+ {
+  "name": "Lesser Speed",
+  "type": "Effect",
+  "text": "Each level increases base movement speed by 5%."
+ },
+ {
+  "name": "Lesser Strength",
+  "type": "Effect",
+  "text": "Each level increases total attack damage by 5%."
+ },
+ {
+  "name": "Lesser Weakness",
+  "type": "Effect",
+  "text": "Each level reduces total attack damage by 5%."
+ },
+ {
+  "name": "Life Steal",
+  "type": "Effect",
+  "text": "Hits heal 3% of damage dealt per level."
+ },
+ {
+  "name": "Lightning Affinity",
+  "type": "Effect",
+  "text": "Each level increases lightning spell power by 10% of base."
+ },
+ {
+  "name": "Lightning Chain Grapple",
+  "type": "Spell",
+  "text": "Send a chain to an enemy and pull them to you. Grab them, carry them into the air, and slam them into the ground to knock them down and send out a wave of the spell's school."
+ },
+ {
+  "name": "Lightning Despair",
+  "type": "Spell",
+  "text": "Launch a flat blade in the direction you face."
+ },
+ {
+  "name": "Lightning Grapple",
+  "type": "Spell",
+  "text": "Rush to an enemy, grab them, and carry them into the air. Slam them into the ground to knock them down and send out a wave of the spell's school."
+ },
+ {
+  "name": "Lightning Lance",
+  "type": "Spell",
+  "text": "Hold to charge a spear made of lightning. Release to throw it like a javelin, dealing high damage to the creature it hits."
+ },
+ {
+  "name": "Lightning Pillar",
+  "type": "Spell",
+  "text": "Raise a pillar that fires Ball Lightning at the nearest enemy within its Arcane Font. Higher ranks fire more often."
+ },
+ {
+  "name": "Lightning Ray Hydra",
+  "type": "Spell",
+  "text": "Summon hydra heads that cast Lightning Ray at enemies."
+ },
+ {
+  "name": "Lightning Shockwave Cask",
+  "type": "Spell",
+  "text": "Throw a cask that triggers Shockwave on impact."
+ },
+ {
+  "name": "Lightning Slash",
+  "type": "Spell",
+  "text": "Lunge forward and slash around the nearest target in your path. Deflect projectiles caught in the slash."
+ },
+ {
+  "name": "Lightning Volt Strike",
+  "type": "Spell",
+  "text": "Dash forward. Hitting an enemy or a block releases a blast that hits enemies within 4 blocks. Blast damage falls off with distance."
+ },
+ {
+  "name": "Lightning Wave",
+  "type": "Spell",
+  "text": "Release an expanding ring of rising blocks that damages enemies and pushes them away. Higher levels increase the damage, radius and knockback."
+ },
+ {
+  "name": "Magic Missile",
+  "type": "Spell",
+  "text": "Shoot a bolt of concentrated arcane magic. Also a trademark of every wizard."
+ },
+ {
+  "name": "Marked",
+  "type": "Effect",
+  "text": "Increases damage taken from all sources"
+ },
+ {
+  "name": "Modular Shuriken",
+  "type": "Term",
+  "text": "A reusable throwing weapon."
+ },
+ {
+  "name": "Orbiter",
+  "type": "Term",
+  "text": "A Superior manifestation that circles its owner and fires repeated projectiles. Its source defines duration, shot count, and damage."
+ },
+ {
+  "name": "Overchamber",
+  "type": "Term",
+  "text": "Extra rounds stored separately from a firearm’s magazine."
+ },
+ {
+  "name": "Pillar",
+  "type": "Term",
+  "text": "A stationary summon that periodically triggers spells and creates a matching-school Arcane Font. Its school determines its spells and additional effects. Create a Pillar with Forgotten Monolith or a Pillar spell. Runic Transfiguration supercharges an existing Pillar."
+ },
+ {
+  "name": "Plague Charge",
+  "type": "Effect",
+  "text": "Your next firearm discharge consumes one stack to infuse its bullets with Nature. Each level gives a 5% chance to preserve the stack."
+ },
+ {
+  "name": "Planar Sight",
+  "type": "Effect",
+  "text": "Shift your vision in between planes, gaining the ability to see creatures through solid material"
+ },
+ {
+  "name": "Prime Duration",
+  "type": "Term",
+  "text": "Gives you more time to use a primed action."
+ },
+ {
+  "name": "Pyromaniac",
+  "type": "Effect",
+  "text": "Each level heals 3% of finalized damage dealt to hostile Smoldering targets."
+ },
+ {
+  "name": "Raise Hell",
+  "type": "Spell",
+  "text": "Slam down your weapon to wreath a fiery shockwave in a large radius around you. Damage scales based on the held weapon."
+ },
+ {
+  "name": "Rapid Fire",
+  "type": "Effect",
+  "text": "Each stack grants 5% increased Fire Rate."
+ },
+ {
+  "name": "Rapid Shot",
+  "type": "Effect",
+  "text": "Each stack grants 5% increased Ranged Preparation Speed, speeding up drawing, readying throws and reloading firearms. Charged shots and throws release automatically shortly after full charge."
+ },
+ {
+  "name": "Rend",
+  "type": "Effect",
+  "text": "Decreases your armor by 5% per level"
+ },
+ {
+  "name": "Repeat",
+  "type": "Term",
+  "text": "Fires the source projectile again."
+ },
+ {
+  "name": "Reversal Healing",
+  "type": "Effect",
+  "text": "Bypass incoming damage while heal yourself instead. Also gain 5% knock back resistance for per level of effect"
+ },
+ {
+  "name": "Ricochet",
+  "type": "Term",
+  "text": "After a hit, Ricochet sends a projectile toward another enemy. Ricochet Chance sets how often a projectile can ricochet. Ricochet Count limits how many times it can do so."
+ },
+ {
+  "name": "Rum Cask",
+  "type": "Spell",
+  "text": "The cloud damages enemies and applies Doused to them. It grants Drunken Valor to you and your allies."
+ },
+ {
+  "name": "Runic Beam",
+  "type": "Term",
+  "text": "Channel a lesser beam matching the school of the last supported spell you cast. Channeling drains Mana. Use a Polearm Handle or wield two one-handed Runic Conductors for a greater beam. Maximum Mana increases beam damage. Above the greater beam’s Mana threshold (500), each extra point adds less damage. Runic Conductor mastery raises the beam’s rank and reduces Mana drain."
+ },
+ {
+  "name": "Scapegoat",
+  "type": "Spell",
+  "text": "Conjure a magical decoy in the form of a goat, which takes aggro from nearby hostile mobs and runs off into the distance, taunting them for a duration."
+ },
+ {
+  "name": "School Affinity",
+  "type": "Term",
+  "text": "Increases spell power for its associated school."
+ },
+ {
+  "name": "School Vulnerability",
+  "type": "Term",
+  "text": "▸ Arcane Vulnerability   ▸ Fire Vulnerability   ▸ Ice Vulnerability   ▸ Lightning Vulnerability   ▸ Holy Vulnerability   ▸ Ender Vulnerability   ▸ Blood Vulnerability   ▸ Evocation Vulnerability   ▸ Nature Vulnerability   ▸ Eldritch Vulnerability   ▸ Aqua Vulnerability   ▸ Geo Vulnerability   ▸ Spirit Vulnerability   ▸ Symmetry Vulnerability   ▸ Wind Vulnerability   ▸ Abyssal Vulnerability   ▸ Technomancy Vulnerabili"
+ },
+ {
+  "name": "Scorch",
+  "type": "Spell",
+  "text": "In a targeted area, erupt a scorch of fiery magic, damaging creatures in the zone and leaving a field of fire."
+ },
+ {
+  "name": "Shackled",
+  "type": "Term",
+  "text": "▸ Shackles   ▸ Divine Chains"
+ },
+ {
+  "name": "Shackles",
+  "type": "Term",
+  "text": "Restrains an enemy and applies matching-school School Vulnerability while bound. Changing school changes the affected resistance, not the restraint mechanic. ▸ Aqua Shackles   ▸ Blood Shackles   ▸ Ender Shackles   ▸ Evocation Shackles   ▸ Fire Shackles   ▸ Geo Shackles   ▸ Holy Shackles   ▸ Ice Shackles   ▸ Lightning Shackles   ▸ Nature Shackles   ▸ Spirit Shackles   ▸ Symmetry Shackles"
+ },
+ {
+  "name": "Shadow Slash",
+  "type": "Spell",
+  "text": "Dash forward with a arcing slash of arcane energy, striking creatures in an area. Projectiles hit are deflected. Scales off held weapon's melee damage and enchantments."
+ },
+ {
+  "name": "Shatter Cask",
+  "type": "Spell",
+  "text": "Create a cloud that applies its chosen Shatterflask debuff to enemies every second."
+ },
+ {
+  "name": "Shatterflask Debuffs",
+  "type": "Term",
+  "text": "▸ Slowness   ▸ Venom   ▸ Weakness   ▸ Abyssal Curse   ▸ Bleeding   ▸ Gravity Well   ▸ Arcane Vulnerability"
+ },
+ {
+  "name": "Shield",
+  "type": "Spell",
+  "text": "Conjure a stationary shield of arcane energy where you look that will block projectiles and prevent creatures from passing."
+ },
+ {
+  "name": "Shock",
+  "type": "Spell",
+  "text": "Instantly strike an enemy with lightning."
+ },
+ {
+  "name": "Shockwave",
+  "type": "Spell",
+  "text": "Coalesce a surge of electrical power, and unleash it in a devastating shockwave, blasting exposed creatures."
+ },
+ {
+  "name": "Singularity",
+  "type": "Effect",
+  "text": "Each level reduces base movement speed by 4%."
+ },
+ {
+  "name": "Slow",
+  "type": "Spell",
+  "text": "Apply the Slowed effect to a targeted creature, decreasing its movement speed, attack speed, mining speed, and cast time reduction for a duration."
+ },
+ {
+  "name": "Smash",
+  "type": "Spell",
+  "text": "Delivers a strike with powerful knockback, disabling shield and item usage of target."
+ },
+ {
+  "name": "Smoldering",
+  "type": "Effect",
+  "text": "Sets the bearer on fire for the effect duration and remains present while the bearer is burning."
+ },
+ {
+  "name": "Solar Storm",
+  "type": "Effect",
+  "text": "Calls Sunstrikes on nearby entities"
+ },
+ {
+  "name": "Soul Burst",
+  "type": "Spell",
+  "text": "Release a soul fire explosion at the caster position, damaging and burning souls of targets caught inside"
+ },
+ {
+  "name": "Soul Chain",
+  "type": "Term",
+  "text": "Damage dealt to a chained enemy is dealt in full to every other enemy in the chain, scaled by your Chained Damage. Each enemy can have up to 2 links. Chained enemies count as Shackled by you."
+ },
+ {
+  "name": "Soul Sight",
+  "type": "Effect",
+  "text": "Slain creatures whose bodies can still be raised glow aqua, even through Blindness and Darkness."
+ },
+ {
+  "name": "Speed Cola",
+  "type": "Effect",
+  "text": "Each level adds 5% firearm reload speed."
+ },
+ {
+  "name": "Speed Cola Cask",
+  "type": "Spell",
+  "text": "Create a cloud that grants Speed Cola to you and allies every 0.5 seconds."
+ },
+ {
+  "name": "Spell Critical Chance",
+  "type": "Term",
+  "text": "Increases the chance for spells to deal critical damage or restore extra health."
+ },
+ {
+  "name": "Spell Critical Damage",
+  "type": "Term",
+  "text": "Increases the damage and healing of critical spells."
+ },
+ {
+  "name": "Spinebreaker",
+  "type": "Term",
+  "text": "A kick with Modular Knuckles that lands a Backstab."
+ },
+ {
+  "name": "Spirit Affinity",
+  "type": "Effect",
+  "text": "10% increased spirit spell power per level."
+ },
+ {
+  "name": "Spirit Blackout",
+  "type": "Spell",
+  "text": "Create an anti-magic field around you. Enemies in the field suffer Blackout and become vulnerable to the spell’s school. Moving inside the field deals damage."
+ },
+ {
+  "name": "Spirit Despair",
+  "type": "Spell",
+  "text": "Launch a flat blade in the direction you face."
+ },
+ {
+  "name": "Spirit Eruption",
+  "type": "Spell",
+  "text": "Slam the ground to launch enemies caught in the expanding ring and deal spirit damage."
+ },
+ {
+  "name": "Spirit Latch",
+  "type": "Spell",
+  "text": "Bind an enemy and pull it toward you, slowing and weakening it. The binding ends with a damaging burst. A successful burst restores your health and knocks the enemy away."
+ },
+ {
+  "name": "Spirit Vulnerability",
+  "type": "Effect",
+  "text": "Reduces spirit magic resistance by 3% per level."
+ },
+ {
+  "name": "Spirit Wave",
+  "type": "Spell",
+  "text": "Stomp to send a wave of spirit magic across the ground, hitting and knocking back enemies."
+ },
+ {
+  "name": "Spiritstorm Vortex",
+  "type": "Spell",
+  "text": "Place a vortex where you aim. After a short warmup, it pulls enemies inward, lifts them, and repeatedly damages them."
+ },
+ {
+  "name": "Split",
+  "type": "Term",
+  "text": "On hit, Split sends new projectiles toward other enemies. Split Chance sets how often this can happen. Split Count sets how many projectiles can be sent. Split Damage scales the damage of the new projectiles."
+ },
+ {
+  "name": "Splitting Shuriken",
+  "type": "Spell",
+  "text": "Throw a spirit shuriken at the target. Upon hit, split into smaller shurikens that deal half of the original damage."
+ },
+ {
+  "name": "Static Shock",
+  "type": "Effect",
+  "text": "Hits have a 5% chance per stack to consume all Static Shock stacks, apply Shocked for 3s per source ability level, and trigger level 1 Chain Lightning."
+ },
+ {
+  "name": "Steel Feet",
+  "type": "Effect",
+  "text": "Prevents fall damage while active."
+ },
+ {
+  "name": "Stomp",
+  "type": "Spell",
+  "text": "With a magic force, stomp the ground in front of you and send a short tremor forward through the ground, damaging creatures in its path."
+ },
+ {
+  "name": "Storm Charge",
+  "type": "Effect",
+  "text": "Melee swings trigger Lightning Despair at the source ability's level for the full duration."
+ },
+ {
+  "name": "Strikes",
+  "type": "Term",
+  "text": "Weapon techniques plus certain spells such as Cleave, Smash and Swift Strikes. Ordinary swings are not Strikes. Strike Damage, Strike Critical Chance and Strike Critical Damage raise them."
+ },
+ {
+  "name": "Strong Armor",
+  "type": "Effect",
+  "text": "Each level adds 1 armor toughness and increases total armor by 5%."
+ },
+ {
+  "name": "Stunned",
+  "type": "Effect",
+  "text": "Prevents movement and upward jumps. Mobs also stop navigation, looking, moving, and jumping while stunned."
+ },
+ {
+  "name": "Summon Swords",
+  "type": "Spell",
+  "text": "Conjure a trio of spectral armaments to aid in battle: a brawling shortsword, a quick rapier, and a tanking claymore. Created by the Ancient Magician known as Hazentouvel."
+ },
+ {
+  "name": "Summoned",
+  "type": "Term",
+  "text": "▸ Creatures summoned by Iron's Spells 'n Spellbooks ▸ Zombies from Raise Dead ▸ Skeletons from Raise Dead ▸ Polar Bears from Summon Polar Bear ▸ Vexes you control, including those from Summon Vex ▸ Totem Pets ▸ Dark Servants ▸ Spirit Wolves from Ancestral Call ▸ Spirit Wolves in a Wolf Pack ▸ First Mates from Deckhands And Deadeyes ▸ Deckhands from Deckhands And Deadeyes ▸ Rat Leaders from Miasma ▸ Rat followers from Miasma ▸ Rats from Verminlord ▸ Myrmex Swarmers from the Myrmex Swarm item in Ice and Fire"
+ },
+ {
+  "name": "Sunbeam",
+  "type": "Spell",
+  "text": "Funnel the power of the heavens into a beam of holy energy from above, smiting targets in an area."
+ },
+ {
+  "name": "Supercharge",
+  "type": "Term",
+  "text": "Channel a Beam into an allied Rune, Pillar or Tome to build charge from Mana spent. Charging each type requires its corresponding skill or perk. At full charge, the object remains Supercharged for the rest of its lifetime. ▸ Runes become uncollectible and create a matching-school Arcane Font. ▸ Pillars split allied Beams into 5 beams of the same type, each dealing 50% of the incoming beam's damage. ▸ Tomes trigger sp"
+ },
+ {
+  "name": "Swift Strikes",
+  "type": "Spell",
+  "text": "Unleash a rapid series of strikes."
+ },
+ {
+  "name": "Tamed",
+  "type": "Term",
+  "text": "▸ Wolves you tame ▸ Cats ▸ Parrots ▸ Rats you tame ▸ Familiars from Alshanex Familiars ▸ Golden Allays from Companions ▸ Croissant Dragons from Companions ▸ Dragons from Ice and Fire ▸ Hippogryphs from Ice and Fire ▸ Cockatrices from Ice and Fire ▸ Crows from Alex's Mobs ▸ Raccoons from Alex's Mobs ▸ Bald Eagles from Alex's Mobs"
+ },
+ {
+  "name": "Taunt",
+  "type": "Term",
+  "text": "Changes an enemy's attack target to the creature applying Taunt."
+ },
+ {
+  "name": "Threefold Throw",
+  "type": "Term",
+  "text": "Hold use to tighten a three-shuriken spread, then release to throw."
+ },
+ {
+  "name": "Throw",
+  "type": "Spell",
+  "text": "Cast to throw your held item, dealing a base damage plus damage normally inflicted by the item."
+ },
+ {
+  "name": "Thunder Clap",
+  "type": "Term",
+  "text": "While holding Drop Kick with Modular Knuckles, gain Thunder Clap Charge. Each Mastery level increases charge gained per tick by 0.25 percentage points. Drop Kick and Flash Kick spend all charge when they start. A damaging hit rolls the spent percentage as a chance to trigger Lightning Wave. Elbow Drop spends all charge and rolls once on landing. Lightning Wave starts at level I and gains 1 level every 2 Mastery level"
+ },
+ {
+  "name": "Thunder Clap Charge",
+  "type": "Term",
+  "text": "The charge meter for Thunder Clap. Each percentage point adds 1% to the chance to trigger Lightning Wave."
+ },
+ {
+  "name": "Thunderstorm",
+  "type": "Effect",
+  "text": "While under the effects of the spell, small bolts of lightning strike nearby creatures every 2 seconds."
+ },
+ {
+  "name": "Tidal Grasp",
+  "type": "Effect",
+  "text": "Helper effects for Tidal grasp spell."
+ },
+ {
+  "name": "Tomes",
+  "type": "Term",
+  "text": "Summoned books that follow their owner and attack enemies with spells of their school. Each repeats a 3-spell sequence of Needle and Ray spells. When cast directly:   ▸ Tomes at spell level I: 1   ▸ Duration at spell level I: 120s   ▸ Additional Tomes per spell level: 1   ▸ Additional duration per spell level: 120s"
+ },
+ {
+  "name": "Totem Pet",
+  "type": "Term",
+  "text": "Equip a Spiritcaller Totem to summon the selected Pet. It gains bonuses for Summoned Pets."
+ },
+ {
+  "name": "Touch of Divinity",
+  "type": "Effect",
+  "text": "Each level increases total attack damage and base attack speed by 5%."
+ },
+ {
+  "name": "Trapped",
+  "type": "Effect",
+  "text": "Each level reduces base movement speed by 6% and marks the bearer for trap-related Superior interactions."
+ },
+ {
+  "name": "Tremor Step",
+  "type": "Effect",
+  "text": "Unleash shock waves when sprinting"
+ },
+ {
+  "name": "True Invisibility",
+  "type": "Effect",
+  "text": "Your body as well as armor and items become invisible while under its effects"
+ },
+ {
+  "name": "Ultimine",
+  "type": "Term",
+  "text": "Shapeless is available from the start. Mandala nodes unlock more shapes. Mining clones share useful mining bonuses, without mining resource charges or benefits from cost reductions."
+ },
+ {
+  "name": "Use Item",
+  "type": "Spell",
+  "text": "Use one of the held items."
+ },
+ {
+  "name": "Venom",
+  "type": "Effect",
+  "text": "Deals 1 damage per level every 2 seconds."
+ },
+ {
+  "name": "Venom Charge",
+  "type": "Effect",
+  "text": "A melee swing spends one charge to cast Splitting Shuriken for free at Basilisk's level. Its hits add Venom. Maximum 5 charges; gaining a charge resets the shared 20s duration."
+ },
+ {
+  "name": "Volt Strike",
+  "type": "Spell",
+  "text": "Leap forward in a spinning voltaic attack, striking the first creature or surface you hit, and dealing a residual blast in a small area around around the impact."
+ },
+ {
+  "name": "Vortex Of The Deep",
+  "type": "Spell",
+  "text": "Conjures a massive water vortex that pulls entities toward its center, slowing them and applying Wet effect. The vortex periodically discharges Boltstrikes to devastate those within it's radius."
+ },
+ {
+  "name": "War Cry",
+  "type": "Term",
+  "text": "An ability tagged as a War Cry. Using one triggers skills that react to War Cries."
+ },
+ {
+  "name": "Wave Spells",
+  "type": "Term",
+  "text": "▸ Aqua Wave   ▸ Blood Wave   ▸ Ender Wave   ▸ Evocation Wave   ▸ Fire Wave   ▸ Geo Wave   ▸ Holy Wave   ▸ Ice Wave   ▸ Lightning Wave   ▸ Nature Wave   ▸ Spirit Wave   ▸ Symmetry Wave   ▸ Wind Wave"
+ },
+ {
+  "name": "Whirling Blade",
+  "type": "Term",
+  "text": "You spend Mana until you release the button or run out."
+ },
+ {
+  "name": "Wind Charge",
+  "type": "Effect",
+  "text": "An incoming hit consumes 1 stack to prevent its damage and trigger Almighty Push."
+ },
+ {
+  "name": "Wind Jump",
+  "type": "Spell",
+  "text": "Propulse yourself in the air"
+ },
+ {
+  "name": "Wind Jump Charge",
+  "type": "Effect",
+  "text": "Jumping spends 1 charge to cast Wind Jump."
+ },
+ {
+  "name": "Wolf Pack",
+  "type": "Term",
+  "text": "Followers can join while the Spirit Wolf leader lives. When a follower joins, its base Attack Damage is set to 50% of the leader’s base Attack Damage. When the leader dies, the followers die and the leader’s respawn cooldown starts."
+ }
+]

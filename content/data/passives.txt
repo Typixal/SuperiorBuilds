@@ -1,0 +1,151 @@
+keystone | beastmaster | Dominion Crown | Control up to 5 {definition:superior_allies:dominate|Dominated Pets} for 10 minutes. They deal 50% less damage. You cannot deploy {definition:superior_allies:tamed|Tamed} or {definition:superior_allies:summoned|Summoned} pets. x1
+keystone | beastmaster | Grand Menagerie | +2 active {definition:superior_allies:totem_pet|Totem Pet} slots. {definition:superior_allies:totem_pet|Totem Pets} have 35% less max HP and deal 35% less damage. x1
+keystone | beastmaster | Lone Alpha | ▸ 60% more melee and non-spell projectile damage ▸ 60% more Spell Power ▸ 30% more max HP 0 {definition:superior_allies:beastmaster_slot|Beastmaster Slots} and 0 {definition:superior_allies:dominate|Dominated Pets}. x1
+keystone | beastmaster | One True Beast | Only 1 {definition:superior_allies:totem_pet} can be active. Per Totem rarity level: ▸ 50% more max HP ▸ 50% more damage ▸ 15% more Attack Speed ▸ 15% more Movement Speed x1
+keystone | beastmaster | Pack Conduit | After you cast a replayable instant offensive spell, the nearest active pet within 16 blocks repeats it for free after 0.4s. The repeat deals 50% of pre-penalty damage if the pet stays active and in range. Offensive spells you cast deal 30% less damage. x1
+keystone | beastmaster | Twin Bond | Limit of 2 active {definition:superior_allies:totem_pet|Totem Pets}. They deal 75% more damage and have 50% more max HP. While both are active in the same dimension, each redirects 50% of damage taken to the other. x1
+keystone | ranger | Doctrine of Pierce | Arrows and bolts fired from bows or crossbows {definition:superior_lib:projectile_pierce|pierce} through up to 3 enemies and deal 25% less damage. These shots cannot {definition:superior_lib:ricochet|ricochet}, bounce or {definition:superior_lib:split|split}. x1
+keystone | ranger | Doctrine of Ricochet | Arrows and bolts fired from bows or crossbows {definition:superior_lib:ricochet|ricochet} up to 3 times, within 10 blocks of each hit. Each {definition:superior_lib:ricochet|ricochet} retains 60% of the previous hit's damage. These shots cannot {definition:superior_lib:projectile_pierce|pierce}, bounce or {definition:superior_lib:split|split}. x1
+keystone | ranger | Doctrine of Splinters | Arrows and bolts fired from bows or crossbows {definition:superior_lib:split|split} into 3 projectiles on their first enemy hit. +15% to {definition:superior_lib:split|Split Damage}. These shots cannot {definition:superior_lib:projectile_pierce|pierce}, {definition:superior_lib:ricochet|ricochet} or bounce. x1
+keystone | ranger | Marked Hunt | {definition:superior_miapi:ranger_weapon|Ranger Weapon} projectiles only damage enemies with your {definition:superior_lib:mark}. Hits against those enemies deal 100% more damage. x1
+keystone | ranger | Returning Arsenal | When a physical {definition:superior_miapi:ranger_weapon|Ranger Weapon} projectile disappears after an enemy hit, a copy flies back to you. The copy deals 50% of the outgoing damage and hits each enemy at most 1 time. Outgoing shots deal 20% less damage. x1
+keystone | ranger | Stillshot | After standing still for 1s, {definition:superior_miapi:ranger_weapon|Ranger Weapon} shots have 100% increased damage and 50% more launch speed. Shots fired sooner deal 70% less damage. x1
+keystone | vanguard | Crimson Covenant | Deal 100% increased melee damage to enemies with {effect:attributeslib:bleeding}. {effect:attributeslib:bleeding} you apply has 50% less duration. x1
+keystone | vanguard | Guarded Sorcery | After blocking or parrying, the next offensive spell you cast within 3s deals 80% more damage. Other offensive casts deal 70% less damage. x1
+keystone | vanguard | Guardforged Ward | Blocking or parrying stores 40% of prevented damage as a ward for 5s, up to 25% of max HP. The ward absorbs enemy hits. Each block or parry replaces the ward. Deal 20% less damage. x1
+keystone | vanguard | Mind over Matter | Mana absorbs up to 40% of damage taken at 1 Mana per damage absorbed. 50% less max Mana. x1
+keystone | vanguard | Pain Dividend | Blocking or parrying stores prevented damage for 5s, up to 25% of max HP. Your next direct melee hit consumes it to deal that much additional physical damage. Take 30% increased damage. x1
+keystone | vanguard | Reckless Assault | ▸ 40% more melee damage ▸ 20% more Attack Speed ▸ 20% increased damage taken You cannot block or parry. x1
+keystone | vanguard | Spellblade Oath | Your latest replayable offensive cast becomes a {definition:superior_lib:stored_spell}. Your next melee combo finisher that hits an enemy consumes it to trigger the spell at full damage for free. Offensive spells you cast deal 60% less damage. x1
+keystone | vanguard | Sundered Pact | Direct melee hits apply {definition:superior_lib:sundered} for 4s. Deal 60% more melee damage to enemies already {definition:superior_lib:sundered|Sundered}. 0 {definition:superior_lib:armor} and 0  . x1
+keystone | vanguard | Titans Grip | You can dual-wield two-handed melee weapons. 20% less Attack Speed. x1
+keystone | vanguard | Vampiric Oath | Melee hits against enemies with {effect:attributeslib:bleeding} restore 3% of your max HP. ▸ You can heal this way once every 1s. 40% more melee damage and 40% less max HP. x1
+keystone | warlock | Acritical | ▸ 50% more Spell Power ▸ 25% more Cast Speed Spells cannot critically hit. x1
+keystone | warlock | Archmage | Spells deal 1% more damage per percentage point of max Mana spent on the cast, up to 50% more. Spells cost 50% more Mana. x1
+keystone | warlock | Area Singularity | The first enemy hit by each area spell you cast takes 200% more damage from that hit. Area spells have 60% less radius. x1
+keystone | warlock | Blood Magic | Spells spend HP equal to 10% of their Mana cost, rounded up. You must have at least 1 HP left after paying. 0 max Mana. ▸ 25% more Spell Power and 50% more Blood Spell Power ▸ 25% more {definition:superior_lib:spell_critical_damage} x1
+keystone | warlock | Constructed Casting | After you cast a replayable instant offensive spell, the nearest active {definition:superior_lib:construct} within 8 blocks repeats it for free after 0.4s. The repeat deals 70% of the spell's damage if the {definition:superior_lib:construct|construct} stays active and in range. x1
+keystone | warlock | Cursebound | Spells only damage enemies with {effect:attributeslib:bleeding}, {definition:superior_lib:sundered} or {effect:superior_lib:arcane_vulnerability}. Deal 100% increased spell damage to those enemies. x1
+keystone | warlock | Elemental Relay | The first enemy hit per elemental cast {definition:superior_skills:prime|primes} the next {definition:superior_lib:spell_school|school} for 4s. Fire to Frost, Frost to Lightning, Lightning to Fire. Your next offensive cast of the primed {definition:superior_lib:spell_school|school} deals 60% more damage. Other offensive casts deal 20% less damage. x1
+keystone | warlock | Empowered Beneficial Effects | Beneficial effects from spells you cast gain 2 {definition:superior_lib:effect_level|Effect Levels} when supported and have 100% more duration. Offensive spells you cast deal 75% less damage. x1
+keystone | warlock | Mana Burn | The first enemy hit from each cast that spends Mana restores 3% of max Mana. 0 passive {definition:superior_lib:spell_timing|Mana Regeneration}. x1
+keystone | warlock | Projectile Savant | When you cast a {definition:superior_lib:magic_projectile|Magic Projectile} spell, each volley fires 2 additional projectiles. {definition:superior_lib:magic_projectile|Magic Projectile} spells deal 30% less damage. Other offensive casts deal 70% less. x1
+minor | beastmaster |  | 1% increased Damage over Time. x22
+minor | beastmaster |  | 1% increased Horse Damage. x6
+minor | beastmaster |  | 1% increased Horse Jump Strength. x6
+minor | beastmaster |  | 1% increased Pet Damage. x29
+minor | beastmaster |  | 1% increased Summoned Pet Attack Speed. x41
+minor | beastmaster |  | 1% increased Summoned Pet Damage. x51
+minor | beastmaster |  | 1% increased Tamed Pet Attack Speed. x41
+minor | beastmaster |  | 1% increased Tamed Pet Damage. x51
+minor | beastmaster |  | 3% increased Conjured Firearm Damage. x3
+minor | ranger |  | +0.1% to Critical Hit Chance. x20
+minor | ranger |  | +1% to Critical Hit Damage. x20
+minor | ranger |  | +2% to Critical Hit Damage. x27
+minor | ranger |  | 0.5% increased Arrow Damage. x87
+minor | ranger |  | 0.5% increased Firearm Damage. x10
+minor | ranger |  | 1% increased Arrow Damage. x12
+minor | ranger |  | 1% increased Bow Damage. x6
+minor | ranger |  | 1% increased Breakfall Damage Reduction. x5
+minor | ranger |  | 1% increased Crossbow Damage. x6
+minor | ranger |  | 1% increased Damage over Time. x10
+minor | ranger |  | 1% increased Jump Strength. x13
+minor | ranger |  | 1% increased Thrown Projectile Damage. x10
+minor | ranger |  | 2% increased Crossbow Damage. x4
+minor | ranger |  | 2% increased Firearm Damage. x4
+minor | ranger |  | 2% increased Headshot Damage. x2
+minor | ranger |  | 2% increased Thrown Projectile Damage. x3
+minor | ranger |  | 3% increased Conjured Firearm Damage. x3
+minor | ranger |  | On {definition:superior_lib:execute|Execution}, restore 0.25% of your   ♡. x3
+minor | vanguard |  | +0.1% to Critical Hit Chance. x24
+minor | vanguard |  | +1% to Critical Hit Damage. x20
+minor | vanguard |  | +1.5% to Critical Hit Damage. x8
+minor | vanguard |  | +2% to Critical Hit Damage. x9
+minor | vanguard |  | 1% increased Attack Damage. x84
+minor | vanguard |  | 1% increased Attack Speed. x56
+minor | vanguard |  | 1% increased Damage over Time. x34
+minor | vanguard |  | 1% increased One-Handed Attack Speed. x13
+minor | vanguard |  | 1% increased One-Handed Melee Damage. x17
+minor | vanguard |  | 1% increased Strike Damage. x5
+minor | vanguard |  | 1% increased Two-Handed Attack Speed. x13
+minor | vanguard |  | 1% increased Two-Handed Melee Damage. x17
+minor | vanguard |  | 2% increased Firearm Damage. x3
+minor | vanguard |  | 2% increased Headshot Damage. x2
+minor | vanguard |  | 2% increased Kick Damage. x2
+minor | vanguard |  | 3% increased Conjured Firearm Damage. x3
+minor | vanguard |  | On {definition:superior_lib:execute|Execution}, restore 0.25% of your   ♡. x2
+minor | vanguard |  | With Bloodlust unlocked, executing an enemy grants 0.25% of your maximum Bloodlust. x1
+minor | warlock |  | +0.1% to Critical Hit Chance. x4
+minor | warlock |  | +1% to Critical Hit Damage. x4
+minor | warlock |  | +1% to Spell Critical Hit Chance. x6
+minor | warlock |  | +2% to Critical Hit Damage. x10
+minor | warlock |  | +2% to Spell Critical Hit Damage. x6
+minor | warlock |  | 0.5% increased Magic Projectile Damage. x10
+minor | warlock |  | 1% increased Damage over Time. x26
+minor | warlock |  | 1% increased Magic Projectile Damage. x6
+minor | warlock |  | On {definition:superior_lib:execute|Execution}, restore 0.25% of your   ♡. x1
+minor | warlock |  | On {definition:superior_lib:execute|Execution}, restore 0.25% of your maximum Mana. x2
+notable | beastmaster | Familiar Ricochet | Your Pets' Magic Projectiles Ricochet to one additional enemy within 6 blocks, retaining 50% of their damage. x1
+notable | beastmaster | Pack Cleave | Pet hits deal 25% of the hit's damage to up to 5 other enemies within 4 blocks. This can trigger once every 6s per enemy hit. x1
+notable | beastmaster | Pack Ferocity | 8% increased Pet Damage. x1
+notable | beastmaster | Pet Mark Extension | Pet hits extend your longest-lasting Mark on the target by 0.5s, up to 3s beyond its base Duration. x1
+notable | beastmaster | Rescue Instinct | When one of your Pets takes a hit and had at most 25% Health before the hit, it gains Resistance II for 3s. This can trigger once every 15s per Pet. x1
+notable | beastmaster | Summoned Covenant | Summoned Pets gain 25% increased damage and 25% increased maximum Health. x1
+notable | beastmaster | Tamed Covenant | Gain +25 maximum Spirit and 25% increased Tamed Pet damage. x1
+notable | beastmaster | Weakening Bite | Your Pets' hits have a 25% chance to apply {effect:minecraft:weakness|Weakness} I for 4s. x1
+notable | ranger | Armor Breaker | Choose how your hits bypass enemy armor. x1
+notable | ranger | Breakfall | Unlock tap and roll landings that reduce fall damage. x1
+notable | ranger | Critical Bounce | The first Critical Hit from each of your ranged projectiles grants that Projectile one additional Bounce. x1
+notable | ranger | Critical Mark Extension | Your ranged Critical Hits add 1s to your longest-lasting Mark on the enemy, up to 4s beyond its base Duration. x1
+notable | ranger | Critical Ricochet | Your ranged Critical Hits have a 20% chance to Ricochet to another enemy within 6 blocks, dealing 80% of the Projectile’s damage. x1
+notable | ranger | Critical Scatter | Your ranged Critical Hits deal 35% of their damage to up to 4 other enemies within 4 blocks of the target. This can trigger once every 4s. x1
+notable | ranger | Critical Split | Your ranged Critical Hits have a 20% chance to Split into 2 additional Projectiles. x1
+notable | ranger | Deadeye | Projectiles gain +5% to Critical Hit Chance against enemies hit at least 6 blocks from launch. x1
+notable | ranger | Eagle Eye | Choose more frequent or stronger critical hits. x1
+notable | ranger | Endless Volley | Arrows and bolts from bows and crossbows fire an additional shot at a 6° angle. Both shots deal 35% less damage. x1
+notable | ranger | Heavy Throws | 10% increased Throwable Damage. x1
+notable | ranger | Piercing Shot | Your arrows have a 25% chance to Pierce 1 additional enemy, retaining 80% damage after Piercing. x1
+notable | ranger | Pinning Fire | Your ranged Critical Hits apply Slowness for 2s. This can trigger once every 4s per target. x1
+notable | ranger | Pinning Shot | Your ranged hits apply Slowness II for 3s. This can trigger once every 5s per enemy. x1
+notable | ranger | Point Blank | Projectiles deal 25% more damage to enemies hit within 8 blocks of launch. x1
+notable | ranger | Precision Shot | +3 percentage points to Critical Hit Chance. x1
+notable | ranger | Ranged Pressure | Boost your main projectile damage source. x1
+notable | ranger | Sentry Rounds | Original projectiles gain 8% chance to become a turret. It fires up to 2 copies at 65% damage. One Sentry turret can be active at a time. x1
+notable | ranger | Split Force | +10 percentage points to damage retained by projectiles created by Split. x1
+notable | ranger | Takeoff | 8% increased Jump Strength for ParCool techniques. x1
+notable | ranger | Throwable Recovery | Your thrown projectile hits reduce your longest remaining Class Ability Cooldown by 1s. This can trigger once every 3s. x1
+notable | ranger | Throwable Snare | Your thrown projectile hits apply Slowness II for 3s to up to 3 enemies within 3 blocks of the target. This can trigger once every 4s. x1
+notable | ranger | Vertical Wall Run | Unlock running up walls. Jump Strength improves the upward boost. x1
+notable | ranger | Volley Dividend | Your ranged hits restore 2% of maximum Mana. This can trigger once every 2s. x1
+notable | vanguard | Bleeding Edge | Your melee hits have a 20% chance to apply Bleeding for 5s. x1
+notable | vanguard | Blood Draw | Your melee hits apply Bleeding for 4s. This can trigger once every 15s per enemy. x1
+notable | vanguard | Blood Renewal | When Bleeding you applied deals damage, restore 0.5% of maximum Health. This can trigger once every 1s. x1
+notable | vanguard | Counter Doctrine | Parrying makes your next melee hit within 3s deal 50% increased damage. x1
+notable | vanguard | Counter Hex | When you block a hit, apply Arcane Vulnerability to the attacker for 4s. This can trigger once every 4s per enemy. x1
+notable | vanguard | Crimson Detonation | When you kill a Bleeding enemy with a melee hit, deal 40% of your Attack Damage to up to 4 other enemies within 4 blocks of it. This can trigger once every 3s. x1
+notable | vanguard | Deflection | Parrying a Projectile sends it back toward its attacker with 60% of its damage. Each Projectile can be redirected this way once. x1
+notable | vanguard | Execution | On {definition:superior_lib:execute|Execution}, restore 5% of your   ♡. x1
+notable | vanguard | Execution Wave | Your melee kills deal 25% of your Attack Damage to up to 5 other enemies within 4 blocks of the defeated enemy. This can trigger once every 3s. x1
+notable | vanguard | Guarded Counter | Blocking or parrying a hit applies Sundered to the attacker for 4s. x1
+notable | vanguard | Keen Edge | +3% to Critical Hit Chance. x1
+notable | vanguard | Last-Swing Law | Your landed melee combo finishers deal 50% increased melee damage. x1
+notable | vanguard | Leg Sweep | Your Strike hits have a 12% chance to knock down an enemy for 0.8s. This can trigger once per enemy every 4s. x1
+notable | vanguard | Quick Steel | 6% increased Attack Speed. x1
+notable | vanguard | Steel Discipline | 5% increased Attack Damage. x1
+notable | vanguard | Sundered Feast | Your melee hits against Sundered enemies restore 4% of maximum Mana. This can trigger once every 3s. x1
+notable | vanguard | Sundering Critical | Your melee Critical Hits apply Sundered for 3s. x1
+notable | vanguard | Sweeping Rupture | When the last swing in your attack sequence hits an enemy, deal 40% of your Attack Damage to up to 4 other enemies within 4 blocks of it. This can trigger once every 2s. x1
+notable | vanguard | Unbroken Wall | While actively guarding, hits that get through your guard deal 20% less damage to you. x1
+notable | warlock | Affliction Mastery | Choose longer applied effects or more Damage over Time. x1
+notable | warlock | Arcane Precision | +3% to Critical Hit Chance. x1
+notable | warlock | Arcane Recall | Your Magic Projectile hits restore 2% of maximum Mana. This can trigger once every 3s. x1
+notable | warlock | Arcane Ricochet | Your Magic Projectiles have a 25% chance to Ricochet to another enemy within 6 blocks, dealing 65% of the Projectile’s damage. x1
+notable | warlock | Gravitic Circle | When your area spell hits an enemy, pull up to 4 other enemies within 4 blocks toward that enemy. This can trigger once every 5s. x1
+notable | warlock | Hex Echo | When your spell hits an enemy with Arcane Vulnerability, copy Arcane Vulnerability to the nearest other enemy within 5 blocks for 50% of its remaining Duration. This can trigger once every 2s. x1
+notable | warlock | Lingering Affliction | 8% increased Damage over Time. x1
+notable | warlock | Mana-Fueled Guard | When you would take damage, spend 5% of maximum Mana to prevent 25% of that damage. This can trigger once every 2s. x1
+notable | warlock | Spell Precision | +2% to Spell Critical Hit Chance. x1
+notable | warlock | Spellstorm | Your spell Critical Hits deal 30% of their damage to up to 5 other enemies within 4 blocks of the target. This can trigger once every 5s. x1
+notable | warlock | Spellthread | Your Magic Projectile hits have a 25% chance to Split into 2 additional Projectiles. x1
+notable | warlock | Vulnerability Detonation | When your spell kills an enemy with Arcane Vulnerability, deal 50% of the killing hit’s damage to up to 6 other enemies within 5 blocks. This can trigger once every 3s. x1
+notable | warlock | Vulnerability Ricochet | Your Magic Projectile hits on enemies with Arcane Vulnerability have a 20% chance to Ricochet to another enemy within 6 blocks, dealing 85% of the Projectile’s damage. x1

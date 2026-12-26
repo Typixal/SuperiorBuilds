@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Superior Builds</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/ui/app.css"></head><body>
+<aside id="side">
+  <div id="top">
+    <button id="menu" aria-expanded="false" aria-controls="tabs">Menu</button>
+    <button id="back" title="Back (Alt+Left)" disabled>Back</button>
+    <input id="q" type="search" placeholder="Search (Ctrl+K)" aria-label="Search everything" autocomplete="off">
+  </div>
+  <nav id="tabs" aria-label="Sections"></nav>
+</aside>
+<main>
+  <iframe id="page" title="Page" hidden></iframe>
+  <section id="builder" hidden></section>
+  <section id="view"></section>
+</main>
+<script type="module" src="/ui/app.js"></script>
+</body></html>
