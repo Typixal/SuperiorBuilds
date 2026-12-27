@@ -1,0 +1,81 @@
+/* Superior Builds design tokens. The mockups use exactly these values. */
+
+:root {
+  /* The class colour. Set --c inline on the nearest page or card wrapper. */
+  --c: #6cc4ff;            /* used wherever there is no class */
+  --fill: var(--c);        /* filled buttons, active rank, meters */
+  --on: #14080c;           /* text on --fill. Lowest contrast: 5.0 on Vampire */
+  --rarity: #ff9d3c;       /* gem diamonds on gear */
+
+  /* Shades for the damage split bar, after --c */
+  --mix1: oklch(from var(--c) 0.62 0.13 calc(h - 45));
+  --mix2: oklch(from var(--c) 0.52 0.1 calc(h - 80));
+  --mix3: #69728a;
+
+  --font: 'Archivo Variable', system-ui, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; /* commands only */
+  --wide: 122%;            /* font-stretch for headings and big numbers */
+
+  --r-tile: 9px;           /* pictures up to 48px */
+  --r-control: 10px;       /* inputs, small buttons */
+  --r-panel: 12px;         /* panels, main buttons */
+  --r-card: 14px;          /* cards that open a page */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root, [data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0c11;
+  --card: #13151c;
+  --well: #0e1016;         /* a box inside a panel */
+  --tile: #282c39;         /* behind pictures */
+  --up: #1c1f29;           /* quiet buttons, empty meter, hover */
+  --line: #272b37;
+  --ink: #f3f4f8;
+  --mut: #9ba2b4;
+  --ac: var(--c);          /* class colour as text or outline */
+  --sel: color-mix(in oklab, var(--c) 15%, #13151c);
+  --glow: color-mix(in oklab, var(--c) 34%, #13151c);
+  --good: #62e2a2;
+  --bad: #ff8f80;
+  --warn: #ffc65c;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #e9ebf1;
+  --card: #ffffff;
+  --well: #f1f2f7;
+  --tile: #eceef5;
+  --up: #eceef4;
+  --line: #d3d7e2;
+  --ink: #12141b;
+  --mut: #555c70;
+  --ac: oklch(from var(--c) 0.5 0.17 h);
+  --sel: color-mix(in oklab, var(--c) 16%, #ffffff);
+  --glow: color-mix(in oklab, var(--c) 45%, #ffffff);
+  --good: #0f7443;
+  --bad: #b0301c;
+  --warn: #7d5200;
+}
+
+/* --ac, --sel and --glow are built from --c, so declare them again wherever --c changes. */
+[data-class] {
+  --fill: var(--c);
+  --mix1: oklch(from var(--c) 0.62 0.13 calc(h - 45));
+  --mix2: oklch(from var(--c) 0.52 0.1 calc(h - 80));
+}
+:root [data-class], [data-theme='dark'] [data-class] {
+  --ac: var(--c);
+  --sel: color-mix(in oklab, var(--c) 15%, #13151c);
+  --glow: color-mix(in oklab, var(--c) 34%, #13151c);
+}
+[data-theme='light'] [data-class] {
+  --ac: oklch(from var(--c) 0.5 0.17 h);
+  --sel: color-mix(in oklab, var(--c) 16%, #ffffff);
+  --glow: color-mix(in oklab, var(--c) 45%, #ffffff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,26 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.4 var(--font);
+}
+
+h1, h2, h3, p { margin: 0; }
+
+a { color: var(--mut); text-decoration: none; }
+a:hover { color: var(--ink); }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+
+:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+
+/* Headings and big numbers. The size comes from the place where it is used. */
+.wide {
+  font-stretch: var(--wide);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
