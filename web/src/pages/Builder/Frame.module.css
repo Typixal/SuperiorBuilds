@@ -80,9 +80,28 @@
   .step { container: step / inline-size; }
   /* As high with the line of text as without it, so that Advanced does not move the step. */
   .head { min-height: 59px; }
+  /* The line of text gives way first, then the name. A second row would move the step. */
+  .folded .head { flex-wrap: nowrap; }
+  .folded .title { flex: 0 1000 auto; min-width: 170px; }
+  .folded .title p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .folded .share { flex: none; }
+  .brief { flex: 1 1 auto; flex-wrap: nowrap; }
+  .brief .name { flex: 0 1 auto; min-width: 90px; }
+  .brief .name h1:not(:global(.sr)) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .brief .classes { flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .brief .classes button { flex: none; margin: 0; white-space: nowrap; outline-offset: -4px; }
 }
 @container step (max-width: 1100px) {
   .folded .title p { display: none; }
+}
+/* With the results beside the step. */
+@container step (max-width: 800px) {
+  .folded .head { gap: 8px; }
+  .folded .title { flex: none; min-width: 0; }
+  .folded .title h2 { font-size: 28px; }
+  .folded .share { padding: 0 12px; }
+  .brief { gap: 6px; }
+  .brief .name input { width: 100%; }
 }
 
 @media (max-width: 999px) {
@@ -109,7 +128,8 @@
   .jump { display: block; min-width: 0; min-height: 44px; border-radius: 6px; line-height: 1.2; }
   .jump b { display: flex; align-items: center; gap: 4px; font-size: 20px; line-height: 1.1; }
   .jump span { color: var(--mut); font-size: 14px; }
-  .next { display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: var(--r-control); background: var(--fill); color: var(--on); font-weight: 700; }
+  .head > [role='radiogroup'] [role='radio'] { padding-inline: 9px; }
+  .next { display: flex; align-items: center; height: 44px; padding: 0 14px; border-radius: var(--r-control); background: var(--fill); color: var(--on); font-weight: 700; }
   .next:hover { color: var(--on); }
 
   .browsing .build, .browsing .head > [role='radiogroup'] { display: none; }
@@ -119,11 +139,14 @@
   .browsing .title p { display: none; }
   .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
 }
-@media (max-width: 359px) {
+@media (max-width: 379px) {
   .head { gap: 6px; padding: 10px 12px; }
-  .head [role='radio'] { padding: 0 6px; font-size: 14px; }
-  .name h1:not(:global(.sr)) { font-size: 19px; }
-  .jump b { font-size: 16px; }
-  .jump span { font-size: 13px; }
+  .head > [role='radiogroup'] [role='radio'] { padding: 0 6px; font-size: 14px; }
+  .jump b { font-size: 18px; }
   .next { padding: 0 11px; }
+}
+@media (max-width: 359px) {
+  .name h1:not(:global(.sr)) { font-size: 19px; }
+  .jump b { gap: 2px; font-size: 15px; }
+  .jump span { font-size: 13px; }
 }

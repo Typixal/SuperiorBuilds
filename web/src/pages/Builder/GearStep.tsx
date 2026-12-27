@@ -60,7 +60,7 @@ export function GearStep() {
     if (tried === choice.id) return drop();
     // Something else on trial, such as an affix or an item on the other side, stays.
     if (tried === undefined) keep();
-    tryIt(b => choice.put(gearIn(b, slot)), choice.name, {key: keyOf(choice.id)});
+    tryIt(choice.put, choice.name, {key: keyOf(choice.id)});
   }
 
   const slots = slotsOf(build), gearSlots = slots.slice(0, 6), curios = slots.slice(6), damage = (trial ? result?.before : result?.report.dps) ?? 0;
@@ -112,10 +112,10 @@ export function GearStep() {
   );
 
   const note = <SwapsNote list={list} browse={`/build/gear/browse?slot=${slot.key}`} />;
-  const swapsHere = <Swaps key={slot.key} list={list} old={old.has(slot.key)} retry={failed.get(slot.key)} base={base} place={slot.key} put={choice => b => choice.put(gearIn(b, slot))} tried={tried} onTry={attempt} small={narrow} />;
+  const swapsHere = <Swaps key={slot.key} list={list} old={old.has(slot.key)} retry={failed.get(slot.key)} base={base} place={slot.key} tried={tried} onTry={attempt} small={narrow} />;
   return (
     <>
-      <Layout {...GO} even
+      <Layout {...GO} split="even"
         main={narrow ? <>
           {views}
           {side === 'gear' ? <>

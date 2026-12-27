@@ -18,7 +18,8 @@ import {UNKNOWN, type FrameState} from './shared';
 import css from './Frame.module.css';
 import {ResultBar} from './ResultBar';
 import {ResultsPanel, type Aim} from './ResultsPanel';
-import {browseTitle, slotAt} from './slots';
+import type {PickKind} from './picks';
+import {shelfOf} from './shelves';
 import {STEPS, Steps} from './Steps';
 
 /** Around every step: the menu at the left, the step in the middle, and the results at the bottom or at the right. */
@@ -26,12 +27,12 @@ export function Frame() {
   const {build: kept, trial, loading, error, retry, goOn, undo, redo, notSaved} = useBuild(), {pathname} = useLocation(), {advanced, setAdvanced, menu, setMenu, panel, setPanel} = usePrefs();
   const {list: classes = []} = useList(lists.classes), catalog = useList(lists.catalog);
   const step = Math.max(0, STEPS.findIndex(s => pathname.startsWith(`/build/${s.id}`))), {id, ...about} = STEPS[step]!, last = useRef(id);
-  const browsing = pathname.startsWith('/build/gear/browse'), [params] = useSearchParams(), narrow = useNarrow(), wide = useWide(), folded = !narrow && !menu, full = wide && panel;
+  const browsing = pathname.match(/^\/build\/(gear|spells|passives)\/browse/)?.[1] as 'gear' | PickKind | undefined, [params] = useSearchParams(), narrow = useNarrow(), wide = useWide(), folded = !narrow && !menu, full = wide && panel;
   const [looked, setLooked] = useState({build: '', at: 0}), [listing, setListing] = useState(false), [aim, setAim] = useState<Aim | null>(null);
   const frame = useRef<HTMLDivElement>(null);
   const build = trial?.build ?? kept, at = build && looked.build === build.id && looked.at < build.classes.length ? looked.at : 0;
-  const card = classes.find(c => c.id === build?.classes[at]?.id), slot = browsing && build ? slotAt(build, params.get('slot')) : null;
-  const {name, text} = slot ? browseTitle(slot) : about, Title = slot && narrow ? 'h1' : 'h2';
+  const card = classes.find(c => c.id === build?.classes[at]?.id), shelf = browsing && build ? shelfOf(build, browsing, params.get('slot')) : null;
+  const {name, text} = shelf ?? about, Title = shelf && narrow ? 'h1' : 'h2';
 
   useTitle(build ? `${name}: ${build.name}` : name);
   useAccent(card?.color);
@@ -66,7 +67,7 @@ export function Frame() {
     </div>
   );
   return (
-    <div ref={frame} className={[css.frame, slot && css.browsing, folded && css.folded, full && css.full].filter(Boolean).join(' ')}>
+    <div ref={frame} className={[css.frame, shelf && css.browsing, folded && css.folded, full && css.full].filter(Boolean).join(' ')}>
       <div className={css.work}>
         {folded ? (
           <section aria-label="Build" className={css.rail}>
@@ -92,14 +93,14 @@ export function Frame() {
 
         <div className={css.step}>
           <div className={css.head}>
-            {slot && <Link to={`/build/gear?slot=${slot.key}`} className={css.back}><Icon name="back" size={18} />Back to gear</Link>}
+            {shelf && <Link to={shelf.back.to} className={css.back}><Icon name="back" size={18} />Back to {shelf.back.name}</Link>}
             <div className={css.title}><Title className="wide">{name}</Title><p>{text}</p></div>
             {folded && <div className={css.brief}><Name build={build} />{pills}</div>}
-            {!slot && <button type="button" className={css.jump} onClick={() => setListing(true)}><b className="wide">{name}<Icon name="down" size={16} /></b><span>Step {step + 1} of {STEPS.length}</span></button>}
+            {!shelf && <button type="button" className={css.jump} onClick={() => setListing(true)}><b className="wide">{name}<Icon name="down" size={16} /></b><span>Step {step + 1} of {STEPS.length}</span></button>}
             {!folded && <span className={css.wide}><History /></span>}
             <Segmented label="Builder mode" value={advanced ? 'advanced' : 'simple'} onChange={mode => { setAim(null); setAdvanced(mode === 'advanced'); }} options={[{value: 'simple', name: 'Simple'}, {value: 'advanced', name: 'Advanced'}]} />
             <Link to="/build/review" className={css.share}>Share</Link>
-            {next && !slot && <Link to={`/build/${next.id}`} className={css.next}>Next</Link>}
+            {next && !shelf && <Link to={`/build/${next.id}`} className={css.next}>Next</Link>}
           </div>
           {notSaved && <p role="status" className={css.warn}>{notSaved}</p>}
           {catalog.error && <Failed error={catalog.error} retry={catalog.retry} />}
@@ -107,7 +108,7 @@ export function Frame() {
         </div>
         {full && <section aria-label="Results" className={css.results}><ResultsPanel aim={aim} onHide={() => { setAim(null); swap(() => setPanel(false), '[data-results]'); }} /></section>}
       </div>
-      {!full && <ResultBar slim={slot !== null} onOpen={setAim} />}
+      {!full && <ResultBar slim={shelf !== null} onOpen={setAim} />}
       {listing && <Sheet title="Steps" onClose={() => setListing(false)}><Steps build={build} at={step} onPick={() => setListing(false)} /></Sheet>}
     </div>
   );
@@ -128,7 +129,7 @@ function Name({build}: {build: Build}) {
   }
   return (
     <div className={css.name}>
-      <h1 className={text === null ? 'wide' : 'sr'}>{build.name || 'No name'}</h1>
+      <h1 className={text === null ? 'wide' : 'sr'} title={build.name}>{build.name || 'No name'}</h1>
       {text === null
         ? <button ref={button} type="button" aria-label="Rename" title="Rename" onClick={() => { editing.current = true; setText(build.name); }}><Icon name="edit" size={17} /></button>
         : <input aria-label="Build name" maxLength={80} autoFocus value={text} onFocus={event => event.target.select()} onChange={event => setText(event.target.value)} onBlur={() => done(true, false)}

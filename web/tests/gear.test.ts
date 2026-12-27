@@ -62,7 +62,7 @@ test('swaps leave out what is worn in this place', () => {
   expect(all.map(c => c.id)).toEqual(['a', 'b', 'c', 'd']);
   expect(all.find(c => c.id === 'a')!.worn).toBe(true);
   expect(swapsFor(all).map(c => c.id)).toEqual(['b', 'd', 'c']);
-  all[2]!.put(b.curios[0]!.gear);
+  all[2]!.put(b);
   expect(b.curios[0]!.gear.item).toBe('c');
 });
 

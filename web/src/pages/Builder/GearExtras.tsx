@@ -7,6 +7,7 @@ import type {Affix, Build, Catalog, Gear, Gem, Part, PartKind} from '../../engin
 import {useBuild} from '../../state/build';
 import {useGains} from '../../state/useGains';
 import {Button} from '../../ui/Button';
+import {Counter} from '../../ui/Counter';
 import {Dialog} from '../../ui/Dialog';
 import {Gain} from '../../ui/Gain';
 import {Icon} from '../../ui/Icon';
@@ -149,16 +150,6 @@ function Enchantments({catalog, gear, edit}: Props2) {
       {choosing && <Choose title="Add an enchantment" options={catalog.enchants.filter(e => !gear.enchants.some(x => x.id === e.id)).map(e => ({id: e.id, name: e.name, text: `Up to level ${e.max}. ${e.text}`}))}
         onPick={id => { setChoosing(false); edit(g => { g.enchants.push({id, level: catalog.enchants.find(e => e.id === id)!.max}); }); }} onClose={() => setChoosing(false)} />}
     </Panel>
-  );
-}
-
-function Counter({value, name, least = 0, most = Infinity, onChange}: {value: number; name: string; least?: number; most?: number; onChange: (value: number) => void}) {
-  return (
-    <span className={css.counter}>
-      <button type="button" className={css.step} aria-label={`${name}: less`} disabled={value <= least} onClick={() => onChange(value - 1)}><Icon name="minus" size={16} /></button>
-      <output>{value}</output>
-      <button type="button" className={css.step} aria-label={`${name}: more`} disabled={value >= most} onClick={() => onChange(value + 1)}><Icon name="plus" size={16} /></button>
-    </span>
   );
 }
 

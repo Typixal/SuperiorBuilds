@@ -1,0 +1,39 @@
+.quiet { color: var(--mut); font-size: 14px; }
+.plays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 28px; }
+.plays p { overflow-wrap: anywhere; }
+.pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.parts { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.parts li { overflow: hidden; border-radius: 8px; }
+
+/* As high as a finger needs, without moving the heading beside it. */
+.edit, .fixes a { display: inline-flex; align-items: center; min-height: 40px; margin: -12px 0; color: var(--ac); font-weight: 600; }
+.fixes { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.fixes li { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.fixes li > div { min-width: 0; overflow-wrap: anywhere; }
+.fixes b { color: var(--warn); font-weight: 700; }
+.fixes a { flex: none; margin: -8px 0; font-size: 14px; }
+
+.costs { display: flex; flex-wrap: wrap; gap: 8px 30px; }
+.costs span { color: var(--mut); font-size: 14px; }
+.costs b { display: block; color: var(--ink); font-size: 20px; line-height: 1.3; }
+
+.share { display: grid; gap: 10px; }
+.share p { color: var(--mut); font-size: 14px; }
+.share [role='status'] { color: var(--ink); }
+.share [role='status']:empty { display: none; }
+.code { justify-self: center; min-height: 40px; color: var(--ac); font-size: 14px; font-weight: 600; }
+.code:hover { text-decoration: underline; }
+.code:disabled { opacity: 0.5; text-decoration: none; }
+.by { display: grid; gap: 10px; }
+.by textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--well); word-break: break-all; resize: vertical; }
+
+@container step (max-width: 800px) {
+  .plays { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 999px) {
+  .plays { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+  .edit, .fixes a, .code { min-height: 44px; }
+}
+@media (max-width: 620px) {
+  .pairs { grid-template-columns: minmax(0, 1fr); }
+}

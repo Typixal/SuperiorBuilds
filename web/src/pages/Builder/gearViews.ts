@@ -1,8 +1,7 @@
 // What the gear step shows of the places and the swaps, without any drawing.
-import {itemText} from '../../data/gear';
 import {fold} from '../../engine/logic.js';
 import type {Build} from '../../engine/types';
-import {adds, type Choice} from './choices';
+import {adds, factsOf, type Choice} from './choices';
 import {gearIn, inOrder, slotsOf, type Slot} from './slots';
 
 export const isFilled = (build: Build, slot: Slot) => { const {item, parts} = gearIn(build, slot); return !!item || parts !== null; };
@@ -21,7 +20,7 @@ const texts = new WeakMap<object, string>();
 function textOf(choice: Choice): string {
   const known = texts.get(choice);
   if (known !== undefined) return known;
-  const {name, note, item} = choice, text = [name, ...(item ? [...item.stats.map(s => s.text), itemText(item.text)] : [note])].map(plain).join('\n');
+  const {stats, text: does} = factsOf(choice), own = choice.item?.stats.map(s => s.text) ?? stats.map(s => s.join(' ')), text = [choice.name, ...own, does].map(plain).join('\n');
   texts.set(choice, text);
   return text;
 }

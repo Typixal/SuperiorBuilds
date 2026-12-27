@@ -1,10 +1,11 @@
 import {Navigate, type RouteObject} from 'react-router';
 import {Browse} from './pages/Browse';
-import {ClassStep, Frame, GearStep, SkillsStep, Soon} from './pages/Builder';
+import {ClassStep, Frame, GearStep, PassivesStep, ReviewStep, SkillsStep, SpellsStep} from './pages/Builder';
 import {Home} from './pages/Home';
 import {NotFound} from './pages/NotFound';
 import {Placeholder} from './pages/Placeholder';
 import {Search} from './pages/Search';
+import {Shared} from './pages/Shared';
 import {Start} from './pages/Start';
 import {Import} from './pages/Start/Import';
 import {Pick} from './pages/Start/Pick';
@@ -27,13 +28,17 @@ export const routes: RouteObject[] = [{
       {path: 'class', element: <ClassStep />},
       {path: 'skills', element: <SkillsStep />},
       {path: 'gear', element: <GearStep />},
-      {path: 'gear/browse', element: <Browse />},
-      ...['spells', 'passives', 'review'].map(path => ({path, element: <Soon />})),
+      {path: 'gear/browse', element: <Browse key="gear" of="gear" />},
+      {path: 'spells', element: <SpellsStep />},
+      {path: 'spells/browse', element: <Browse key="spells" of="spells" />},
+      {path: 'passives', element: <PassivesStep />},
+      {path: 'passives/browse', element: <Browse key="passives" of="passives" />},
+      {path: 'review', element: <ReviewStep />},
     ]},
 
     soon('builds', 'Builds'),
     soon('builds/:slug', 'Build'),
-    soon('shared', 'Shared build'),
+    {path: 'shared', element: <Shared />},
     soon('classes', 'Classes'),
     soon('classes/:id', 'Class'),
     soon('database', 'Database'),

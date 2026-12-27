@@ -1,7 +1,8 @@
-// Everything that fits a place for gear, with what it would do to the damage.
-import {doubtOf, itemNote, partsIcon, partsName, type Doubt} from '../../data/gear';
+// Everything that fits a place for gear, with what it would do to the damage. Spells and passives are choices too: see picks.ts.
+import {doubtOf, itemNote, itemText, partsIcon, partsName, statsOf, type Doubt} from '../../data/gear';
+import {passiveDetails, spellStats} from '../../data/picks';
 import {equip, equipParts, withMaterial} from '../../engine/logic.js';
-import type {Build, Catalog, Gear, Item, Part, Place} from '../../engine/types';
+import type {Build, Catalog, Item, Part, PassiveNode, Place, Spell} from '../../engine/types';
 import {ARMOR, gearIn, placeOf, type Slot} from './slots';
 
 export type Gains = Record<string, number>;
@@ -9,15 +10,27 @@ export type Choice = {
   id: string; name: string; icon: number | null;
   /** The filter it falls under, and the kind as the pack names it. */
   group: string; kind: string; mod: string;
-  note: string; item?: Item; parts?: Part;
+  note: string; cast?: string;
+  /** What it is. One of these. */
+  item?: Item; parts?: Part; spell?: Spell; node?: PassiveNode;
   /** Undefined until it is worked out. */
   gain?: number;
+  /** Stands in place of the change in DPS, where the engine has none. */
+  none?: 'Utility' | 'No numbers';
   /** Why its damage is not to be trusted. */
   doubt?: Doubt;
   /** Whether it is in this place already. */
   worn: boolean;
-  put: (gear: Gear) => void;
+  /** Puts it into a build. */
+  put: (build: Build) => void;
 };
+
+/** Every number of a choice as `[value, name]`, and its whole text. */
+export function factsOf({item, spell, node, note}: Choice): {stats: [value: string, name: string][]; text: string} {
+  if (item) return {stats: statsOf(item), text: itemText(item.text)};
+  if (spell) return {stats: spellStats(spell), text: spell.text};
+  return {stats: [], text: node ? passiveDetails(node) : `${note}.`};
+}
 
 export const MADE = 'Made of parts';
 export const GROUPS = [MADE, 'Sword', 'Axe', 'Spear', 'Dagger', 'Hammer', 'Staff', 'Bow', 'Crossbow', 'Scythe', 'Katana', 'Fist', 'Shield', 'Tool', 'Other'];
@@ -47,7 +60,7 @@ export function choicesFor(catalog: Catalog, build: Build, slot: Slot, material:
   const now = gearIn(build, slot);
   const items = catalog.items.filter(i => fits(slot, i)).map((item): Choice => ({
     id: item.id, name: item.name, icon: item.icon, group: groupOf(slot, item), kind: item.kind === 'Other' ? 'Weapon' : item.kind, mod: item.mod, note: itemNote(item), item,
-    gain: gains?.[item.id], doubt: inHand(slot) ? doubtOf(item) : undefined, worn: now.item === item.id, put: gear => equip(gear, item.id),
+    gain: gains?.[item.id], doubt: inHand(slot) ? doubtOf(item) : undefined, worn: now.item === item.id, put: b => equip(gearIn(b, slot), item.id),
   }));
   if (!inHand(slot)) return items;
   return [...items, ...catalog.weapons.map((weapon): Choice => {
@@ -55,7 +68,7 @@ export function choicesFor(catalog: Catalog, build: Build, slot: Slot, material:
     return {
       id: weapon.id, name: partsName(catalog, parts), icon: partsIcon(catalog, parts), group: MADE, kind: weapon.name, mod: MADE, parts,
       note: weapon.classes.length ? `${MADE}. The weapon of ${weapon.classes.join(' and ')}` : `${MADE}, ${weapon.hands > 1 ? 'two hands' : 'one hand'}`,
-      gain: made?.[weapon.id], worn: same(now.parts, parts), put: gear => equipParts(gear, structuredClone(parts)),
+      gain: made?.[weapon.id], worn: same(now.parts, parts), put: b => equipParts(gearIn(b, slot), structuredClone(parts)),
     };
   })];
 }

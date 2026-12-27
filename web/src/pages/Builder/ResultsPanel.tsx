@@ -7,11 +7,12 @@ import {usePrefs} from '../../state/prefs';
 import {Icon} from '../../ui/Icon';
 import {Meter} from '../../ui/Meter';
 import {num, percent} from '../../ui/number';
+import {NumberField} from '../../ui/NumberField';
 import {Select} from '../../ui/Select';
 import {useNarrow} from '../../ui/useNarrow';
 import {Damage, TrialLine, Trouble, useDim} from './Damage';
 import {Improve} from './Improve';
-import {costRows, damageOf, halves, lifeRows, SECTIONS, shareOf, statRows, weaponRows, type Row, type SectionId} from './results';
+import {costRows, damageOf, halves, lifeRows, SECTIONS, shareOf, statRows, weaponRows, whyOf, type Row, type SectionId} from './results';
 import css from './ResultsPanel.module.css';
 
 /** Where the focus goes when the panel opens: to its top, or to what is wrong. */
@@ -64,7 +65,7 @@ export function ResultsPanel({aim, onHide, onGo}: {aim?: Aim | null; onHide: () 
       averages: stacks.average.length ? {count: stacks.average.length, body: <><p className={css.quiet}>Worked out from chance, hits per second, duration and cooldown. Change one to try another number.</p>{numbers('average')}</>} : null,
       ratings: {body: <div className={css.ratings}>{analysis.ratings.map(r => {
         const old = was?.analysis.ratings.find(o => o.name === r.name), score = halves(r.score);
-        return <Meter key={r.name} name={r.name} score={score} was={old && halves(old.score) !== score ? halves(old.score) : undefined} why={r.why.replace(' per second against ', ' DPS against ')} />;
+        return <Meter key={r.name} name={r.name} score={score} was={old && halves(old.score) !== score ? halves(old.score) : undefined} why={whyOf(r)} />;
       })}</div>},
       good: {body: <>
         {analysis.strengths.length > 0 && <ul aria-label="Good at" className={css.good}>{analysis.strengths.map(t => <li key={t}>{t}</li>)}</ul>}
@@ -137,26 +138,3 @@ const Rows = ({of}: {of: Row[]}) => <ul className={css.plain}>{of.map(r => <li k
 const Check = ({name, note, title, on, onChange}: {name: string; note?: string; title?: string; on: boolean; onChange: (on: boolean) => void}) => (
   <label className={css.check} title={title}><input type="checkbox" checked={on} onChange={event => onChange(event.target.checked)} /><span>{name}{note && <> <small>{note}</small></>}</span></label>
 );
-
-/** A number the player can set. It counts once they are done: on Enter, on leaving the field and on a press on its arrows. */
-function NumberField({label, value, was, back, min = 0, onSet}: {label: string; value: number; /** Without the trial. */ was?: number; /** The average that an own number took the place of. */ back?: number | null; min?: number; onSet: (value: number | null) => void}) {
-  const box = useRef<HTMLInputElement>(null), latest = useRef({value, onSet});
-  latest.current = {value, onSet};
-  // React has no event for "done".
-  useEffect(() => {
-    const input = box.current!, done = () => {
-      const typed = input.value === '' || !Number.isFinite(+input.value) ? null : Math.max(min, +input.value);
-      input.value = String(typed ?? latest.current.value);
-      latest.current.onSet(typed);
-    };
-    input.addEventListener('change', done);
-    return () => input.removeEventListener('change', done);
-  }, [min]);
-  useEffect(() => { box.current!.value = String(value); }, [value]);
-  return (
-    <div className={css.number}>
-      <label><span>{label}{was !== undefined && <> <small>Was {was}</small></>}</span><input ref={box} type="number" min={min} step="any" defaultValue={value} /></label>
-      {back != null && <button type="button" onClick={() => onSet(null)}>Back to the average, {back}</button>}
-    </div>
-  );
-}

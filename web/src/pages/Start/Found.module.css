@@ -1,0 +1,13 @@
+.found { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.found > :not(:first-child) { margin: 14px 20px 0; }
+.found > .about { margin-top: 18px; }
+.found > :last-child { width: calc(100% - 40px); margin-bottom: 20px; }
+.about { display: flex; align-items: flex-start; gap: 16px; }
+.about > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.about h2 { margin-top: 2px; font-size: 25px; }
+.about p { margin-top: 6px; }
+.about span, .found p { color: var(--mut); }
+.dps { text-align: right; }
+.dps b { display: block; min-height: 27px; font-size: 25px; }
+.skipped h3 { margin: 0; color: var(--warn); font-size: 16px; font-weight: 700; }
+.skipped ul { max-height: 180px; margin: 6px 0 0; padding-left: 18px; overflow: auto; }

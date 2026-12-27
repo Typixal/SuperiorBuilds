@@ -65,6 +65,37 @@ test('an opened build is worked out, and saved only after a change', async () =>
   expect(stored(now.current.build!.id).notes).toBe('ab');
 });
 
+test('the player can see whether a build is saved, and save one that has not changed', async () => {
+  const now = await reload();
+  act(() => now.current.open(make('A')));
+  await settle(1000);
+  expect(now.current.saved).toBe(false);
+  act(() => now.current.saveNow());
+  expect(now.current.saved).toBe(true);
+  expect(stored(now.current.build!.id).name).toBe('A');
+  act(() => now.current.tryIt(note('ab'), 'Enigma'));
+  expect(now.current.saved, 'a trial is not').toBe(false);
+  act(() => now.current.saveNow());
+  expect(now.current).toMatchObject({saved: true, trial: null});
+  expect(stored(now.current.build!.id).notes).toBe('ab');
+  const later = await reload();
+  await settle(1000);
+  expect(later.current.saved).toBe(true);
+  act(() => later.current.change(note('abc')));
+  expect(later.current.saved).toBe(false);
+  await settle(1000);
+  expect(later.current.saved).toBe(true);
+});
+
+test('a build that cannot be saved does not say that it is', async () => {
+  const now = await reload();
+  act(() => now.current.open(make('A')));
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw Error('full'); });
+  act(() => now.current.saveNow());
+  expect(now.current.saved).toBe(false);
+  expect(now.current.notSaved).not.toBeNull();
+});
+
 test('three quick changes save once', async () => {
   const now = await reload(), set = vi.spyOn(Storage.prototype, 'setItem');
   act(() => now.current.open(make('A')));

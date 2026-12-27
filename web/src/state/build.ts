@@ -25,6 +25,8 @@ type State = {
   working: boolean;
   /** What the engine said when it could not work out the build. */
   error: string | null;
+  /** Whether the browser has the build as it is now. */
+  saved: boolean;
   /** Why the last change is not saved. */
   notSaved: string | null;
   canUndo: boolean;
@@ -37,7 +39,7 @@ const OPEN = 'sb:open', SAVE_AFTER = 250;
 const BLOCKED = 'This browser blocks storage for this site, so nothing is saved. Copy the build code to keep your build.';
 
 const NOTHING: State = {
-  build: null, trial: null, result: null, working: false, error: null, notSaved: null, canUndo: false, canRedo: false, loading: false,
+  build: null, trial: null, result: null, working: false, error: null, saved: false, notSaved: null, canUndo: false, canRedo: false, loading: false,
 };
 let state: State = {...NOTHING, loading: true};
 const listeners = new Set<() => void>();
@@ -63,10 +65,10 @@ function remember(build: Build | null, saved = false) {
     else tab?.removeItem(OPEN);
   } catch { /* a reload then opens the last saved build */ }
 }
-function remembered(): Build | null {
+function remembered(): {build: Build; saved: boolean} | null {
   try {
     const {id, build} = JSON.parse(tab?.getItem(OPEN) ?? '{}');
-    return id ? own.get(id) : build ?? null;
+    return id ? {build: own.get(id), saved: true} : build ? {build, saved: false} : null;
   } catch { return null; }
 }
 
@@ -79,7 +81,7 @@ function save() {
   try {
     own.save(build);
     remember(build, true);
-    set({notSaved: null});
+    set({saved: true, notSaved: null});
   } catch (error) {
     remember(build);
     set({notSaved: storage ? words(error) : BLOCKED});
@@ -106,7 +108,7 @@ export async function savedBuilds(): Promise<{builds: Summary[]; message: string
 export async function openSaved(id: string) {
   const {builds: [build]} = await tidy([own.get(id)]);
   if (!build) throw Error('That build could not be read.');
-  begin(build);
+  begin(build, true);
   remember(build, true);
 }
 
@@ -114,12 +116,12 @@ let looked = false;
 /** After a reload: the build this tab had open, otherwise the last saved one. */
 async function reopen() {
   looked = true;
-  const last = remembered(), found = last ? [last] : own.list();
+  const last = remembered(), found = last ? [last.build] : own.list();
   try {
     const {builds: [build]} = found.length ? await tidy(found) : {builds: []};
     if (!state.loading) return;
     if (!build) return set({loading: false});
-    begin(build);
+    begin(build, last?.saved ?? true);
     if (!last) remember(build, true);
   } catch (error) {
     if (state.loading) set({loading: false, error: words(error)});
@@ -165,6 +167,7 @@ function show(build: Build) {
 }
 function saveSoon() {
   unsaved = true;
+  set({saved: false});
   clearTimeout(timer);
   timer = setTimeout(save, SAVE_AFTER);
 }
@@ -236,11 +239,18 @@ function redo() {
   if (build) put(build);
 }
 
-function begin(build: Build) {
+/** Saves the build at once, with what is on trial and also if nothing has changed. */
+function saveNow() {
+  keep();
+  unsaved = true;
+  save();
+}
+
+function begin(build: Build, saved = false) {
   save();
   steps = history();
   steps.add(build);
-  state = {...NOTHING, notSaved: state.notSaved};
+  state = {...NOTHING, saved, notSaved: state.notSaved};
   show(build);
   void workOut();
 }
@@ -271,9 +281,11 @@ function subscribe(tell: () => void) {
   if (!looked) void reopen();
   return () => { listeners.delete(tell); };
 }
-const actions = {change, adjust, tryIt, keep, goOn, drop, undo, redo, open, close, retry};
+const actions = {change, adjust, tryIt, keep, goOn, drop, undo, redo, saveNow, open, close, retry};
 
 /** The open build, the same in every part of the page. */
 export function useBuild() {
-  return {...useSyncExternalStore(subscribe, () => state), ...actions};
+  const now = useSyncExternalStore(subscribe, () => state);
+  // What is on trial is not saved.
+  return {...now, saved: now.saved && !now.trial, ...actions};
 }

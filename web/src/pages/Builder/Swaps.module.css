@@ -58,3 +58,9 @@
 @container about (max-width: 380px) {
   .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* The heading and the way to all of them stay on one line, so that the tiles keep their place. */
+@container side (max-width: 430px) {
+  .note > span { display: none; }
+  .name { flex-basis: 160px; }
+}
