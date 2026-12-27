@@ -1,6 +1,7 @@
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .head b { font-weight: 700; }
 .head span { font-size: 14px; font-weight: 600; }
+.head .quiet { color: var(--mut); font-weight: 400; }
 .head i { color: var(--mut); font-style: normal; font-weight: 400; }
 .bars { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 6px 0 5px; }
 .bar { height: 8px; border-radius: 2px; overflow: hidden; background: var(--up); }

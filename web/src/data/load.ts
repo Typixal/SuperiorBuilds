@@ -3,29 +3,41 @@
 type Icon = number | null;
 export type BuildKind = 'class' | 'pair' | 'mechanic' | 'guide';
 
-export type ReadyBuild = {
-  /** Its number for `readyBuild` in engine/client.ts. */
-  n: number;
-  slug: string;
-  name: string;
-  kind: BuildKind;
-  /** Only for guide builds: the name by which settings.json can hide it. */
-  guide?: string;
+/** What a build page shows, also for a build that came in a link. See `sheetOf` in data/sheet.ts. */
+export type BuildSheet = {
   /** Class ids, the main class first. */
   classes: string[];
   dps: number;
+  /** What the damage is counted against. */
+  target: string;
+  exploits?: true;
   cost: {points: number; passives: number; power: number};
-  why: string[];
   strengths: string[];
   weaknesses: string[];
   ratings: {name: string; score: number; why: string}[];
   /** What does the most damage, with its share from 0 to 1. */
   parts: {name: string; share: number}[];
-  /** `id` is null for a weapon made of parts. */
-  gear: {slot: string; name: string; id: string | null; icon: Icon; gems: {name: string; id: string; rarity: string}[]; more: string[]}[];
-  skills: {class: string; list: {name: string; rank: number; icon: Icon}[]}[];
+  /** `id` is null for a weapon made of parts, and `parts` are those the player chose for it. */
+  gear: {slot: string; name: string; id: string | null; icon: Icon; parts: string[]; gems: {name: string; id: string; rarity: string}[]; affixes: {name: string; rarity: string}[]; enchants: string[]}[];
+  /** `picks` are the choices inside a skill. */
+  skills: {class: string; list: {name: string; rank: number; icon: Icon; picks: string[]}[]; mastery: string[]}[];
   spells: {name: string; id: string; level: number; icon: Icon}[];
-  passives: {name: string; id: string; tree: string; keystone: boolean; points: number; icon: Icon}[];
+  passives: {name: string; id: string; tree: string; keystone: boolean; points: number; icon: Icon; text: string; choice?: string}[];
+  /** Small passive nodes, such as "3 × +0.1 to Pet Armor". */
+  small: string[];
+  elixirs: {name: string; icon: Icon}[];
+};
+
+export type ReadyBuild = BuildSheet & {
+  /** Its number for `readyBuild` in engine/client.ts. */
+  n: number;
+  slug: string;
+  name: string;
+  kind: BuildKind;
+  /** Only for guide builds: the name by which settings.json can hide it, and what the guide leaves open. */
+  guide?: string;
+  notes?: string;
+  why: string[];
 };
 
 export type ClassCard = {

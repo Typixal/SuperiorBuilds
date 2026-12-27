@@ -1,0 +1,3 @@
+.by { display: grid; gap: 10px; }
+.by p { color: var(--mut); font-size: 14px; }
+.by textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--well); word-break: break-all; resize: vertical; }

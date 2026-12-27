@@ -10,7 +10,7 @@ const PAGES: [address: string, title: string][] = [
   ['/build/start/import', 'Import a build'],
   ['/build/start/blank', 'Start a blank build'],
   ['/builds', 'Builds'],
-  ['/builds/execution-chain', 'Build'],
+  ['/builds/execution-chain', 'Execution chain'],
   ['/shared', 'Shared build'],
   ['/classes', 'Classes'],
   ['/classes/bloodripper', 'Class'],

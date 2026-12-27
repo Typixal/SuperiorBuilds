@@ -79,6 +79,14 @@ export function withStuff(whole: Part, path: string[], material: string): Part {
   return next;
 }
 export const freshWeapon = (catalog: Catalog, weapon: Weapon, material: string): Part => withMaterial(catalog, weapon.part, material);
+/** The parts that differ from the standard weapon of this shape and material, with their own material if they have one. */
+export function specialsOf(catalog: Catalog, whole: Part): string[] {
+  const shape = shapeOf(catalog, whole), usual = shape && freshWeapon(catalog, shape.weapon, shape.part.material);
+  return rowsOf(catalog, whole).flatMap(({part, path}) => {
+    const old = usual && partAt(usual, path) as Part | undefined, own = part && old && part.material !== old.material;
+    return !part || (old?.id === part.id && !own) ? [] : [`${own ? `${materialOf(catalog, part.material)?.name.trim() ?? ''} ` : ''}${partName(catalog, part.id)}`.trim()];
+  });
+}
 
 /** The weapon in another shape. It keeps the material, and each part that the player chose and that the new shape also takes. */
 export function reshape(catalog: Catalog, weapon: Weapon, old: Part): Part {

@@ -6,13 +6,13 @@ import {useBuild} from '../../state/build';
 import {usePrefs} from '../../state/prefs';
 import {Icon} from '../../ui/Icon';
 import {Meter} from '../../ui/Meter';
-import {num, percent} from '../../ui/number';
+import {halves, num, percent, shareOf} from '../../ui/number';
 import {NumberField} from '../../ui/NumberField';
 import {Select} from '../../ui/Select';
 import {useNarrow} from '../../ui/useNarrow';
 import {Damage, TrialLine, Trouble, useDim} from './Damage';
 import {Improve} from './Improve';
-import {costRows, damageOf, halves, lifeRows, SECTIONS, shareOf, statRows, weaponRows, whyOf, type Row, type SectionId} from './results';
+import {costRows, damageOf, lifeRows, SECTIONS, statRows, weaponRows, whyOf, type Row, type SectionId} from './results';
 import css from './ResultsPanel.module.css';
 
 /** Where the focus goes when the panel opens: to its top, or to what is wrong. */

@@ -1,0 +1,101 @@
+.page { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 1320px; margin: 0 auto; padding: 26px 24px 44px; }
+.back { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-left: -8px; padding: 0 12px 0 8px; border-radius: 9px; font-weight: 600; }
+.back:hover { background: var(--up); }
+.columns { display: flex; align-items: flex-start; gap: 18px; }
+.main { flex: 7 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.side { flex: 3 1 330px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+.hero, .panel { border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.hero { overflow: hidden; }
+/* The three pictures of one class, cut to the height of six. */
+.one { display: grid; grid-template-rows: max-content; align-content: center; aspect-ratio: 6; overflow: hidden; }
+.inside { display: grid; gap: 16px; padding: 20px 24px 24px; }
+.head span { color: var(--mut); }
+.head h1 { margin-top: 3px; font-size: 38px; overflow-wrap: anywhere; }
+.classes { display: flex; flex-wrap: wrap; gap: 8px; }
+.classes > * { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px 0 7px; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); font-weight: 600; transition: border-color 150ms, transform 150ms; }
+.classes > span { padding-left: 14px; color: var(--mut); }
+.classes a:hover { border-color: var(--mut); transform: translateY(-2px); }
+.classes img { border-radius: 7px; }
+.about { display: grid; gap: 10px; max-width: 70ch; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+.notes { display: grid; gap: 10px; max-width: 70ch; line-height: 1.5; overflow-wrap: anywhere; }
+.notes ul { display: grid; gap: 4px; margin: -4px 0 0; padding-left: 18px; }
+.quiet { color: var(--mut); }
+
+.panel { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+.dps { display: block; color: var(--ac); font-size: 46px; }
+.panel p { margin-top: 6px; }
+.copy { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.copy > * { padding-inline: 6px; }
+.commands { min-height: 44px; line-height: 44px; color: var(--ac); font-weight: 600; text-align: center; }
+.commands:hover { text-decoration: underline; }
+.panel .said, .said { margin: 0; color: var(--mut); font-size: 14px; }
+.said:empty { display: none; }
+.error { color: var(--bad); font-weight: 600; }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+.points { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; line-height: 1.35; }
+.points li { display: flex; gap: 10px; overflow-wrap: anywhere; }
+.points b { flex: none; width: 10px; color: var(--good); font-weight: 800; }
+.watch b { color: var(--warn); }
+
+.grid, .list { display: grid; gap: 14px 18px; margin: 0; padding: 0; list-style: none; }
+.grid { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
+.list { gap: 12px; }
+.grid li, .list li { display: flex; align-items: center; gap: 12px; min-width: 0; line-height: 1.3; }
+.grid li > div, .list li > div { min-width: 0; overflow-wrap: anywhere; }
+.grid b, .list b { display: block; font-weight: 600; }
+.grid small, .list span, .grid span { display: block; color: var(--mut); font-size: 13px; }
+.list div > span, .grid div > span { font-size: 14px; }
+.nodes { margin-top: 14px; color: var(--mut); font-size: 14px; overflow-wrap: anywhere; }
+
+.skills { display: grid; gap: 22px; }
+.whose { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.whose i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.whose h3 { font-size: 15px; font-weight: 700; }
+.whose span, .skills p { color: var(--mut); font-size: 14px; }
+.skills p { margin-top: 10px; }
+.skills ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+.skills li { display: flex; flex-direction: column; align-items: center; width: 76px; font-size: 13px; line-height: 1.2; text-align: center; }
+.skills li > :first-child { margin-bottom: 6px; border-radius: 10px; }
+.skills li b { font-weight: 400; }
+.skills li b ~ span { color: var(--mut); }
+
+.damage { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.damage li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; overflow-wrap: anywhere; }
+.damage b { font-weight: 700; }
+.bar { grid-column: 1 / -1; height: 6px; border-radius: 2px; overflow: hidden; background: var(--up); }
+.bar span { display: block; height: 100%; background: var(--ac); }
+.ratings { display: grid; gap: 16px; }
+
+.skipped { padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.skipped h2 { color: var(--warn); font-size: 16px; font-weight: 700; }
+.skipped ul { max-height: 180px; margin: 6px 0 0; padding-left: 18px; overflow: auto; overflow-wrap: anywhere; }
+
+.bare { display: grid; gap: 18px; align-content: start; width: 100%; max-width: 640px; margin: 0 auto; padding: 26px 24px 32px; }
+.bare h1 { font-size: 32px; }
+
+/* It stays in sight only where all of it fits. */
+@media (min-height: 1160px) {
+  .side { position: sticky; top: 16px; }
+}
+@media (max-width: 999px) {
+  .page { gap: 6px; padding: 14px 16px 20px; }
+  .back { min-height: 44px; margin-block: -6px 0; }
+  .columns { display: block; }
+  .main { gap: 12px; }
+  .inside { gap: 14px; padding: 14px 16px 18px; }
+  .head { display: flex; align-items: flex-end; gap: 14px; }
+  .head > :first-child { flex: 1; min-width: 0; }
+  .head span { font-size: 14px; }
+  .head h1 { margin-top: 2px; font-size: 25px; }
+  .short { text-align: right; }
+  .short b { display: block; color: var(--ac); font-size: 28px; }
+  .do { display: grid; gap: 10px; }
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .do p { font-size: 14px; }
+  .skills { gap: 20px; }
+  .skills ul { column-gap: 7px; }
+  .bare { gap: 14px; padding: 18px 16px 20px; }
+  .bare h1 { font-size: 27px; }
+}

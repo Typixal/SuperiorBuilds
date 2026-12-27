@@ -1,11 +1,15 @@
 // Works out the lists that pages show without the engine, into web/public/data: npm run data, in web/.
 // Run it after every change to the engine, to content/ or to HIDDEN_CLASSES. Their types are in web/src/data/load.ts.
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {registerHooks} from 'node:module';
 import path from 'node:path';
 import {isHidden} from '../web/src/data/hidden.ts';
 import {call} from '../web/src/engine/engine.js';
-import {isMainPart, partRows} from '../web/src/engine/logic.js';
 import {classNumbers} from './class-numbers.mjs';
+
+// The sources of the site import each other without the ending of the file.
+registerHooks({resolve: (name, from, next) => next(/^\.{1,2}\/(.*\/)?[^./]+$/.test(name) ? `${name}.ts` : name, from)});
+const {sheetOf} = await import('../web/src/data/sheet.ts');
 
 const root = path.resolve(import.meta.dirname, '..'), out = path.join(root, 'web/public/data');
 const {instance} = await WebAssembly.instantiate(await readFile(path.join(root, 'web/public/engine.wasm')), {});
@@ -19,34 +23,15 @@ const ask = (method, url, body) => request(method, `/api/builder/${url}`, body);
 const catalog = ask('GET', 'catalog'), combos = ask('GET', 'combos');
 const classes = catalog.classes.filter(c => !isHidden(c.id));
 const by = (list, key = 'id') => new Map(list.map(x => [x[key], x]));
-const classOf = by(classes), itemOf = by(catalog.items), spellOf = by(catalog.spells), passiveOf = by(catalog.passives, 'code'), gemOf = by(catalog.gems);
-const affixOf = by(catalog.affixes), enchantOf = by(catalog.enchants), materialOf = by(catalog.materials);
+const classOf = by(classes);
 
 const fold = text => text.normalize('NFD').replace(/[\u0300-\u036f'\u2019]/g, '').toLowerCase();
 const slug = text => fold(text).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const title = text => text.replaceAll('_', ' ').replace(/\b[a-z]/g, c => c.toUpperCase());
-const half = score => Math.round(score * 2) / 2;
 
 // Ready builds
 
 const KINDS = {'Class build': 'class', 'Class pair': 'pair', Mechanic: 'mechanic', 'Guide build': 'guide'};
-const ARMOR = ['Helmet', 'Chestplate', 'Leggings', 'Boots'];
-
-/** What the engine calls a weapon made of parts. It names only the one in the main hand. */
-const madeName = (build, gear) => ask('POST', 'evaluate', {...build, weapon: gear, offhand: ask('GET', 'new').offhand}).report.weapon.name;
-
-function gearLine(build, slot, gear) {
-  if (!gear.item && !gear.parts) return [];
-  const item = itemOf.get(gear.item), main = gear.parts && (partRows(catalog, gear.parts).map(r => r.part).find(p => p && isMainPart(p.id)) ?? gear.parts);
-  return [{
-    slot,
-    name: item ? item.name : madeName(build, gear),
-    id: item?.id ?? null,
-    icon: (item ? item.icon : materialOf.get(main.material)?.icon) ?? null,
-    gems: gear.gems.map(g => ({name: gemOf.get(g.id).name, id: g.id, rarity: g.rarity})),
-    more: [...gear.affixes.map(a => affixOf.get(a.id).name), ...gear.enchants.map(e => `${enchantOf.get(e.id).name} ${e.level}`)],
-  }];
-}
 
 const usage = {items: {}, spells: {}, passives: {}, skills: {}, gems: {}, affixes: {}, enchantments: {}, materials: {}};
 function use(type, id, build) {
@@ -70,29 +55,15 @@ function noteUsage(build, name) {
 function readyBuild(combo, n) {
   const build = ask('GET', `combos/${n}`);
   if ([...combo.classes, ...build.classes.map(c => c.id)].some(isHidden)) return [];
-  const {report, analysis, cost} = ask('POST', 'evaluate', build), kind = KINDS[combo.kind];
+  const kind = KINDS[combo.kind];
   // "Venom crit duelist (Kensei)": the class stands next to the name everywhere.
   const name = kind === 'class' ? combo.name.replace(/ \([^)]*\)$/, '') : combo.name;
   noteUsage(build, slug(name));
   return [{
-    n, slug: slug(name), name, kind, ...(combo.guide && {guide: combo.guide}),
-    classes: combo.classes,
-    dps: Math.round(report.dps),
-    cost: {points: cost.total, passives: cost.passives, power: cost.power},
-    why: combo.why.filter(Boolean), strengths: combo.strengths.filter(Boolean), weaknesses: combo.weaknesses.filter(Boolean),
-    ratings: analysis.ratings.map(r => ({...r, score: half(r.score)})),
-    parts: report.parts.toSorted((a, b) => b.dps - a.dps).slice(0, 4).map(p => ({name: p.name, share: Math.round(p.share * 1000) / 1000})),
-    gear: [
-      ...gearLine(build, 'Weapon', build.weapon), ...gearLine(build, 'Offhand', build.offhand),
-      ...build.armor.flatMap((g, i) => gearLine(build, ARMOR[i], g)),
-      ...build.curios.flatMap(c => gearLine(build, title(c.slot), c.gear)),
-    ],
-    skills: build.classes.map(c => ({
-      class: c.id,
-      list: classOf.get(c.id).skills.filter(s => c.skills[s.name]).map(s => ({name: s.name, rank: c.skills[s.name], icon: s.icon})),
-    })),
-    spells: build.spells.map(s => ({name: spellOf.get(s.id).name, id: s.id, level: s.level, icon: spellOf.get(s.id).icon})),
-    passives: build.passives.map(p => passiveOf.get(p.code)).map(p => ({name: p.name, id: p.code, tree: p.tree, keystone: p.keystone, points: p.points, icon: p.icon})),
+    n, slug: slug(name), name, kind, ...(combo.guide && {guide: combo.guide, notes: build.notes.trim()}),
+    why: combo.why.filter(Boolean),
+    ...sheetOf(catalog, build, ask('POST', 'evaluate', build)),
+    strengths: combo.strengths.filter(Boolean), weaknesses: combo.weaknesses.filter(Boolean),
   }];
 }
 const builds = combos.flatMap(readyBuild);

@@ -83,8 +83,7 @@ test('"Copy build page link" gives an address that opens the same build', async 
   await page.evaluate(() => sessionStorage.clear());
   await page.goto('/');
   await page.goto(link);
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('Shared build');
-  await expect(main(page).getByRole('heading', {name: 'Execution chain'})).toBeVisible();
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('Execution chain');
   await expect(main(page)).toContainText(/764\s*DPS/);
   await main(page).getByRole('button', {name: 'Make my own copy'}).click();
   await expect(page).toHaveURL('/build/review');

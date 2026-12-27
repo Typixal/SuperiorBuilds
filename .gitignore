@@ -1,6 +1,7 @@
 target/
 __pycache__/
 builds.json
+!web/public/data/builds.json
 superior-builds-*.json
 node_modules/
 .vercel/

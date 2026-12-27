@@ -1,7 +1,0 @@
-.page { display: grid; gap: 18px; align-content: start; width: 100%; max-width: 640px; margin: 0 auto; padding: 26px 24px 32px; }
-.page h1 { font-size: 32px; line-height: 1.05; }
-.wait { color: var(--mut); }
-@media (max-width: 999px) {
-  .page { gap: 14px; padding: 18px 16px 20px; }
-  .page h1 { font-size: 27px; }
-}

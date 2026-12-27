@@ -1,6 +1,8 @@
 import {Navigate, type RouteObject} from 'react-router';
 import {Browse} from './pages/Browse';
+import {Build} from './pages/Build';
 import {ClassStep, Frame, GearStep, PassivesStep, ReviewStep, SkillsStep, SpellsStep} from './pages/Builder';
+import {Builds} from './pages/Builds';
 import {Home} from './pages/Home';
 import {NotFound} from './pages/NotFound';
 import {Placeholder} from './pages/Placeholder';
@@ -36,8 +38,8 @@ export const routes: RouteObject[] = [{
       {path: 'review', element: <ReviewStep />},
     ]},
 
-    soon('builds', 'Builds'),
-    soon('builds/:slug', 'Build'),
+    {path: 'builds', element: <Builds />},
+    {path: 'builds/:slug', element: <Build />},
     {path: 'shared', element: <Shared />},
     soon('classes', 'Classes'),
     soon('classes/:id', 'Class'),

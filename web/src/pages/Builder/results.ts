@@ -1,6 +1,6 @@
 // The numbers of the results as rows. With a trial, `was` is the number without it, and only there if it differs.
 import type {Evaluation, Rating} from '../../engine/types';
-import {num, percent} from '../../ui/number';
+import {num} from '../../ui/number';
 import {lifeOf} from './shared';
 
 /** `better` is missing where more is neither good nor bad. */
@@ -23,8 +23,6 @@ const damage = (dps: number) => dps < 10 ? round(dps, 1) : num(dps);
 
 /** The reason of a rating. The engine leaves out the unit. */
 export const whyOf = ({why}: Rating) => why.replace(' per second against ', ' DPS against ');
-export const halves = (score: number) => Math.round(score * 2) / 2;
-export const shareOf = (share: number) => share < 0.01 ? 'Under 1%' : percent(share);
 
 /** What deals the damage, most first. What rounds to nothing is left out. */
 export const damageOf = ({report}: Evaluation, was?: Evaluation | null) => report.parts.filter(p => p.dps >= 0.05).sort((a, b) => b.dps - a.dps).map(p => {

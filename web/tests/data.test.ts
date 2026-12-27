@@ -23,7 +23,7 @@ test('a ready build has everything its page shows', () => {
   const build = read('builds').find(b => b.slug === 'execution-chain')!;
   expect(build).toMatchObject({
     n: 0, name: 'Execution chain', kind: 'pair', classes: ['bloodripper', 'berserker'], dps: 764,
-    cost: {points: 131, passives: 30, power: 1}, parts: [{name: 'Diamond War Sickle', share: 0.923}, {name: 'Harvest'}, {}, {}],
+    cost: {points: 131, passives: 30, power: 1}, parts: [{name: 'Diamond War Sickle', share: expect.closeTo(0.923, 3)}, {name: 'Harvest'}, {}, {}],
   });
   expect(build.why).toHaveLength(3);
   expect(build.ratings.map(r => [r.name, r.score])).toEqual([['Damage', 5], ['Toughness', 2.5], ['Healing', 5], ['Mobility', 3], ['Range', 1.5], ['Control', 1]]);

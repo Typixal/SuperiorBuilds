@@ -1,5 +1,6 @@
 import {expect, test} from 'vitest';
-import {costRows, damageOf, halves, lifeRows, SECTIONS, shareOf, statRows, weaponRows} from '../src/pages/Builder/results';
+import {costRows, damageOf, lifeRows, SECTIONS, statRows, weaponRows} from '../src/pages/Builder/results';
+import {halves, shareOf} from '../src/ui/number';
 import {catalog, evaluate, readyBuild} from './engine/real';
 
 const build = readyBuild(0), was = evaluate(build), gauntlet = catalog.items.find(i => i.name === 'Elemental Gauntlet')!;
