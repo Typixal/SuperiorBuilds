@@ -113,7 +113,7 @@ test.describe('on a phone', () => {
 for (const width of [320, 390, 1000, 1440]) {
   test(`nothing scrolls sideways at ${width}`, async ({page}) => {
     await page.setViewportSize({width, height: 800});
-    for (const address of ['/', '/build/start', '/no/such/page']) {
+    for (const address of ['/', '/build/start', '/build/start/class', '/build/start/playstyle', '/build/start/weapon', '/build/start/import', '/no/such/page']) {
       await page.goto(address);
       await expect(page.getByRole('heading', {level: 1})).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);

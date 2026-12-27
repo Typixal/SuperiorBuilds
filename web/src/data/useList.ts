@@ -1,0 +1,28 @@
+import {useEffect, useState} from 'react';
+import {guideShown} from '../engine/logic.js';
+import {load, loadSettings} from './load';
+
+/** The lists as pages show them. */
+export const lists = {
+  start: () => load('start'),
+  classes: () => load('classes'),
+  /** The ready builds, without those that the settings hide. */
+  builds: () => Promise.all([load('builds'), loadSettings()]).then(([builds, settings]) => builds.filter(b => !b.guide || guideShown(settings, b.guide))),
+};
+
+const here = new Map<() => Promise<unknown>, unknown>();
+
+/** A list from `lists`. Once loaded it is there at once, so that going back to a page does not move it. */
+export function useList<T>(get: () => Promise<T>) {
+  const [list, setList] = useState(here.get(get) as T | undefined), [error, setError] = useState<string | null>(null), [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (list) return;
+    let mounted = true;
+    get().then(found => {
+      here.set(get, found);
+      if (mounted) setList(found);
+    }, (failure: Error) => { if (mounted) setError(failure.message); });
+    return () => { mounted = false; };
+  }, [get, list, attempt]);
+  return {list, error, retry: () => { setError(null); setAttempt(attempt + 1); }};
+}

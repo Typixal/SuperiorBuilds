@@ -1,0 +1,2 @@
+.pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.fade::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--card), transparent 65%); }

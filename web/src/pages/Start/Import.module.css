@@ -1,0 +1,45 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 20px 18px; width: 100%; max-width: 1160px; margin: 0 auto; padding: 14px 24px 32px; }
+.page > :first-child { grid-column: 1 / -1; }
+
+.paste { padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.paste label { display: block; margin-bottom: 10px; }
+.paste b { display: block; font-size: 16px; font-weight: 700; }
+.paste textarea {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--well);
+  line-height: 1.45;
+  word-break: break-all;
+  resize: vertical;
+}
+.paste textarea::placeholder { color: var(--mut); opacity: 1; }
+
+.found { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.found > :not(:first-child) { margin: 14px 20px 0; }
+.found > .about { margin-top: 18px; }
+.found > :last-child { width: calc(100% - 40px); margin-bottom: 20px; }
+.about { display: flex; align-items: flex-start; gap: 16px; }
+.about > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.about h2 { margin-top: 2px; font-size: 25px; }
+.about p { margin-top: 6px; }
+.about span, .found p { color: var(--mut); }
+.dps { text-align: right; }
+.dps b { display: block; min-height: 27px; font-size: 25px; }
+.skipped h3 { margin: 0; color: var(--warn); font-size: 16px; font-weight: 700; }
+.skipped ul { max-height: 180px; margin: 6px 0 0; padding-left: 18px; overflow: auto; }
+
+.panel { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.panel h2 { font-size: 16px; font-weight: 700; }
+.panel p { margin-top: 6px; color: var(--mut); }
+.panel .bad { color: var(--warn); }
+.panel .bad + p { color: var(--ink); }
+
+@media (max-width: 999px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 16px 20px; }
+  .paste { padding: 0; border: 0; background: none; }
+  .paste textarea { height: 136px; background: var(--card); }
+}

@@ -100,12 +100,15 @@ const builds = combos.flatMap(readyBuild);
 // Classes
 
 const colors = new Map(request('GET', '/api/classes').map(c => [c.id, c.color]));
-const cards = classes.map(c => ({
-  id: c.id, name: c.name, color: colors.get(c.id), role: c.role, weapon: c.weapon, lock: c.lock, pitch: c.pitch, tags: c.tags.split(/, */),
-  icons: c.skills.map(s => s.icon).filter(icon => icon !== null).slice(0, 3),
-  strengths: c.strengths, watchOut: c.watch_out,
-  build: builds.find(b => b.kind === 'class' && b.classes[0] === c.id).slug,
-}));
+const cards = classes.map(c => {
+  const build = builds.find(b => b.kind === 'class' && b.classes[0] === c.id);
+  return {
+    id: c.id, name: c.name, color: colors.get(c.id), role: c.role, weapon: c.weapon, lock: c.lock, pitch: c.pitch, tags: c.tags.split(/, */),
+    icons: c.skills.map(s => s.icon).filter(icon => icon !== null).slice(0, 3),
+    strengths: c.strengths, watchOut: c.watch_out, weaponKind: catalog.weapons.find(w => w.classes.includes(c.name) && c.weapon.includes(w.name)).group,
+    build: build.slug, starter: {name: build.name, why: build.why[0]},
+  };
+});
 
 // Commands, from the page that has always been their source
 
@@ -173,7 +176,18 @@ const search = {
   terms: terms.map(t => [t.name, `${t.type} in the glossary`, null, t.name]),
 };
 
-const lists = {classes: cards, builds, 'class-numbers': classNumbers(ask, classes, combos), usage, commands, terms, search};
+// The home page and the first page of the Builder
+
+// The pictures on the "Weapon" card, with the colour behind each.
+const WEAPONS = {
+  Enigma: '#2FBF71', Masamune: '#4FC3E8', Mjolnir: '#6E8FE0', 'Runic Greataxe': '#35C9C3', 'Tri-Bow': '#C0588A', Magiscythe: '#7A6BE0', Hearthflame: '#E08A3C', Soulkeeper: '#7FA6B8',
+};
+const start = {
+  weapons: Object.entries(WEAPONS).map(([name, color]) => ({name, color, icon: catalog.items.find(i => i.name === name).icon})),
+  counts: Object.fromEntries(['items', 'spells', 'passives', 'skills'].map(type => [type, search[type].length])),
+};
+
+const lists = {start, classes: cards, builds, 'class-numbers': classNumbers(ask, classes, combos), usage, commands, terms, search};
 await mkdir(out, {recursive: true});
 for (const [name, list] of Object.entries(lists)) {
   const text = JSON.stringify(list);

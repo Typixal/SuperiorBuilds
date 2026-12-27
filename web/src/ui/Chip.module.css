@@ -3,15 +3,16 @@
   flex: none;
   height: 42px;
   padding: 0 15px;
+  border: 1px solid var(--chip-line);
   border-radius: 22px;
-  background: var(--up);
+  background: var(--chip);
   font-weight: 600;
   white-space: nowrap;
-  transition: background-color 150ms;
+  transition: background-color 150ms, border-color 150ms;
 }
 .chip span { margin-left: 3px; font-weight: 500; }
-.chip:hover { background: var(--line); }
-.chip[aria-pressed='true'] { background: var(--fill); color: var(--on); }
+.chip:hover { background: var(--chip-over); }
+.chip[aria-pressed='true'] { border-color: transparent; background: var(--fill); color: var(--on); }
 .chip:disabled { opacity: 0.45; cursor: default; }
 
 @media (max-width: 999px) {

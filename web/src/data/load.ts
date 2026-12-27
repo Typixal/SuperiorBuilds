@@ -41,8 +41,10 @@ export type ClassCard = {
   icons: number[];
   strengths: string[];
   watchOut: string[];
-  /** Its ready build. */
+  weaponKind: string;
+  /** The address of its ready build, which is also what "Start as" opens. */
   build: string;
+  starter: {name: string; why: string};
 };
 
 export type SkillNumbers = {
@@ -91,6 +93,9 @@ export type Commands = {
   skills: Record<string, Record<string, string>>;
 };
 
+/** What the first pages need. */
+export type Start = {weapons: {name: string; icon: number; color: string}[]; counts: Record<'items' | 'spells' | 'passives' | 'skills', number>};
+
 export type Term = {name: string; type: string; text: string};
 
 export type SearchType = 'items' | 'spells' | 'skills' | 'passives' | 'classes' | 'builds' | 'gems' | 'affixes' | 'enchantments' | 'materials' | 'commands' | 'terms';
@@ -98,6 +103,7 @@ export type SearchType = 'items' | 'spells' | 'skills' | 'passives' | 'classes' 
 export type SearchRow = [name: string, sub: string, icon: Icon, key: string, guide?: string];
 
 export type Files = {
+  start: Start;
   classes: ClassCard[];
   builds: ReadyBuild[];
   'class-numbers': ClassNumbers;

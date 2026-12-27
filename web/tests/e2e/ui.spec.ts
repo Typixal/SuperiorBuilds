@@ -107,3 +107,10 @@ test('a field and a dropdown side by side are equally high', async ({page}) => {
   const heights = await page.locator('main label:has([type=search]), main label:has(select)').evaluateAll(all => all.map(e => e.lastElementChild!.getBoundingClientRect().height));
   expect(new Set(heights)).toEqual(new Set([44]));
 });
+
+test('a filter that is not chosen stands out from the page in light mode', async ({page}) => {
+  await page.emulateMedia({colorScheme: 'light'});
+  const chip = page.getByRole('button', {name: 'Class builds'});
+  await expect(chip).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(chip).toHaveCSS('border-top-color', 'rgb(211, 215, 226)');
+});

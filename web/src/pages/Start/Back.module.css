@@ -1,0 +1,10 @@
+.top a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-left: -8px; padding: 0 12px 0 8px; border-radius: 9px; font-weight: 600; }
+.top a:hover { background: var(--up); }
+.top h1 { margin-top: 14px; font-size: 32px; }
+.top p { margin-top: 6px; color: var(--mut); }
+
+@media (max-width: 999px) {
+  .top a { min-height: 44px; }
+  .top h1 { margin-top: 4px; font-size: 26px; }
+  .top p { display: none; }
+}

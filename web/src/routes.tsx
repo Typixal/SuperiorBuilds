@@ -1,7 +1,11 @@
 import {Navigate, type RouteObject} from 'react-router';
+import {Home} from './pages/Home';
 import {NotFound} from './pages/NotFound';
 import {Placeholder} from './pages/Placeholder';
 import {Search} from './pages/Search';
+import {Start} from './pages/Start';
+import {Import} from './pages/Start/Import';
+import {Pick} from './pages/Start/Pick';
 import {Shell} from './ui/Shell';
 
 const soon = (path: string, title: string): RouteObject => ({path, element: <Placeholder title={title} />});
@@ -9,16 +13,13 @@ const soon = (path: string, title: string): RouteObject => ({path, element: <Pla
 export const routes: RouteObject[] = [{
   element: <Shell />,
   children: [
-    {index: true, element: <Placeholder title="Make your Superior RPG build" home />},
+    {index: true, element: <Home />},
     {path: 'search', element: <Search />},
 
     {path: 'builder', element: <Navigate to="/build/start" replace />},
-    soon('build/start', 'How do you want to start?'),
-    soon('build/start/class', 'Pick a class'),
-    soon('build/start/playstyle', 'Pick a playstyle'),
-    soon('build/start/weapon', 'Pick a weapon'),
-    soon('build/start/import', 'Import a build'),
-    soon('build/start/blank', 'Start a blank build'),
+    {path: 'build/start', element: <Start />},
+    ...(['class', 'playstyle', 'weapon', 'blank'] as const).map(by => ({path: `build/start/${by}`, element: <Pick key={by} by={by} />})),
+    {path: 'build/start/import', element: <Import />},
 
     soon('build/class', 'Class'),
     soon('build/skills', 'Skills'),

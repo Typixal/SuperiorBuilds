@@ -1,0 +1,2 @@
+.failed { padding: 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.failed p { margin-bottom: 14px; }

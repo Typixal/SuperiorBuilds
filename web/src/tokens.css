@@ -32,6 +32,9 @@
   --well: #0e1016;         /* a box inside a panel */
   --tile: #282c39;         /* behind pictures */
   --up: #1c1f29;           /* quiet buttons, empty meter, hover */
+  --chip: var(--up);
+  --chip-line: transparent;
+  --chip-over: var(--line);
   --line: #272b37;
   --ink: #f3f4f8;
   --mut: #9ba2b4;
@@ -50,6 +53,9 @@
   --well: #f1f2f7;
   --tile: #eceef5;
   --up: #eceef4;
+  --chip: var(--card);     /* --up would vanish on --bg */
+  --chip-line: var(--line);
+  --chip-over: var(--well);
   --line: #d3d7e2;
   --ink: #12141b;
   --mut: #555c70;

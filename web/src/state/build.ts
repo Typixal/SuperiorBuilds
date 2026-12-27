@@ -80,6 +80,9 @@ addEventListener('pagehide', save);
 // Phones often close a hidden page without saying so.
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
+/** The saved builds as they are, newest first, without waiting for the engine. */
+export const savedNames = () => (own.list() as Build[]).map(({id, name, classes}) => ({id, name, classes: classes.map(pick => pick?.id).filter(Boolean)}));
+
 /** The saved builds, newest first. `message` says so if one could not be read. */
 export async function savedBuilds(): Promise<{builds: Summary[]; message: string | null}> {
   const all = own.list() as Build[], rows = all.length ? await summaries(all) : [];

@@ -134,3 +134,18 @@ test('the line below a search result starts with a capital, also for a spell wit
   const subs = Object.entries(read('search')).filter(([type]) => type !== 'commands').flatMap(([, rows]) => rows.map(([, sub]) => sub));
   expect(subs.filter(sub => !/^[\p{Lu}\d]/u.test(sub))).toEqual([]);
 });
+
+test('a class card has the kind of its weapon and its starter build', () => {
+  const classes = read('classes');
+  expect(count(classes.map(c => c.weaponKind))).toEqual({
+    Swords: 5, 'Daggers and sickles': 3, Polearms: 4, 'Axes and hammers': 1, 'Fist weapons': 3, 'Bows and crossbows': 2, Guns: 3, 'Thrown weapons': 2, 'Whips and hooks': 1,
+  });
+  expect(classes.find(c => c.id === 'bloodripper')!.starter).toEqual({name: 'Bleed and execute', why: expect.stringMatching(/^Crimson Covenant doubles .* chains it\.$/)});
+});
+
+test('the start list has eight weapons with pictures and the numbers of the database', () => {
+  const {weapons, counts} = read('start');
+  expect(weapons.map(w => w.name)).toEqual(['Enigma', 'Masamune', 'Mjolnir', 'Runic Greataxe', 'Tri-Bow', 'Magiscythe', 'Hearthflame', 'Soulkeeper']);
+  expect(weapons.every(w => Number.isInteger(w.icon) && /^#[0-9A-F]{6}$/i.test(w.color))).toBe(true);
+  expect(counts).toEqual({items: 1960, spells: 847, passives: 677, skills: 334});
+});

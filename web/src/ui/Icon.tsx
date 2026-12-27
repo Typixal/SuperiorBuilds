@@ -11,6 +11,7 @@ const PATHS = {
   arrow: 'M4 12h15M13 6l6 6-6 6',
   close: 'M6 6l12 12M18 6 6 18',
   plus: 'M12 5v14M5 12h14',
+  download: 'M12 4v10M7.5 10 12 14.5 16.5 10M5 19h14',
   check: 'm5 12.5 4.5 4.5L19 7.5',
   warning: 'M12 4 2.5 20h19ZM12 10v4.5M12 17.2v.1',
 };
