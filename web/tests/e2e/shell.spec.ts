@@ -9,7 +9,6 @@ const PAGES: [address: string, title: string][] = [
   ['/build/start/weapon', 'Pick a weapon'],
   ['/build/start/import', 'Import a build'],
   ['/build/start/blank', 'Start a blank build'],
-  ['/build/gear/browse?slot=weapon', 'Browse items'],
   ['/builds', 'Builds'],
   ['/builds/execution-chain', 'Build'],
   ['/shared', 'Shared build'],
@@ -28,6 +27,11 @@ for (const [address, title] of PAGES) {
     await expect(page.getByRole('heading', {level: 1})).toHaveText(title);
   });
 }
+
+for (const step of ['gear', 'gear/browse?slot=weapon']) test(`/build/${step} leads to the start page without an open build`, async ({page}) => {
+  await page.goto(`/build/${step}`);
+  await expect(page).toHaveURL('/build/start');
+});
 
 test('/builder leads to the start page', async ({page}) => {
   await page.goto('/builder');

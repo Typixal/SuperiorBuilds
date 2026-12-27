@@ -1,7 +1,7 @@
 .dialog {
   width: calc(100% - 32px);
   max-width: 640px;
-  max-height: calc(100dvh - 48px);
+  max-height: calc(100dvh - 144px);
   margin: 96px auto auto;
   padding: 0;
   overflow: auto;

@@ -6,13 +6,22 @@ import {newId, saves} from '../engine/saves.js';
 import type {Build, Evaluation, Summary} from '../engine/types';
 
 type Edit = (build: Build) => void;
+type Trial = {
+  label: string;
+  build: Build;
+  /** Names what is tried, so that its button can show it. */
+  key?: string;
+  /** Kept when the page closes, since the player chose "Add to build". */
+  added?: boolean;
+};
 type State = {
   /** The build as kept, without a trial. Never change it in place. */
   build: Build | null;
   /** Something being tried out. `build` in it is the open build with the trial. */
-  trial: {label: string; build: Build} | null;
-  /** For the build with the trial. `before` is the damage without the trial. While `error` is set, this is the last good answer. */
-  result: Evaluation & {before: number | null} | null;
+  trial: Trial | null;
+  /** For the build with the trial. `before` is the damage without the trial, and `was` all that is known about it.
+   *  While `error` is set, this is the last good answer. */
+  result: Evaluation & {before: number | null; was: Evaluation | null} | null;
   working: boolean;
   /** What the engine said when it could not work out the build. */
   error: string | null;
@@ -76,9 +85,13 @@ function save() {
     set({notSaved: storage ? words(error) : BLOCKED});
   }
 }
-addEventListener('pagehide', save);
+function leave() {
+  if (state.trial?.added) keep();
+  save();
+}
+addEventListener('pagehide', leave);
 // Phones often close a hidden page without saying so.
-document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
 
 /** The saved builds as they are, newest first, without waiting for the engine. */
 export const savedNames = () => (own.list() as Build[]).map(({id, name, classes}) => ({id, name, classes: classes.map(pick => pick?.id).filter(Boolean)}));
@@ -134,8 +147,8 @@ async function workOut() {
   set({working: true});
   try {
     // Without the trial the build may be one that the engine cannot work out. The trial can still be shown then.
-    const before = trial && answer(build).then(kept => kept.report.dps, () => null);
-    const now = await answer(trial?.build ?? build), result = {...now, before: await before};
+    const before = trial && answer(build).catch(() => null);
+    const now = await answer(trial?.build ?? build), was = await before || null, result = {...now, before: was?.report.dps ?? null, was};
     if (mine === newest) set({result, working: false, error: null});
   } catch (error) {
     if (mine === newest) set({working: false, error: words(error)});
@@ -175,10 +188,10 @@ function change(edit: Edit) {
   put(next);
 }
 /** Shows a change without keeping it. It takes the place of an earlier trial. */
-function tryIt(edit: Edit, label: string) {
+function tryIt(edit: Edit, label: string, more: Pick<Trial, 'key' | 'added'> = {}) {
   const {build} = state;
   if (!build) return;
-  set({trial: {label, build: edited(build, edit)}, canUndo: true, canRedo: false});
+  set({trial: {...more, label, build: edited(build, edit)}, canUndo: true, canRedo: false});
   void workOut();
 }
 function keep() {

@@ -1,7 +1,10 @@
 .wait { padding: 24px; color: var(--mut); }
 .frame { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .work { flex: 1; display: grid; grid-template-columns: clamp(230px, 19.6vw, 420px) minmax(0, 1fr); gap: 18px; padding: 18px 24px; }
-.build { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+/* As high as the window at most, so that a long step does not take the skills and spells out of sight. */
+.build { align-self: start; min-width: 0; min-height: min(100%, max(772px, 100dvh - 188px)); display: flex; flex-direction: column; gap: 16px; }
+/* Here the results are open below. */
+.advanced .build { min-height: min(100%, 806px); }
 
 .hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 188px; padding: 92px 18px 18px; overflow: hidden; border-radius: var(--r-panel); background: var(--hero); color: var(--hero-ink); }
 .art { position: absolute; inset: 0 0 auto; }
@@ -22,7 +25,7 @@
 .classes button:hover::before { border-color: var(--hero-ink); }
 .classes [aria-pressed='true'] { background: var(--fill) padding-box; color: var(--on); }
 .classes [aria-pressed='true']::before { border-color: transparent; }
-.tools, .narrow, .jump, .next { display: none; }
+.tools, .narrow, .jump, .next, .back { display: none; }
 
 .glance { margin-top: auto; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
 .glance h2 { font-size: 16px; font-weight: 700; }
@@ -46,7 +49,7 @@
 
 @media (max-width: 999px) {
   .work { display: flex; flex-direction: column; gap: 0; padding: 0; }
-  .build { display: block; }
+  .frame .build { display: block; align-self: auto; min-height: 0; }
   .build > .wide, .glance, .head > .wide, .title, .share { display: none; }
   .hero { display: block; min-height: 114px; padding: 12px 8px 14px 16px; border-radius: 0; }
   .art { left: auto; width: 342px; }
@@ -70,6 +73,13 @@
   .jump span { color: var(--mut); font-size: 14px; }
   .next { display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: var(--r-control); background: var(--fill); color: var(--on); font-weight: 700; }
   .next:hover { color: var(--on); }
+
+  .browsing .build, .browsing .head > [role='radiogroup'] { display: none; }
+  .browsing .head { position: static; display: block; margin: 0; padding: 12px 0 0; border: 0; background: none; }
+  .browsing .title { display: block; }
+  .browsing .title > :first-child { font-size: 27px; }
+  .browsing .title p { display: none; }
+  .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
 }
 @media (max-width: 359px) {
   .head { gap: 6px; padding: 10px 12px; }

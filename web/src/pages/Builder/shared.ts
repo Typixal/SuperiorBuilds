@@ -1,6 +1,6 @@
 import {useOutletContext} from 'react-router';
 import type {ClassCard} from '../../data/load';
-import type {Build, Catalog} from '../../engine/types';
+import type {Build, Catalog, Evaluation} from '../../engine/types';
 
 /** What the frame of the Builder gives to its steps. */
 export type FrameState = {
@@ -17,3 +17,6 @@ export const useFrame = () => useOutletContext<FrameState>();
 
 /** For a class that this site leaves out. An older build may still have it. */
 export const UNKNOWN = 'Not on this site';
+
+/** Health, armor and dodge as `[value, name]`. The engine writes "32.5 health, 13 armor, 33% dodge" for how tough the build is. */
+export const lifeOf = (result?: Evaluation | null) => result?.analysis.ratings.find(r => r.name === 'Toughness')?.why.split(', ').map(text => text.split(' ')) ?? [];

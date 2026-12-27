@@ -21,8 +21,8 @@ const MORE = [
   {name: 'Glossary', to: '/glossary', under: '/glossary'},
 ];
 
-/** The steps of the Builder have a header of their own on phones, and the result bar in place of the footer. */
-const BUILDER = /^\/build\/(class|skills|gear|spells|passives|review)\/?$/;
+/** The Builder has the result bar in place of the footer, and its steps have a header of their own on phones. */
+const BUILDER = /^\/build\/(class|skills|gear|spells|passives|review)(\/browse)?\/?$/;
 
 /** The frame of every page: the header, the page itself, and the tab bar on phones. */
 export function Shell() {
@@ -38,10 +38,11 @@ export function Shell() {
     return () => document.removeEventListener('keydown', keys);
   }, []);
   useEffect(() => setSearching(false), [key]);
+  const [, step, browse] = pathname.match(BUILDER) ?? [];
   const current = (under: string) => pathname === under || pathname.startsWith(`${under}/`) ? 'page' : undefined;
 
   return (
-    <div className={BUILDER.test(pathname) ? `${css.shell} ${css.builder}` : css.shell}>
+    <div className={[css.shell, step && css.builder, step && !browse && css.bare].filter(Boolean).join(' ')}>
       <a className={css.skip} href="#main">Skip to the page</a>
       <header className={css.header}>
         <Link to="/" className={`wide ${css.logo}`}>

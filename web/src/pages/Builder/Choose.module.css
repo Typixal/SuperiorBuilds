@@ -1,0 +1,4 @@
+.find { display: flex; flex-wrap: wrap; gap: 10px; }
+.find > :first-child { flex: 1 1 200px; }
+.count { margin-top: 10px; color: var(--mut); }
+.list { display: grid; margin: 0 -12px; }

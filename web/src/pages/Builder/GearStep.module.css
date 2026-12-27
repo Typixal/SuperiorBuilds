@@ -1,0 +1,83 @@
+.quiet { color: var(--mut); }
+
+.doll { flex: 1; max-height: max(770px, 100dvh - 270px); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-panel); background: radial-gradient(circle at 50% 37%, var(--glow), transparent 46%) var(--card); }
+.body { flex: 1; display: flex; gap: 16px; padding: 20px; }
+.armor { container-type: inline-size; flex: 1 1 210px; max-width: 250px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.curios { flex: none; display: grid; grid-template-columns: repeat(2, 58px); justify-content: end; align-content: space-between; gap: 10px; }
+.hands { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 28px; padding: 16px 20px; border-top: 1px solid var(--line); }
+
+.hero { flex: 1 1 210px; min-width: 0; min-height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.hero > :first-child { max-width: 100%; }
+.hero img { filter: drop-shadow(0 18px 14px var(--cast)); }
+.none { width: 150px; height: 150px; margin: 21px; border: 2px dashed var(--mut); border-radius: 18px; }
+.label { margin-top: 14px; color: var(--mut); font-weight: 500; }
+.hero h3 { max-width: 100%; margin-top: 2px; font-size: 25px; overflow-wrap: anywhere; text-wrap: balance; }
+.hero ul { display: grid; gap: 2px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--mut); font-size: 14px; }
+.hero b { color: var(--ink); font-weight: 700; }
+.hero p { max-width: 230px; margin-top: 8px; color: var(--mut); font-size: 14px; text-wrap: balance; }
+.drop { display: block; animation: drop 420ms var(--ease); }
+@keyframes drop { from { opacity: 0; transform: translateY(-34px) scale(1.25); } }
+
+.place { display: flex; align-items: center; gap: 12px; min-width: 0; border-radius: var(--r-control); }
+.row, .hand { width: 100%; }
+.pic { flex: none; display: flex; align-items: center; justify-content: center; border: 2px solid transparent; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--tile-line); background: var(--tile); color: var(--mut); transition: border-color 150ms; }
+.place:hover .pic { border-color: var(--mut); }
+.place[aria-pressed='true'] .pic { border-color: var(--ac); background: var(--sel); }
+.name { flex: 1; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.name > span { display: flex; align-items: center; gap: 8px; color: var(--mut); font-size: 13px; }
+.name b { display: block; font-weight: 600; }
+.stones { display: flex; flex-wrap: wrap; gap: 6px; }
+.stones i { width: 8px; height: 8px; transform: rotate(45deg); }
+.gain { flex: none; padding: 3px 7px; border-radius: 6px; background: var(--up); font-size: 13px; line-height: 1.2; }
+
+.rest { width: 58px; height: 58px; border: 2px dashed var(--line); border-radius: 10px; color: var(--mut); font-weight: 600; text-align: center; transition: border-color 150ms; }
+.rest:hover { border-color: var(--mut); color: var(--ink); }
+/* With little room the number lies on the edge of the picture, so that no name breaks within a word. */
+@container (max-width: 215px) {
+  .place { position: relative; }
+  .place .gain { position: absolute; left: 30px; top: calc(50% + 21px); transform: translateX(-50%); box-shadow: 0 0 0 2px var(--card); }
+}
+.empties { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 12px 20px; }
+.empty .name > span { color: var(--ink); font-size: 14px; }
+
+.group { display: grid; gap: 12px; }
+.group h3 { font-size: 16px; font-weight: 700; }
+
+.swaps { display: flex; flex-direction: column; gap: 10px; }
+.over { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
+.over h3 { font-size: 17px; font-weight: 700; }
+.over span { color: var(--mut); font-size: 14px; }
+.swap { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px 15px 12px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); transition: border-color 150ms, background-color 150ms; }
+.swap:hover { border-color: var(--mut); }
+.swap[aria-pressed='true'] { border-color: var(--ac); background: var(--sel); }
+.shot { flex: none; padding: 8px; border-radius: var(--r-tile); background: var(--tile); }
+.what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.what > :first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.what > :last-child { display: -webkit-box; margin-top: 3px; overflow: hidden; color: var(--mut); font-size: 14px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.what b { font-size: 16px; font-weight: 700; line-height: 1.2; }
+.what i { padding: 2px 7px; border-radius: 5px; background: var(--fill); color: var(--on); font-size: 13px; font-style: normal; font-weight: 700; line-height: 1.3; }
+.what em { color: var(--warn); font-style: normal; font-weight: 600; }
+.end { flex: none; text-align: right; }
+.end > :first-child { display: block; font-size: 20px; }
+.end > :first-child > :first-child { font-weight: 800; }
+.end > :last-child { color: var(--ac); font-size: 14px; font-weight: 600; }
+.bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--good); }
+/* As high as three swaps, so that nothing jumps when they are there. */
+.busy { min-height: 317px; padding: 20px; border: 1px dashed var(--line); border-radius: var(--r-panel); color: var(--mut); }
+
+.compare { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.compare :is(th, td) { height: 33px; padding: 0; border-top: 1px solid var(--line); color: var(--mut); font-weight: 400; text-align: right; }
+.compare th { text-align: left; }
+.compare td { width: 72px; }
+.compare td:nth-child(3) { width: 36px; text-align: center; }
+.compare td:last-child { font-weight: 700; }
+.compare .up { color: var(--good); }
+.compare .down { color: var(--bad); }
+
+@media (max-width: 999px) {
+  .place { min-height: 54px; }
+  .row .name b { font-size: 16px; }
+  /* They lie on the page itself. */
+  .group .gain { background: var(--chip); box-shadow: 0 0 0 1px var(--chip-line); }
+  .empties { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}

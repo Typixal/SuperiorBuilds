@@ -1,0 +1,8 @@
+.facts { display: grid; gap: 14px; }
+.facts ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.facts h3 { font-size: 16px; font-weight: 700; }
+.numbers { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.numbers span { color: var(--mut); font-size: 14px; }
+.numbers b { display: block; color: var(--ink); font-size: 18px; font-weight: 800; line-height: 1.3; }
+.text { line-height: 1.45; overflow-wrap: anywhere; white-space: pre-line; }
+.quiet { margin-top: 3px; color: var(--mut); }

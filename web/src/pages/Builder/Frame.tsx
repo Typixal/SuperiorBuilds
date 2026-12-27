@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import {Link, Navigate, Outlet, useLocation} from 'react-router';
+import {Link, Navigate, Outlet, useLocation, useSearchParams} from 'react-router';
 import {lists, useList} from '../../data/useList';
 import type {Build, Catalog} from '../../engine/types';
 import {useBuild} from '../../state/build';
@@ -12,20 +12,24 @@ import {Sheet} from '../../ui/Sheet';
 import {Sprite} from '../../ui/Sprite';
 import {ThemeButton} from '../../ui/ThemeButton';
 import {useAccent} from '../../ui/tint';
+import {useNarrow} from '../../ui/useNarrow';
 import {useTitle} from '../../ui/useTitle';
 import {UNKNOWN, type FrameState} from './shared';
 import css from './Frame.module.css';
 import {ResultBar} from './ResultBar';
+import {browseTitle, slotAt} from './slots';
 import {STEPS, Steps} from './Steps';
 
 /** Around every step: the build at the left, the step in the middle and the results at the bottom. */
 export function Frame() {
   const {build: kept, trial, loading, error, retry, keep, undo, redo, notSaved} = useBuild(), {pathname} = useLocation(), {advanced, setAdvanced} = usePrefs();
   const {list: classes = []} = useList(lists.classes), catalog = useList(lists.catalog);
-  const step = Math.max(0, STEPS.findIndex(s => pathname.startsWith(`/build/${s.id}`))), {id, name, text} = STEPS[step]!, last = useRef(id);
+  const step = Math.max(0, STEPS.findIndex(s => pathname.startsWith(`/build/${s.id}`))), {id, ...about} = STEPS[step]!, last = useRef(id);
+  const browsing = pathname.startsWith('/build/gear/browse'), [params] = useSearchParams(), narrow = useNarrow();
   const [looked, setLooked] = useState({build: '', at: 0}), [listing, setListing] = useState(false);
   const build = trial?.build ?? kept, at = build && looked.build === build.id && looked.at < build.classes.length ? looked.at : 0;
-  const card = classes.find(c => c.id === build?.classes[at]?.id);
+  const card = classes.find(c => c.id === build?.classes[at]?.id), slot = browsing && build ? slotAt(build, params.get('slot')) : null;
+  const {name, text} = slot ? browseTitle(slot) : about, Title = slot && narrow ? 'h1' : 'h2';
 
   useTitle(build ? `${name}: ${build.name}` : name);
   useAccent(card?.color);
@@ -52,7 +56,7 @@ export function Frame() {
 
   const look = (n: number) => setLooked({build: build.id, at: n}), next = STEPS[step + 1];
   return (
-    <div className={css.frame}>
+    <div className={[css.frame, slot && css.browsing, advanced && css.advanced].filter(Boolean).join(' ')}>
       <div className={css.work}>
         <section aria-label="Build" className={css.build}>
           <div className={css.hero}>
@@ -74,19 +78,20 @@ export function Frame() {
 
         <div className={css.step}>
           <div className={css.head}>
-            <div className={css.title}><h2 className="wide">{name}</h2><p>{text}</p></div>
-            <button type="button" className={css.jump} onClick={() => setListing(true)}><b className="wide">{name}<Icon name="down" size={16} /></b><span>Step {step + 1} of {STEPS.length}</span></button>
+            {slot && <Link to={`/build/gear?slot=${slot.key}`} className={css.back}><Icon name="back" size={18} />Back to gear</Link>}
+            <div className={css.title}><Title className="wide">{name}</Title><p>{text}</p></div>
+            {!slot && <button type="button" className={css.jump} onClick={() => setListing(true)}><b className="wide">{name}<Icon name="down" size={16} /></b><span>Step {step + 1} of {STEPS.length}</span></button>}
             <span className={css.wide}><History /></span>
             <Segmented label="Builder mode" value={advanced ? 'advanced' : 'simple'} onChange={mode => setAdvanced(mode === 'advanced')} options={[{value: 'simple', name: 'Simple'}, {value: 'advanced', name: 'Advanced'}]} />
             <Link to="/build/review" className={css.share}>Share</Link>
-            {next && <Link to={`/build/${next.id}`} className={css.next}>Next</Link>}
+            {next && !slot && <Link to={`/build/${next.id}`} className={css.next}>Next</Link>}
           </div>
           {notSaved && <p role="status" className={css.warn}>{notSaved}</p>}
           {catalog.error && <Failed error={catalog.error} retry={catalog.retry} />}
           <Outlet context={{build, classes, catalog: catalog.list, at, look} satisfies FrameState} />
         </div>
       </div>
-      <ResultBar />
+      <ResultBar slim={slot !== null} />
       {listing && <Sheet title="Steps" onClose={() => setListing(false)}><Steps build={build} at={step} onPick={() => setListing(false)} /></Sheet>}
     </div>
   );

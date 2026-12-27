@@ -42,6 +42,12 @@
 .parts i { height: 6px; border-radius: 3px; background: var(--up); }
 .parts i i { display: block; background: var(--ac); transition: width 600ms var(--ease); }
 .parts b { font-weight: 700; text-align: right; }
+.wait { min-height: 78px; }
+.better.better { margin: 0 -8px; padding: 0; list-style: none; }
+.better a { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 2px 8px; border-radius: 8px; color: var(--ink); line-height: 1.2; transition: background-color 150ms; }
+.better a:hover { background: var(--up); }
+.better a > span:nth-child(2) { flex: 1; min-width: 0; }
+.better a > span:nth-child(2) > span { color: var(--mut); }
 .fixes li + li { margin-top: 6px; }
 .fixes b { color: var(--warn); font-weight: 700; }
 
@@ -59,7 +65,12 @@
   .more .brief.brief { display: inline; }
   .panel { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
   .panel .brief.brief { display: flex; }
+  .better a { min-height: 44px; }
   .error { padding: 10px 16px; }
+  .slim .bar { min-height: 54px; }
+  .slim .end { display: none; }
+  /* In a sheet it lies where it does on the page. */
+  dialog .results { bottom: 0; margin: 6px -16px 0; }
 }
 /* On a phone held sideways only the numbers stay. */
 @media (max-width: 999px) and (max-height: 520px) {

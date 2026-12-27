@@ -1,0 +1,72 @@
+.columns { flex: 1; display: flex; flex-wrap: wrap; gap: 18px; }
+.main { flex: 7 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.side { flex: 5 1 370px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.tools > :first-child { flex: 1 1 200px; }
+.count { color: var(--mut); }
+.waiting { flex: 1; min-height: 420px; border: 1px dashed var(--line); border-radius: var(--r-panel); }
+.more { display: flex; justify-content: center; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 10px; }
+.card { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 76px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); transition: border-color 150ms, background-color 150ms; }
+.card:hover { border-color: var(--mut); }
+.card[aria-pressed='true'] { border-color: var(--ac); background: var(--sel); }
+.shot { flex: none; padding: 4px; border-radius: var(--r-tile); background: var(--tile); }
+.text { flex: 1; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.text b { display: block; font-weight: 700; }
+.text span { display: block; margin-top: 2px; color: var(--mut); font-size: 13px; }
+.card em, .table em { display: block; color: var(--warn); font-size: 13px; font-style: normal; font-weight: 600; }
+.gain { flex: none; color: var(--ac); font-size: 17px; font-weight: 700; text-align: right; }
+.gain > * { font-weight: 800; }
+.unsure > * { color: var(--mut); }
+.bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--good); }
+
+.box { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.table :is(th, td) { padding: 5px 6px; font-weight: 400; text-align: right; }
+.table thead th { padding-block: 11px; color: var(--mut); font-size: 14px; font-weight: 600; }
+.table thead th:first-child { padding-left: 66px; text-align: left; }
+.table :is(th, td):last-child { padding-right: 14px; }
+.table tbody tr { height: 52px; border-top: 1px solid var(--line); cursor: pointer; transition: background-color 150ms; }
+.table tbody tr:hover { background: var(--up); }
+.table tbody tr[data-on] { background: var(--sel); }
+.table tbody td:first-child { width: 60px; padding-left: 14px; }
+.table tbody th { text-align: left; }
+.table button { display: block; width: 100%; min-height: 40px; }
+.table b { display: block; font-weight: 700; }
+.table button span { color: var(--mut); font-size: 13px; }
+.table .gain { font-size: 15px; }
+.table .does { max-width: 240px; color: var(--mut); font-size: 14px; text-align: left; }
+/* The kind, and what a curio does. */
+.table .left { text-align: left; }
+
+.details { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.top { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px; background: radial-gradient(circle at 50% 42%, var(--glow), transparent 70%); text-align: center; }
+.top h3 { max-width: 100%; margin-top: 4px; font-size: 24px; overflow-wrap: anywhere; }
+.top > span:last-child { color: var(--mut); }
+.body { display: grid; gap: 14px; padding: 0 18px 18px; }
+.change { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; color: var(--mut); }
+.change b { font-size: 30px; }
+.change b > * { font-weight: 800; }
+.worn { color: var(--ac); font-weight: 600; }
+.doubt { padding: 10px 12px; border-radius: 9px; background: var(--up); font-size: 14px; }
+.doubt b { color: var(--warn); font-weight: 700; }
+.back { display: flex; align-items: center; justify-content: center; height: 50px; margin-top: auto; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); color: var(--ink); font-weight: 600; transition: border-color 150ms; }
+.back:hover { border-color: var(--mut); }
+
+/* The chosen item and the way back stay in view beside a long list. */
+@media (min-width: 1000px) {
+  .details { position: sticky; top: 18px; max-height: calc(100dvh - 190px); overflow: auto; }
+  .back { position: sticky; bottom: 98px; flex: none; }
+}
+@media (max-width: 999px) {
+  .columns { flex-direction: column; flex-wrap: nowrap; }
+  .main { flex: 1; }
+  .tools > * { flex: 1 1 140px; }
+  .tools > :first-child { flex-basis: 100%; }
+  /* The sheet has a border and a title of its own. */
+  .details { overflow: visible; border: 0; background: none; }
+  .top { padding-top: 4px; }
+  .top h3 { display: none; }
+  .body { padding: 0; }
+}

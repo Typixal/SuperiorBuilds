@@ -74,7 +74,7 @@
 @media (max-width: 999px) {
   .header { position: sticky; top: 0; z-index: 10; gap: 10px; padding: 10px 8px 10px 16px; }
   .logo { flex: 1; gap: 10px; font-size: 17px; }
-  .nav, .search, .commands, .footer, .builder .header { display: none; }
+  .nav, .search, .commands, .footer, .bare .header { display: none; }
   .find { display: flex; width: 44px; height: 44px; border-radius: var(--r-control); }
   .theme { width: 44px; height: 44px; border: 0; }
   .theme svg { width: 22px; height: 22px; }

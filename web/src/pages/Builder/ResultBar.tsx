@@ -7,20 +7,20 @@ import {Icon} from '../../ui/Icon';
 import {num, percent} from '../../ui/number';
 import {SplitBar} from '../../ui/SplitBar';
 import css from './ResultBar.module.css';
+import {lifeOf} from './shared';
 import {ResultsPanel} from './ResultsPanel';
 
 /** The damage of the open build at the bottom of the Builder. In Advanced it starts opened up, except on phones, where that would cover the step. */
-export function ResultBar() {
+export function ResultBar({slim = false}: {/** On phones only the number and Undo. */ slim?: boolean}) {
   const {result, trial, working, error, canUndo, undo, drop, retry} = useBuild(), {advanced} = usePrefs();
   const [chosen, setChosen] = useState<boolean | null>(null), open = chosen ?? (advanced && matchMedia('(min-width: 1000px)').matches);
   useEffect(() => setChosen(null), [advanced]);
 
   const report = result?.report, parts = report?.parts.toSorted((a, b) => b.share - a.share) ?? [], lead = parts[0], before = trial ? result?.before : null;
-  // The engine writes "32.5 health, 13 armor, 33% dodge" for how tough the build is.
-  const life = result?.analysis.ratings.find(r => r.name === 'Toughness')?.why.split(', ').map(text => text.split(' ')) ?? [], fix = result?.warnings.length ?? 0;
+  const life = lifeOf(result), fix = result?.warnings.length ?? 0;
   const state = error ? css.old : working ? css.late : undefined;
   return (
-    <section aria-label="Results" className={css.results}>
+    <section aria-label="Results" className={slim ? `${css.results} ${css.slim}` : css.results}>
       {open && result && <ResultsPanel result={result} life={life} />}
       {error && (
         <div role="alert" className={css.error}>
