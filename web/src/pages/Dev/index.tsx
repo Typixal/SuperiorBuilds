@@ -21,6 +21,7 @@ import {Term} from '../../ui/Term';
 import {tint} from '../../ui/tint';
 import {useTitle} from '../../ui/useTitle';
 import css from './Dev.module.css';
+import {OpenBuild} from './OpenBuild';
 
 const ROWS = [{name: 'Enigma', icon: 0, gain: 1530}, {name: 'Blood Echo', icon: 3, gain: 0}, {name: 'Celestial Jellyfish Mask', icon: null, gain: -12}];
 const PARTS = [[{name: 'Diamond War Sickle', share: 0.7}, {name: 'Harvest', share: 0.16}, {name: 'Blood Needles', share: 0.1}, {name: 'Blood Slash', share: 0.04}], [{name: 'Enigma', share: 0.98}, {name: 'Harvest', share: 0.02}]];
@@ -71,6 +72,7 @@ export function Dev() {
         <div className={css.cards}>
           {classes.slice(0, 3).map(c => <Card key={c.id} to={`/classes/${c.id}`} color={c.color} top={<ClassArt icons={c.icons} />}><b>{c.name}</b><br />{c.role}</Card>)}
         </div>
+        <OpenBuild />
         <Panel><Empty text="No build fits all of that."><Button>Clear the filters</Button></Empty></Panel>
       </div>
       {open === 'dialog' && <Dialog title="An example dialog" onClose={() => setOpen(null)}>{inside}</Dialog>}

@@ -2,7 +2,7 @@
 const BUILD = 'build:', DAMAGED = 'damaged:';
 const GONE = 'That build is no longer there.';
 const isBuild = b => b !== null && typeof b === 'object' && Array.isArray(b.classes);
-const newId = () => Date.now().toString(16) + Math.random().toString(16).slice(2, 8);
+export const newId = () => Date.now().toString(16) + Math.random().toString(16).slice(2, 8);
 const same = (a, b) => JSON.stringify({...a, id: ''}) === JSON.stringify({...b, id: ''});
 
 export function saves(storage) {

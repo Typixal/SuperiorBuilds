@@ -1,0 +1,237 @@
+// The open build: its changes, the trial on top of it, undo, saving, and what the engine says about it.
+import {useSyncExternalStore} from 'react';
+import {evaluate, summaries, tidy} from '../engine/client';
+import {history} from '../engine/logic.js';
+import {newId, saves} from '../engine/saves.js';
+import type {Build, Evaluation, Summary} from '../engine/types';
+
+type Edit = (build: Build) => void;
+type State = {
+  /** The build as kept, without a trial. Never change it in place. */
+  build: Build | null;
+  /** Something being tried out. `build` in it is the open build with the trial. */
+  trial: {label: string; build: Build} | null;
+  /** For the build with the trial. `before` is the damage without the trial. While `error` is set, this is the last good answer. */
+  result: Evaluation & {before: number | null} | null;
+  working: boolean;
+  /** What the engine said when it could not work out the build. */
+  error: string | null;
+  /** Why the last change is not saved. */
+  notSaved: string | null;
+  canUndo: boolean;
+  canRedo: boolean;
+  /** Whether the page still looks for the build that was open before. */
+  loading: boolean;
+};
+
+const OPEN = 'sb:open', SAVE_AFTER = 250;
+const BLOCKED = 'This browser blocks storage for this site, so nothing is saved. Copy the build code to keep your build.';
+
+const NOTHING: State = {
+  build: null, trial: null, result: null, working: false, error: null, notSaved: null, canUndo: false, canRedo: false, loading: false,
+};
+let state: State = {...NOTHING, loading: true};
+const listeners = new Set<() => void>();
+function set(change: Partial<State>) {
+  state = {...state, ...change};
+  for (const tell of listeners) tell();
+}
+const words = (error: unknown) => error instanceof Error ? error.message : String(error);
+
+// Storage
+
+/** The browser's storage, or null if the browser does not allow it. Then even asking for it fails. */
+function allowed(kind: 'localStorage' | 'sessionStorage'): Storage | null {
+  try { return globalThis[kind]; } catch { return null; }
+}
+const storage = allowed('localStorage'), tab = allowed('sessionStorage');
+const own = saves(storage ?? {length: 0, key: () => null, getItem: () => null, setItem() { throw Error(BLOCKED); }, removeItem() {}});
+
+/** Notes which build this tab has open, so that a reload finds it. One that is not saved yet is kept whole. */
+function remember(build: Build | null, saved = false) {
+  try {
+    if (build) tab?.setItem(OPEN, JSON.stringify(saved ? {id: build.id} : {build}));
+    else tab?.removeItem(OPEN);
+  } catch { /* a reload then opens the last saved build */ }
+}
+function remembered(): Build | null {
+  try {
+    const {id, build} = JSON.parse(tab?.getItem(OPEN) ?? '{}');
+    return id ? own.get(id) : build ?? null;
+  } catch { return null; }
+}
+
+let unsaved = false, timer: ReturnType<typeof setTimeout> | undefined;
+function save() {
+  clearTimeout(timer);
+  const {build} = state;
+  if (!unsaved || !build) return;
+  unsaved = false;
+  try {
+    own.save(build);
+    remember(build, true);
+    set({notSaved: null});
+  } catch (error) {
+    remember(build);
+    set({notSaved: storage ? words(error) : BLOCKED});
+  }
+}
+addEventListener('pagehide', save);
+// Phones often close a hidden page without saying so.
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+/** The saved builds, newest first. `message` says so if one could not be read. */
+export async function savedBuilds(): Promise<{builds: Summary[]; message: string | null}> {
+  const all = own.list() as Build[], rows = all.length ? await summaries(all) : [];
+  for (const row of rows) if (row.damaged) own.setAside(row.id);
+  return {builds: rows.filter(row => !row.damaged), message: own.message()};
+}
+
+export async function openSaved(id: string) {
+  const {builds: [build]} = await tidy([own.get(id)]);
+  if (!build) throw Error('That build could not be read.');
+  begin(build);
+  remember(build, true);
+}
+
+let looked = false;
+/** After a reload: the build this tab had open, otherwise the last saved one. */
+async function reopen() {
+  looked = true;
+  const last = remembered(), found = last ? [last] : own.list();
+  try {
+    const {builds: [build]} = found.length ? await tidy(found) : {builds: []};
+    if (!state.loading) return;
+    if (!build) return set({loading: false});
+    begin(build);
+    if (!last) remember(build, true);
+  } catch (error) {
+    if (state.loading) set({loading: false, error: words(error)});
+  }
+}
+
+// Working out
+
+// Builds are never changed in place, so an answer stays right for as long as its build is around.
+const answers = new WeakMap<Build, Promise<Evaluation>>();
+function answer(build: Build): Promise<Evaluation> {
+  let known = answers.get(build);
+  if (!known) {
+    known = evaluate(build);
+    answers.set(build, known);
+    known.catch(() => answers.delete(build));
+  }
+  return known;
+}
+
+let newest = 0;
+async function workOut() {
+  const {build, trial} = state, mine = ++newest;
+  if (!build) return;
+  set({working: true});
+  try {
+    // Without the trial the build may be one that the engine cannot work out. The trial can still be shown then.
+    const before = trial && answer(build).then(kept => kept.report.dps, () => null);
+    const now = await answer(trial?.build ?? build), result = {...now, before: await before};
+    if (mine === newest) set({result, working: false, error: null});
+  } catch (error) {
+    if (mine === newest) set({working: false, error: words(error)});
+  }
+}
+
+// Changes
+
+let steps = history();
+function show(build: Build) {
+  const [canUndo, canRedo] = steps.can();
+  set({build, trial: null, canUndo, canRedo});
+}
+/** Shows a new state of the open build, saves it soon, and works it out. */
+function put(build: Build) {
+  show(build);
+  unsaved = true;
+  clearTimeout(timer);
+  timer = setTimeout(save, SAVE_AFTER);
+  void workOut();
+}
+function edited(build: Build, edit: Edit): Build {
+  const copy = structuredClone(build);
+  edit(copy);
+  return copy;
+}
+const same = (a: Build, b: Build) => JSON.stringify(a) === JSON.stringify(b);
+
+/** Changes the open build. `edit` may change the copy it gets. A trial is kept first, since the player sees the build with it. */
+function change(edit: Edit) {
+  keep();
+  const {build} = state;
+  if (!build) return;
+  const next = edited(build, edit);
+  if (same(next, build)) return;
+  steps.add(next);
+  put(next);
+}
+/** Shows a change without keeping it. It takes the place of an earlier trial. */
+function tryIt(edit: Edit, label: string) {
+  const {build} = state;
+  if (!build) return;
+  set({trial: {label, build: edited(build, edit)}, canUndo: true, canRedo: false});
+  void workOut();
+}
+function keep() {
+  const {build, trial} = state;
+  if (!build || !trial) return;
+  if (same(trial.build, build)) return drop();
+  steps.add(trial.build);
+  put(trial.build);
+}
+function drop() {
+  const {build, trial} = state;
+  if (!build || !trial) return;
+  show(build);
+  void workOut();
+}
+function undo() {
+  if (state.trial) return drop();
+  const build = steps.undo();
+  if (build) put(build);
+}
+function redo() {
+  const build = state.trial ? undefined : steps.redo();
+  if (build) put(build);
+}
+
+function begin(build: Build) {
+  save();
+  steps = history();
+  steps.add(build);
+  state = {...NOTHING, notSaved: state.notSaved};
+  show(build);
+  void workOut();
+}
+/** Opens a new, ready or imported build in place of the open one. A trial is not kept. The new build is saved with its first change. */
+function open(given: Build) {
+  const build = given.id ? given : {...given, id: newId()};
+  begin(build);
+  remember(build);
+}
+/** Leaves no build open. To delete the open build, close it first, or its last change would save it again. */
+function close() {
+  save();
+  steps = history();
+  newest++;
+  remember(null);
+  set(NOTHING);
+}
+
+function subscribe(tell: () => void) {
+  listeners.add(tell);
+  if (!looked) void reopen();
+  return () => { listeners.delete(tell); };
+}
+const actions = {change, tryIt, keep, drop, undo, redo, open, close};
+
+/** The open build, the same in every part of the page. */
+export function useBuild() {
+  return {...useSyncExternalStore(subscribe, () => state), ...actions};
+}
