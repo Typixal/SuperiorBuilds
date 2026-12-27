@@ -44,6 +44,10 @@ export function Shell() {
 
       <main id="main" tabIndex={-1} className={css.main}><Outlet /></main>
 
+      <footer className={css.footer}>
+        {MORE.slice(1).map(place => <Link key={place.to} to={place.to} aria-current={current(place.under)}>{place.name}</Link>)}
+      </footer>
+
       <nav aria-label="Main, on phones" className={css.tabs}>
         {PLACES.map(place => (
           <Link key={place.to} to={place.to} aria-current={current(place.under)}><Icon name={place.icon} />{place.name}</Link>

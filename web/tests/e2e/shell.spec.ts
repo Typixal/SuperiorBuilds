@@ -127,3 +127,11 @@ test('the name in the header stays on one line at 320', async ({page}) => {
   await page.evaluate(() => document.fonts.ready);
   expect((await page.getByRole('link', {name: 'Superior Builds'}).boundingBox())!.height).toBeLessThanOrEqual(30);
 });
+
+test('the footer leads to the guides and the glossary', async ({page}) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  await expect(footer.getByRole('link', {name: 'Glossary'})).toBeVisible();
+  await footer.getByRole('link', {name: 'Guides'}).click();
+  await expect(page).toHaveURL('/guides/how-builds-work');
+});
