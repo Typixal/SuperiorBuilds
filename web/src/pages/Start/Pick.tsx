@@ -10,7 +10,7 @@ import {Chip, Chips} from '../../ui/Chip';
 import {ClassArt} from '../../ui/ClassArt';
 import {ClassTile} from '../../ui/ClassTile';
 import {Failed} from '../../ui/Failed';
-import {tint} from '../../ui/tint';
+import {useAccent} from '../../ui/tint';
 import {useTitle} from '../../ui/useTitle';
 import {Back} from './Back';
 import css from './Pick.module.css';
@@ -41,10 +41,11 @@ export function Pick({by}: {by: By}) {
   const list = classes.filter(c => fits(c));
   if (weapon) list.sort((a, b) => a.weapon.localeCompare(b.weapon));
   const wanted = params.get('class') ?? 'bloodripper', chosen = list.find(c => c.id === wanted) ?? list[0];
+  useAccent(chosen?.color);
   const note = (name: string, value: string) => setParams(now => { now.set(name, value); return now; }, {replace: true, preventScrollReset: true});
 
   return (
-    <div className={`${css.page} ${filters.length ? css.three : ''}`} {...tint(chosen?.color)}>
+    <div className={`${css.page} ${filters.length ? css.three : ''}`}>
       <Back title={title}>{text}</Back>
       {error && <Failed error={error} retry={retry} />}
       {classes.length > 0 && filters.length > 0 && (

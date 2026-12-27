@@ -10,7 +10,7 @@ import {Chip, Chips} from '../../ui/Chip';
 import {Failed} from '../../ui/Failed';
 import {num} from '../../ui/number';
 import {PairArt} from '../../ui/PairArt';
-import {tint} from '../../ui/tint';
+import {useAccent} from '../../ui/tint';
 import {useTitle} from '../../ui/useTitle';
 import css from './Home.module.css';
 import {YourBuilds} from './YourBuilds';
@@ -27,6 +27,7 @@ export function Home() {
   const [example, setExample] = useState('execution-chain'), [style, setStyle] = useState(ANY);
   const all = builds.list ?? [], cards = classes.list ?? [], ready = all.filter(b => b.kind === 'class').sort((a, b) => b.dps - a.dps);
   const shown = all.find(b => b.slug === example), main = cards.find(c => c.id === shown?.classes[0]);
+  useAccent(main?.color);
   const failed = [builds, classes, start].find(list => list.error);
 
   function another() {
@@ -34,7 +35,7 @@ export function Home() {
     setExample(others[Math.floor(Math.random() * others.length)]!.slug);
   }
   return (
-    <div className={css.page} {...tint(main?.color)}>
+    <div className={css.page}>
       <div className={css.hero}>
         <div className={css.top}>
           <div className={css.intro}>

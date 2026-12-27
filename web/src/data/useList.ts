@@ -1,9 +1,12 @@
 import {useEffect, useState} from 'react';
 import {guideShown} from '../engine/logic.js';
+import {getCatalog} from '../engine/client';
 import {load, loadSettings} from './load';
 
 /** The lists as pages show them. */
 export const lists = {
+  /** Everything there is, from the engine. Large, so only for the Builder and the database. */
+  catalog: () => getCatalog(),
   start: () => load('start'),
   classes: () => load('classes'),
   /** The ready builds, without those that the settings hide. */

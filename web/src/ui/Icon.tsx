@@ -13,6 +13,9 @@ const PATHS = {
   plus: 'M12 5v14M5 12h14',
   download: 'M12 4v10M7.5 10 12 14.5 16.5 10M5 19h14',
   check: 'm5 12.5 4.5 4.5L19 7.5',
+  edit: 'M4 20h4L19 9l-4-4L4 16ZM13 7l4 4',
+  undo: 'M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4',
+  redo: 'm16 5 4 4-4 4M20 9H10a5 5 0 0 0 0 10h4',
   warning: 'M12 4 2.5 20h19ZM12 10v4.5M12 17.2v.1',
 };
 

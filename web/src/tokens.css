@@ -8,6 +8,9 @@
   --rarity: #ff9d3c;       /* gem diamonds on gear */
   --shade: #05060ab8;      /* over the page, behind a window or a sheet */
   --cast: #00000077;       /* the shadow of something that floats */
+  --hero: #0b0c11;         /* under the name of the open build, dark in both themes */
+  --hero-ink: #f3f4f8;
+  --hero-line: #ffffff3d;
 
   /* Shades for the damage split bar, after --c */
   --mix1: oklch(from var(--c) 0.62 0.13 calc(h - 45));

@@ -8,7 +8,7 @@ import {useOpen} from '../../state/useOpen';
 import {Button} from '../../ui/Button';
 import {num} from '../../ui/number';
 import {PairArt} from '../../ui/PairArt';
-import {tint} from '../../ui/tint';
+import {useAccent} from '../../ui/tint';
 import {useTitle} from '../../ui/useTitle';
 import {Back} from './Back';
 import css from './Import.module.css';
@@ -42,8 +42,9 @@ export function Import() {
   }, [text, empty]);
 
   const ids = found?.build.classes.map(c => c.id) ?? [];
+  useAccent(classes.find(c => c.id === ids[0])?.color);
   return (
-    <div className={css.page} {...tint(classes.find(c => c.id === ids[0])?.color)}>
+    <div className={css.page}>
       <Back title="Import a build">Paste a build code or the whole Discord message.</Back>
       <div className={css.paste}>
         <label><b>Build code or Discord message</b><textarea ref={box} rows={12} placeholder="SB1-…" spellCheck={false} autoComplete="off" value={text} onChange={event => setText(event.target.value)} /></label>

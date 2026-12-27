@@ -157,7 +157,7 @@ function put(build: Build) {
   timer = setTimeout(save, SAVE_AFTER);
   void workOut();
 }
-function edited(build: Build, edit: Edit): Build {
+export function edited(build: Build, edit: Edit): Build {
   const copy = structuredClone(build);
   edit(copy);
   return copy;
@@ -227,12 +227,19 @@ function close() {
   set(NOTHING);
 }
 
+/** After an error: works the build out again, or looks again for the one that was open. */
+function retry() {
+  if (state.build) return void workOut();
+  set({loading: true, error: null});
+  void reopen();
+}
+
 function subscribe(tell: () => void) {
   listeners.add(tell);
   if (!looked) void reopen();
   return () => { listeners.delete(tell); };
 }
-const actions = {change, tryIt, keep, drop, undo, redo, open, close};
+const actions = {change, tryIt, keep, drop, undo, redo, open, close, retry};
 
 /** The open build, the same in every part of the page. */
 export function useBuild() {

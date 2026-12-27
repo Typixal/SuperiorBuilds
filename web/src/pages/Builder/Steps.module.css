@@ -1,0 +1,10 @@
+.steps { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.steps a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 9px; color: var(--ink); transition: background-color 150ms; }
+.steps a:hover { background: var(--up); }
+.steps [aria-current] { background: var(--sel); }
+.steps b { flex: 1; font-size: 16px; font-weight: 600; }
+.steps [aria-current] b { font-weight: 700; }
+.number, .done { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: var(--up); color: var(--mut); font-size: 13px; font-weight: 700; }
+.done { color: var(--good); }
+.steps [aria-current] .number { background: var(--fill); color: var(--on); }
+.count { color: var(--mut); font-size: 14px; }

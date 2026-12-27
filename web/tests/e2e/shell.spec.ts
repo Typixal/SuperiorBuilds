@@ -9,13 +9,7 @@ const PAGES: [address: string, title: string][] = [
   ['/build/start/weapon', 'Pick a weapon'],
   ['/build/start/import', 'Import a build'],
   ['/build/start/blank', 'Start a blank build'],
-  ['/build/class', 'Class'],
-  ['/build/skills', 'Skills'],
-  ['/build/gear', 'Gear'],
   ['/build/gear/browse?slot=weapon', 'Browse items'],
-  ['/build/spells', 'Spells'],
-  ['/build/passives', 'Passives'],
-  ['/build/review', 'Review'],
   ['/builds', 'Builds'],
   ['/builds/execution-chain', 'Build'],
   ['/shared', 'Shared build'],
@@ -49,7 +43,7 @@ test('an unknown address says so and offers a search', async ({page}) => {
   await expect(page).toHaveURL('/search?q=reap+%26+sow');
 });
 
-for (const [address, link] of [['/classes', 'Classes'], ['/classes/bloodripper', 'Classes'], ['/build/gear', 'Builder'], ['/builds', 'Builds'], ['/commands', 'Commands']]) {
+for (const [address, link] of [['/classes', 'Classes'], ['/classes/bloodripper', 'Classes'], ['/build/start', 'Builder'], ['/builds', 'Builds'], ['/commands', 'Commands']]) {
   test(`the header marks ${link} on ${address}`, async ({page}) => {
     await page.goto(address);
     await expect(page.getByRole('banner').locator('[aria-current=page]')).toHaveText([link]);

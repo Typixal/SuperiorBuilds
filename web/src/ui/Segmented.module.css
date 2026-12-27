@@ -17,6 +17,12 @@
 .group button[aria-checked='true'] { background-color: var(--sel); color: var(--ink); }
 .group button:focus-visible { outline-offset: 0; }
 
+.many { flex-wrap: wrap; max-width: 100%; }
+.many button { flex: none; }
+.note { margin-left: 4px; color: var(--mut); font-size: 14px; font-weight: 500; }
+
 @media (max-width: 999px) {
+  .many { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .note { display: none; }
   .group button { height: 44px; }
 }
