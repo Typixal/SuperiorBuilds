@@ -116,8 +116,17 @@ export type Commands = {
   skills: Record<string, Record<string, string>>;
 };
 
-/** What the first pages need. */
-export type Start = {weapons: {name: string; icon: number; color: string}[]; counts: Record<'items' | 'spells' | 'passives' | 'skills', number>};
+/** What the first pages need: also how much there is of each kind in the database, and a picture for it where it has some. */
+export type Start = {weapons: {name: string; icon: number; color: string}[]; counts: Record<EntryType, number>; pictures: Partial<Record<EntryType, number>>};
+export type EntryType = keyof Usage | keyof Tables;
+
+/** Two lists of the database that are not in the engine's catalog. */
+export type Tables = {
+  /** Rules that change the damage, as the pack's files write them. */
+  multipliers: {name: string; group: string; kind: string; rule: string}[];
+  /** `id` is the one of the spell. */
+  beams: {id: string; effect: string}[];
+};
 
 export type Term = {name: string; type: string; text: string};
 
@@ -133,6 +142,7 @@ export type Files = {
   usage: Usage;
   commands: Commands;
   terms: Term[];
+  tables: Tables;
   search: Record<SearchType, SearchRow[]>;
 };
 

@@ -1,5 +1,5 @@
 // What the pages say about a piece of gear.
-import type {Catalog, Gear, Item} from '../engine/types';
+import type {Catalog, Gear, Gem, Item} from '../engine/types';
 import {firstSentence} from './names';
 import {partsIcon, partsName} from './parts';
 
@@ -53,3 +53,9 @@ export function wornIn(catalog: Catalog, gear: Gear): Worn | null {
   const item = itemOf(catalog, gear.item);
   return {name: item?.name ?? gear.item, icon: item?.icon ?? null, item};
 }
+
+/** What a gem does in each kind of item, by rarity. */
+export const gemTexts = (gem: Gem, rarities: string[]): Record<string, string> => Object.fromEntries(rarities.flatMap(r => {
+  const lines = gem.bonuses.flatMap(b => { const does = b.attrs.map(a => a.text[r]).filter(Boolean); return does.length ? [`${b.on}: ${does.join(', ')}`] : []; });
+  return lines.length ? [[r, lines.join('. ')]] : [];
+}));

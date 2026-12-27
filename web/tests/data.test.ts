@@ -163,5 +163,24 @@ test('the start list has eight weapons with pictures and the numbers of the data
   const {weapons, counts} = read('start');
   expect(weapons.map(w => w.name)).toEqual(['Enigma', 'Masamune', 'Mjolnir', 'Runic Greataxe', 'Tri-Bow', 'Magiscythe', 'Hearthflame', 'Soulkeeper']);
   expect(weapons.every(w => Number.isInteger(w.icon) && /^#[0-9A-F]{6}$/i.test(w.color))).toBe(true);
-  expect(counts).toEqual({items: 1960, spells: 847, passives: 677, skills: 334});
+  expect(counts).toEqual({items: 1960, spells: 847, passives: 677, skills: 334, gems: 73, affixes: 100, enchantments: 224, materials: 330, multipliers: 91, beams: 12});
+});
+test('the start list has pictures for the kinds of the database that have some', () => {
+  const {pictures} = read('start');
+  expect(Object.keys(pictures)).toEqual(['items', 'spells', 'passives', 'skills', 'materials', 'multipliers', 'beams']);
+  expect(Object.values(pictures).every(Number.isInteger)).toBe(true);
+});
+
+test('the rules behind the damage are listed as the pack writes them', () => {
+  const {multipliers} = read('tables');
+  expect(multipliers).toHaveLength(91);
+  expect(count(multipliers.map(m => m.group))).toEqual({'Passive tree': 23, 'Class skill': 45, 'Weapon mastery': 23});
+  expect(count(multipliers.map(m => m.kind))).toMatchObject({'More damage': expect.any(Number), 'Multiply damage': expect.any(Number), 'Increase damage': expect.any(Number)});
+  expect(multipliers.find(m => m.name === 'Vampiric Oath')).toEqual({name: 'Vampiric Oath', group: 'Passive tree', kind: 'More damage', rule: '{more_damage:$melee_more,tag:{tags:[method:melee,domain:melee],match:any}}'});
+});
+test('each of the 12 Greater Beams is a spell of the pack, with what it does on hit', () => {
+  const {beams} = read('tables'), spells = new Set(ask('GET', 'catalog').spells.map((s: {id: string}) => s.id));
+  expect(beams).toHaveLength(12);
+  expect(beams.filter(b => !spells.has(b.id) || !b.effect)).toEqual([]);
+  expect(beams.find(b => b.id === 'superior_lib:greater_fire_beam')).toEqual({id: 'superior_lib:greater_fire_beam', effect: 'Smoldering'});
 });

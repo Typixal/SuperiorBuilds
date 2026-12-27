@@ -1,0 +1,75 @@
+.page { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 1392px; margin: 0 auto; padding: 26px 24px 44px; }
+.back { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-left: -8px; padding: 0 12px 0 8px; border-radius: 9px; font-weight: 600; }
+.back:hover { background: var(--up); }
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.top > div:first-child { flex: 1; min-width: 0; }
+.top h1 { font-size: 32px; }
+.top p { max-width: 100ch; margin-top: 6px; color: var(--mut); }
+.top a { color: var(--ac); font-weight: 600; }
+.top a:hover { text-decoration: underline; }
+.count { color: var(--mut); }
+
+.columns { display: flex; align-items: flex-start; gap: 18px; }
+.main { flex: 7 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.side { flex: 3 1 90px; min-width: 330px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+/* Keeps the list as wide as it will be. */
+.side.empty { visibility: hidden; }
+.tools { display: flex; gap: 10px; }
+.tools > * { flex: 0 1 auto; min-width: 0; max-width: 190px; }
+.tools > :first-child { flex: 1 1 200px; max-width: none; }
+.waiting { min-height: 420px; border: 1px dashed var(--line); border-radius: var(--r-panel); }
+.results { display: flex; flex-direction: column; gap: 12px; }
+.more { display: flex; justify-content: center; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+.card { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 72px; padding: 9px 13px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); transition: border-color 150ms, background-color 150ms; }
+.card:hover { border-color: var(--mut); }
+.card[aria-pressed='true'] { border-color: var(--ac); background: var(--sel); }
+.card > :first-child { flex: none; }
+.text { flex: 1; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.text b { display: block; font-weight: 700; }
+.text span { display: block; margin-top: 2px; color: var(--mut); font-size: 13px; }
+.card em, .table em { display: block; color: var(--warn); font-size: 13px; font-style: normal; font-weight: 600; }
+.gain { flex: none; color: var(--ac); font-size: 16px; font-weight: 700; text-align: right; }
+.gain > * { font-weight: 800; }
+.gain .none { color: var(--mut); font-size: 14px; font-weight: 500; }
+.unsure > * { color: var(--mut); }
+/* For the build before its last change. */
+[data-old] .gain { opacity: 0.45; }
+
+.box { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.table :is(th, td) { padding: 5px 6px; font-weight: 400; text-align: right; }
+.table thead th { padding-block: 11px; color: var(--mut); font-size: 14px; font-weight: 600; }
+.table thead th:first-child { padding-left: 66px; text-align: left; }
+.table :is(th, td):last-child { padding-right: 14px; }
+.table tbody tr { height: 52px; border-top: 1px solid var(--line); cursor: pointer; transition: background-color 150ms; }
+.table tbody tr:hover { background: var(--up); }
+.table tbody tr[data-on] { background: var(--sel); }
+.table tbody td:first-child { width: 60px; padding-left: 14px; }
+.table tbody th { text-align: left; }
+.table button { display: block; width: 100%; min-height: 40px; }
+.table button b { font-weight: 700; }
+.table .gain { font-size: 15px; }
+.table .left { text-align: left; }
+.table .long { max-width: 320px; color: var(--mut); font-size: 14px; text-align: left; overflow-wrap: anywhere; }
+/* The details have the whole text. */
+.table .long span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; }
+
+/* What is chosen stays in view beside a long list. */
+@media (min-width: 1000px) {
+  .side { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow: auto; }
+}
+@media (max-width: 999px) {
+  .page { padding: 14px 16px 20px; }
+  .back { min-height: 44px; margin-bottom: -8px; }
+  .top h1 { font-size: 27px; }
+  .top p { font-size: 14px; }
+  .top .wide { display: none; }
+  .columns { display: block; }
+  .main { gap: 14px; }
+  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 8px; }
+  .tools > *, .tools > :first-child { display: block; max-width: none; }
+  .tools > :first-child { grid-column: 1 / -1; }
+  .count { margin-bottom: 4px; font-size: 14px; }
+}

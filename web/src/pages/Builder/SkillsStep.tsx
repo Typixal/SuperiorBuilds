@@ -1,5 +1,5 @@
-import {Fragment, useState} from 'react';
-import {Link} from 'react-router';
+import {Fragment, useEffect, useState} from 'react';
+import {Link, useLocation} from 'react-router';
 import {choose, setMastery, setRank} from '../../engine/logic.js';
 import type {Class, ClassPick, Skill} from '../../engine/types';
 import {useBuild} from '../../state/build';
@@ -22,7 +22,12 @@ const GO = {back: {to: '/build/class', name: 'Back'}, next: {to: '/build/gear', 
 type Edit = (change: (pick: ClassPick) => void) => void;
 
 export function SkillsStep() {
-  const {change} = useBuild(), {build, catalog, at, look} = useFrame(), [wanted, setWanted] = useState('');
+  const {change} = useBuild(), {build, catalog, at, look} = useFrame(), {state} = useLocation(), [wanted, setWanted] = useState<string>(state?.skill ?? '');
+  // The database leads to one skill, also one of another class of the build.
+  useEffect(() => {
+    const n = build.classes.findIndex(c => c.id === state?.class);
+    if (n >= 0) look(n);
+  }, [state]);
   const pick = build.classes[at];
   if (!pick) return <Layout {...GO} main={<Panel><Empty text="This build has no class yet, so there are no skills to learn."><Button to="/build/class">Pick a class</Button></Empty></Panel>} />;
   if (!catalog) return <Layout {...GO} main={<Panel><p role="status" className={css.quiet}>Loading the skills</p></Panel>} />;

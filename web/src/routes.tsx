@@ -5,6 +5,8 @@ import {ClassStep, Frame, GearStep, PassivesStep, ReviewStep, SkillsStep, Spells
 import {Builds} from './pages/Builds';
 import {Class} from './pages/Class';
 import {Classes} from './pages/Classes';
+import {Database} from './pages/Database';
+import {Entries} from './pages/Database/List';
 import {Home} from './pages/Home';
 import {NotFound} from './pages/NotFound';
 import {Placeholder} from './pages/Placeholder';
@@ -45,8 +47,8 @@ export const routes: RouteObject[] = [{
     {path: 'shared', element: <Shared />},
     {path: 'classes', element: <Classes />},
     {path: 'classes/:id', element: <Class />},
-    soon('database', 'Database'),
-    soon('database/:type', 'Items'),
+    {path: 'database', element: <Database />},
+    {path: 'database/:type', element: <Entries />},
     soon('commands', 'Commands'),
     soon('guides/:name', 'Guide'),
     soon('glossary', 'Glossary'),

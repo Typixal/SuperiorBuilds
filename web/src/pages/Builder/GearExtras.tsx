@@ -1,7 +1,7 @@
 // What Advanced adds to the gear step: affixes, gems, enchantments, and more curio slots.
 import {useState} from 'react';
 import {ItemFacts} from './ItemFacts';
-import type {Worn} from '../../data/gear';
+import {gemTexts, type Worn} from '../../data/gear';
 import {addSlot} from '../../engine/logic.js';
 import type {Affix, Build, Catalog, Gear, Gem} from '../../engine/types';
 import {useBuild} from '../../state/build';
@@ -57,12 +57,6 @@ export function MoreExtras(all: Props) {
 }
 
 type Props2 = {base: Build; catalog: Catalog; slot: Slot; gear: Gear; edit: (to: (gear: Gear) => void) => void};
-
-/** What a gem does in each kind of item, by rarity. */
-const gemTexts = (gem: Gem, rarities: string[]) => Object.fromEntries(rarities.flatMap(r => {
-  const lines = gem.bonuses.flatMap(b => { const does = b.attrs.map(a => a.text[r]).filter(Boolean); return does.length ? [`${b.on}: ${does.join(', ')}`] : []; });
-  return lines.length ? [[r, lines.join('. ')]] : [];
-}));
 
 /** The affixes or the gems of an item, and the best ones to add. */
 function Upgrades({base, catalog, slot, gear, edit, of}: Props2 & {of: 'affixes' | 'gems'}) {

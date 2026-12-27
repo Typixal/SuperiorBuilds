@@ -39,7 +39,7 @@ function use(type, id, build) {
   if (!list.includes(build)) list.push(build);
 }
 function noteUsage(build, name) {
-  const materials = part => { use('materials', part.material, name); Object.values(part.slots).forEach(materials); };
+  const materials = part => { if (part.material) use('materials', part.material, name); Object.values(part.slots).forEach(materials); };
   for (const g of [build.weapon, build.offhand, ...build.armor, ...build.curios.map(c => c.gear)]) {
     if (g.item) use('items', g.item, name);
     if (g.parts) materials(g.parts);
@@ -140,6 +140,23 @@ function readCommands(page) {
 const commands = readCommands(await readFile(path.join(root, 'content/pages/commands.html'), 'utf8'));
 const terms = JSON.parse(await readFile(path.join(root, 'content/data/glossary.json'), 'utf8'));
 
+// Two lists that the engine does not need
+
+const GROUPS = {passive_effects: 'Passive tree', abilities: 'Class skill', mastery_effects: 'Weapon mastery'};
+/** Lines such as "source | more_damage | rule", below a line for each group. */
+function readMultipliers(text) {
+  let group = '';
+  return text.split(/\r?\n/).flatMap(line => {
+    if (line.startsWith('===== ')) group = GROUPS[line.slice(6).trim()];
+    const [, source, kind, rule] = line.match(/^(.*?) \| (.*?) \| (.*)$/) ?? [];
+    return rule ? [{name: title(source.replace(/^mandala_/, '')), group, kind: kind.replaceAll('_', ' ').replace(/^./, c => c.toUpperCase()), rule}] : [];
+  });
+}
+const tables = {
+  multipliers: readMultipliers(await readFile(path.join(root, 'content/data/multipliers.txt'), 'utf8')),
+  beams: all(await readFile(path.join(root, 'content/pages/max-damage.html'), 'utf8'), /<tr><td>[^<]*<\/td><td>(?:<code>)?(superior_lib:greater_\w+_beam)(?:<\/code>)?<\/td><td>(.*?)<\/td>/g).map(([id, effect]) => ({id, effect: plain(effect)})),
+};
+
 // Search
 
 const classNames = ids => {
@@ -167,12 +184,17 @@ const search = {
 const WEAPONS = {
   Enigma: '#2FBF71', Masamune: '#4FC3E8', Mjolnir: '#6E8FE0', 'Runic Greataxe': '#35C9C3', 'Tri-Bow': '#C0588A', Magiscythe: '#7A6BE0', Hearthflame: '#E08A3C', Soulkeeper: '#7FA6B8',
 };
+const picture = (list, name) => list.find(x => x.name === name).icon;
 const start = {
   weapons: Object.entries(WEAPONS).map(([name, color]) => ({name, color, icon: catalog.items.find(i => i.name === name).icon})),
-  counts: Object.fromEntries(['items', 'spells', 'passives', 'skills'].map(type => [type, search[type].length])),
+  counts: {...Object.fromEntries(Object.keys(usage).map(type => [type, search[type].length])), ...Object.fromEntries(Object.entries(tables).map(([type, list]) => [type, list.length]))},
+  pictures: {
+    items: picture(catalog.items, 'Masamune'), spells: picture(catalog.spells, 'Blood Slash'), passives: picture(catalog.passives, 'Crimson Covenant'), skills: picture(classOf.get('bloodripper').skills, 'Reap'),
+    materials: picture(catalog.materials, 'Amethyst'), multipliers: picture(catalog.passives, 'Vampiric Oath'), beams: picture(catalog.spells, 'Greater Lightning Beam'),
+  },
 };
 
-const lists = {start, classes: cards, builds, 'class-numbers': allNumbers(), usage, commands, terms, search};
+const lists = {start, classes: cards, builds, 'class-numbers': allNumbers(), usage, commands, terms, tables, search};
 await mkdir(out, {recursive: true});
 for (const [name, list] of Object.entries(lists)) {
   const text = JSON.stringify(list);

@@ -16,7 +16,7 @@ import {Select} from '../../ui/Select';
 import {Sheet} from '../../ui/Sheet';
 import {Sprite} from '../../ui/Sprite';
 import {useNarrow} from '../../ui/useNarrow';
-import {adds, byGain, factsOf, type Choice} from '../Builder/choices';
+import {adds, byGain, factsOf, WITHOUT, type Choice} from '../Builder/choices';
 import {ItemFacts} from '../Builder/ItemFacts';
 import type {PickKind} from '../Builder/picks';
 import {ResultBar} from '../Builder/ResultBar';
@@ -159,7 +159,7 @@ function Facts({of}: {of: Choice}) {
   const {stats, text} = factsOf(of);
   return (
     <>
-      {of.none && <p className={css.plain}>{of.none === 'Utility' ? 'This spell deals no damage itself.' : 'The damage of this spell could not be read from the pack, so it is not counted.'}</p>}
+      {of.none && WITHOUT[of.none] && <p className={css.plain}>{WITHOUT[of.none]}</p>}
       {stats.length > 0 && <p className={css.stats}>{stats.map(([value, name]) => <span key={name}>{value && <b>{value}</b>} {name}</span>)}</p>}
       <p className={text ? undefined : css.plain}>{text || `The pack files list no effect for this ${of.spell ? 'spell' : 'passive'}.`}</p>
     </>

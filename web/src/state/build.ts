@@ -4,8 +4,9 @@ import {evaluate, summaries, tidy} from '../engine/client';
 import {history} from '../engine/logic.js';
 import {newId, saves} from '../engine/saves.js';
 import type {Build, Evaluation, Summary} from '../engine/types';
+import {edited, type Edit} from './edited';
 
-type Edit = (build: Build) => void;
+export {edited};
 type Trial = {
   label: string;
   build: Build;
@@ -178,11 +179,6 @@ function put(build: Build) {
   show(build);
   saveSoon();
   void workOut();
-}
-export function edited(build: Build, edit: Edit): Build {
-  const copy = structuredClone(build);
-  edit(copy);
-  return copy;
 }
 const same = (a: Build, b: Build) => JSON.stringify(a) === JSON.stringify(b);
 

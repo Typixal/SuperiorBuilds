@@ -18,13 +18,20 @@ export type Choice = {
   /** Undefined until it is worked out. */
   gain?: number;
   /** Stands in place of the change in DPS, where the engine has none. */
-  none?: 'Utility' | 'No numbers' | 'Not ranked';
+  none?: 'Utility' | 'No numbers' | 'Not ranked' | 'Not counted';
   /** Why its damage is not to be trusted. */
   doubt?: Doubt;
   /** Whether it is in this place already. */
   worn: boolean;
   /** Puts it into a build. */
   put: (build: Build) => void;
+};
+
+/** Why there is no change in DPS. For those that are not ranked, the doubt says it. */
+export const WITHOUT: Partial<Record<NonNullable<Choice['none']>, string>> = {
+  Utility: 'This spell deals no damage itself.',
+  'No numbers': 'The damage of this spell could not be read from the pack, so it is not counted.',
+  'Not counted': 'Not in the DPS number. This skill helps in ways a training dummy can not show.',
 };
 
 /** Every number of a choice as `[value, name]`, and its whole text. */
