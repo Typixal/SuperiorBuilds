@@ -1,5 +1,5 @@
 import {useMemo, useState, type FocusEvent, type PointerEvent, type ReactNode} from 'react';
-import {extrasOf, mainMaterial, materialText, partName, partsIcon, partsName, placesIn, samePart, shapeOf, shapesOf, withPart, type PlaceIn} from '../../data/parts';
+import {extrasOf, fixedIn, mainMaterial, materialText, partName, partsIcon, partsName, placesIn, samePart, shapeOf, shapesOf, withStuff, type PlaceIn} from '../../data/parts';
 import {equipParts, materialsFor, withMaterial} from '../../engine/logic.js';
 import type {Build, Catalog, Material, Part, Place} from '../../engine/types';
 import {useBuild} from '../../state/build';
@@ -42,11 +42,11 @@ export function MakeWeapon({slot, build, catalog, make, onMake, advanced}: {slot
   // For a weapon that has no shape yet.
   const [stuff, setStuff] = useState(DEFAULT_MATERIAL);
   const shape = whole && shapeOf(catalog, whole), places = useMemo(() => whole ? placesIn(catalog, whole) : [], [catalog, whole]), material = catalog.materials.find(m => m.id === (whole ? mainMaterial(catalog, whole) : stuff));
-  const filled = places.filter(p => p.part), on = slot.on;
+  const fixed = useMemo(() => whole && advanced ? fixedIn(catalog, whole) : [], [catalog, whole, advanced]), on = slot.on, filled = places.filter(p => p.part);
 
   const shapes = shapeRanking(catalog, on, whole ? undefined : stuff), all: Place = {kind: 'material', on, path: [], whole: true}, parts = partsRanking('parts', on, now => now ? partWholes(catalog, now, placesIn(catalog, now)) : {});
   const ofPart = (p: PlaceIn): Place => ({kind: 'material', on, path: p.path}), ranking: Ranking | null = make === 'shape' ? shapes : !whole ? null : make === 'material' ? all : parts;
-  const gains = useGains(build, [...(ranking ? [ranking] : []), ...(make === 'parts' && advanced ? filled.map(ofPart) : [])]);
+  const gains = useGains(build, [...(ranking ? [ranking] : []), ...(make === 'parts' && advanced ? [...filled, ...fixed].map(ofPart) : [])]);
   // With a new weapon in the slot, the numbers of the last one say nothing about it.
   const found = ranking && gains.all(`${slot.key} ${make}`, [ranking]), now = found?.gains[0], old = found?.old || undefined, broken = ranking && gains.error(ranking);
 
@@ -58,7 +58,8 @@ export function MakeWeapon({slot, build, catalog, make, onMake, advanced}: {slot
   /** What makes something a choice: pointing at it or moving to it shows it in the box, and pressing it puts it on. */
   const choice = (id: string, chosen: boolean, press: () => void, stop: boolean) => ({
     type: 'button' as const, 'data-choice': '', 'aria-pressed': chosen, 'data-shown': picked?.step === make && picked.id === id || undefined, tabIndex: stop ? 0 : -1, onClick: press,
-    onPointerEnter: (event: PointerEvent) => { if (event.pointerType !== 'touch') setPicked({step: make, id}); },
+    // Not on enter: a list that scrolls under a still mouse would change the box.
+    onPointerMove: (event: PointerEvent) => { if (event.pointerType !== 'touch' && !(picked?.step === make && picked.id === id)) setPicked({step: make, id}); },
     onFocus: (event: FocusEvent) => { if (event.target.matches(':focus-visible')) setPicked({step: make, id}); },
   });
   const change = (id: string, chosen: boolean) => <span className={css.change}>{chosen ? <b>On now</b> : now?.[id] === undefined ? <span className={css.quiet}>…</span> : <><Gain value={now[id]} /><span className="sr"> DPS</span></>}</span>;
@@ -79,7 +80,7 @@ export function MakeWeapon({slot, build, catalog, make, onMake, advanced}: {slot
       {broken && <Failed error="The engine could not work out these numbers." retry={() => gains.again(ranking)} />}
       {make === 'shape' ? <Shapes {...view} stuff={stuff} />
         : make === 'material' ? <Materials {...view} stuff={stuff} onStuff={setStuff} />
-          : <Parts {...view} places={places} stuffOf={advanced ? place => gains.of(ofPart(place)) ?? {} : undefined} />}
+          : <Parts {...view} places={places} fixed={fixed} stuffOf={advanced ? place => gains.of(ofPart(place)) ?? {} : undefined} />}
       <Box key={slot.key} {...{slot, build, catalog, whole, look, material}} put={look && put(look.whole)} old={old}>
         {next && <button type="button" onClick={() => onMake(next, true)}>Next: {next}</button>}
       </Box>
@@ -162,11 +163,13 @@ function Materials({catalog, whole, now, old, stuff, onStuff, choice, change, st
   );
 }
 
-function Parts({catalog, whole, now, old, places, stuffOf, choice, change, stopAt, choose}: View & {places: PlaceIn[]; /** In Advanced: what each material would do for the part in a place. */ stuffOf?: (place: PlaceIn) => Record<string, number>}) {
+function Parts({catalog, whole, now, old, places, fixed, stuffOf, choice, change, stopAt, choose}: View & {places: PlaceIn[]; /** In Advanced: the parts that belong to the shape. */ fixed: PlaceIn[]; /** In Advanced: what each material would do for the part in a place. */ stuffOf?: (place: PlaceIn) => Record<string, number>}) {
   const rows = useMemo(() => places.map(place => ({place, options: partRow(catalog, whole!, place, now)})), [catalog, whole, places, now]), stop = stopAt(rows.flatMap(({place, options}) => options.map(o => optionKey(place, o.id))));
-  if (!rows.length) return <p className={css.none}>This shape has no parts to choose.</p>;
+  const none = !rows.length && <p className={css.none}>This shape has no parts to choose.</p>;
+  if (none && !fixed.length) return none;
   return (
     <div role="group" aria-label="Weapon parts" className={css.list} data-old={old} onKeyDown={moveFocus}>
+      {none}
       {rows.map(({place, options}) => (
         <section key={optionKey(place, null)} role="group" aria-label={place.name}>
           <h4>{place.name} <span>{place.part ? partName(catalog, place.part.id) : 'None'}</span></h4>
@@ -179,17 +182,23 @@ function Parts({catalog, whole, now, old, places, stuffOf, choice, change, stopA
           </div>
         </section>
       ))}
+      {stuffOf && fixed.map(place => (
+        <section key={`fixed ${place.path}`} role="group" aria-label={place.name}>
+          <h4>{place.name} <span>Part of the shape</span></h4>
+          <Stuff {...{catalog, whole: whole!, place, choose}} part={place.part!} gains={stuffOf(place)} />
+        </section>
+      ))}
     </div>
   );
 }
 
 /** What one part is made of. */
 function Stuff({catalog, whole, place, part, gains, choose}: {catalog: Catalog; whole: Part; place: PlaceIn; part: Part; gains: Record<string, number>; choose: View['choose']}) {
-  const main = mainMaterial(catalog, whole), able: Material[] = materialsFor(catalog, part.id), usual = able.some(m => m.id === main);
+  const main = mainMaterial(catalog, whole), able: Material[] = materialsFor(catalog, part.id), usual = part !== shapeOf(catalog, whole)?.part && able.some(m => m.id === main);
   const worth = ({id}: Material) => gains[id] ?? -Infinity, others = able.filter(m => m.id !== main || !usual).sort((a, b) => Math.round(worth(b)) - Math.round(worth(a)) || a.name.localeCompare(b.name));
   const write = (m: Material) => { const gain = Math.round(gains[m.id] ?? NaN); return `${m.name.trim()}${gain && m.id !== part.material ? `, ${gain > 0 ? '+' : '-'}${num(Math.abs(gain))}` : ''}`; };
   function pick(id: string) {
-    const next = withPart(catalog, whole, place, part.id, id || main), name = able.find(m => m.id === (id || main))!.name.trim();
+    const next = withStuff(whole, place.path, id || main), name = able.find(m => m.id === (id || main))!.name.trim();
     choose(optionKey(place, part.id), next, `${name} ${partName(catalog, part.id)}`);
   }
   return (

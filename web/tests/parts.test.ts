@@ -1,5 +1,5 @@
 import {expect, test} from 'vitest';
-import {BASIC, doesOf, extrasOf, freshWeapon, materialsOf, partsName, placesIn, reshape, shapeOf, withPart, type PlaceIn} from '../src/data/parts';
+import {BASIC, doesOf, extrasOf, fixedIn, freshWeapon, materialsOf, partsName, placesIn, reshape, shapeOf, withPart, withStuff, type PlaceIn} from '../src/data/parts';
 import {withMaterial} from '../src/engine/logic.js';
 import type {Build, Part} from '../src/engine/types';
 import {catalog, evaluate, rank, readyBuild} from './engine/real';
@@ -95,6 +95,34 @@ test('a part of another material keeps it in a new shape', () => {
   mixed.slots[0]!.material = 'gold';
   const katana = reshape(catalog, shape('Katana'), mixed);
   expect([place(katana, 'Pommel').part!.material, place(katana, 'Guard').part!.material]).toEqual(['iron', 'gold']);
+});
+
+test('the base and the part that makes the shape can have a material of their own', () => {
+  expect(fixedIn(catalog, crossed).map(p => [p.name, p.path])).toEqual([['Balanced Handle', []], ['War Sickle', ['0', '0']]]);
+  expect(fixedIn(catalog, fresh('Knuckles')).map(p => p.name)).toEqual(['Handheld Grip', 'Knuckles']);
+  expect(fixedIn(catalog, fresh('Crossbow')).map(p => p.name), 'the base is the shape').toEqual(['Crossbow Stock']);
+  const handle = withStuff(crossed, [], 'netherite'), blade = withStuff(crossed, ['0', '0'], 'netherite');
+  expect(handle).toEqual({...crossed, material: 'netherite'});
+  expect([partsName(catalog, handle), partsName(catalog, blade), blade.material]).toEqual(['Diamond War Sickle', 'Netherite War Sickle', 'diamond']);
+  expect(crossed.material, 'nothing is changed in place').toBe('diamond');
+  expect([dps(sickle), dps(withStuff(sickle, [], 'netherite'))]).toEqual([764, 770]);
+});
+
+test('every part of all shapes can have a material of its own, and the ranking of it is what evaluate says', () => {
+  for (const w of catalog.weapons) {
+    const whole = freshWeapon(catalog, w, 'diamond'), own = [...placesIn(catalog, whole).filter(p => p.part), ...fixedIn(catalog, whole)].map(p => p.path.join());
+    const count = (p: Part): number => 1 + Object.values(p.slots).reduce((n, c) => n + count(c), 0);
+    expect(new Set(own).size, w.name).toBe(count(whole));
+  }
+  const build = holding(sickle), was = evaluate(build).report.dps, base = rank(build, {kind: 'material', on: 'weapon', path: []});
+  for (const id of ['netherite', 'gold', 'oak']) expect(base[id]).toBeCloseTo(evaluate(holding(withStuff(sickle, [], id))).report.dps - was, 6);
+});
+
+test('a base of another material keeps it in a new shape, unless it makes the shape', () => {
+  const mixed = withStuff(crossed, [], 'gold');
+  expect(reshape(catalog, shape('Katana'), mixed)).toMatchObject({material: 'gold', slots: {0: {material: 'diamond'}}});
+  expect(reshape(catalog, shape('Halberd'), mixed), 'also with another handle').toMatchObject({id: 'handle_polearm', material: 'gold'});
+  expect(partsName(catalog, reshape(catalog, shape('Crossbow'), mixed))).toBe('Diamond Crossbow');
 });
 
 test('the material survives a shape that cannot have it', () => {

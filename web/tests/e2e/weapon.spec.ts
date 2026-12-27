@@ -244,7 +244,7 @@ test('Advanced gives each part a material of its own', async ({page}) => {
   await advanced(page);
   const pommel = page.getByRole('combobox', {name: 'Material of this part: Pommel'});
   await expect(pommel).toHaveValue('');
-  await expect(page.getByRole('combobox', {name: /^Material of this part/}), 'an empty place has none').toHaveCount(2);
+  await expect(page.getByRole('combobox', {name: /^Material of this part/}), 'an empty place has none, and the handle and the blade come after the others').toHaveCount(4);
   await pommel.selectOption('netherite');
   await expect(bar(page)).toContainText('with Netherite Cross Pommel');
   await expect(place(page, 'Weapon'), 'the weapon keeps its name').toContainText('Diamond War Sickle');
@@ -252,6 +252,24 @@ test('Advanced gives each part a material of its own', async ({page}) => {
   await place(page, 'Boots').click();
   await expect.poll(async () => (await saved(page))?.weapon.parts.slots['1'].material).toBe('netherite');
   expect((await saved(page)).weapon.parts.slots['0'].material).toBe('diamond');
+});
+
+test('Advanced also gives the handle and the blade a material of their own, below what Simple shows', async ({page}) => {
+  await open(page, 'gear?slot=weapon&make=parts');
+  await advanced(page);
+  const own = (name: string) => page.getByRole('combobox', {name: `Material of this part: ${name}`});
+  await expect(own('Balanced Handle')).toHaveValue('');
+  await expect(own('Balanced Handle').locator('option', {hasText: 'Netherite, +5'})).toHaveCount(1, long);
+  expect((await own('Balanced Handle').boundingBox())!.y).toBeGreaterThan((await page.getByRole('group', {name: 'Grip', exact: true}).boundingBox())!.y);
+  await own('Balanced Handle').selectOption('netherite');
+  await expect(bar(page)).toContainText('with Netherite Balanced Handle');
+  await expect(bar(page).getByTestId('dps')).toHaveText('770');
+  await expect(place(page, 'Weapon')).toContainText('Diamond War Sickle');
+  await own('War Sickle').selectOption('iron');
+  await expect(place(page, 'Weapon'), 'the blade gives the name').toContainText('Iron War Sickle');
+  await expect(own('Balanced Handle')).toHaveValue('netherite');
+  await place(page, 'Boots').click();
+  await expect.poll(async () => { const p = (await saved(page))?.weapon.parts; return p && [p.material, p.slots['0'].material, p.slots['0'].slots['0'].material]; }).toEqual(['netherite', 'diamond', 'iron']);
 });
 
 test('a shape without other parts says so', async ({page}) => {
@@ -365,5 +383,18 @@ test('the way on stays above the results at 1440 by 1040, on every side of the s
     await expect(make === 'ready' ? tiles(page).first() : page.getByRole('group', {name: 'Weapon steps'})).toBeVisible(long);
     const go = (await main(page).getByRole('link', {name: 'Next: spells'}).boundingBox())!;
     expect(go.y + go.height, make).toBeLessThanOrEqual((await bar(page).boundingBox())!.y);
+  }
+});
+
+test('scrolling under a still mouse does not change the box', async ({page}) => {
+  for (const [make, one, about] of [['ready', tiles(page).first(), 'About this item'], ['shape', list(page, 'Shapes').first(), 'About this weapon']] as const) {
+    await open(page, `gear?slot=weapon&make=${make}`);
+    await expect(one).toContainText(/\+\d/, long);
+    await one.hover();
+    const heading = page.getByRole('region', {name: about}).getByRole('heading'), name = (await heading.textContent())!;
+    await page.mouse.wheel(0, 130);
+    await expect.poll(async () => (await one.boundingBox())!.y, 'it scrolls').toBeLessThan(200 + 130);
+    await page.waitForTimeout(400);
+    await expect(heading, make).toHaveText(name);
   }
 });

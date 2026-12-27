@@ -46,6 +46,11 @@ export function placesIn(catalog: Catalog, whole: Part): PlaceIn[] {
     return {name: placeName(name), path, part, options: holds ? fits.filter(id => catalog.parts[id]!.slots.some(s => s.fits.includes(holds))) : fits, needed: !!holds || NEEDED.test(name)};
   });
 }
+/** The base and the part that makes the shape. There is no other part for them, but they can be of another material. */
+export function fixedIn(catalog: Catalog, whole: Part): PlaceIn[] {
+  const shape = shapeOf(catalog, whole)?.path ?? [];
+  return rowsOf(catalog, whole).filter(({path}) => !path.length || path.join() === shape.join()).map(({path, part}) => ({name: partName(catalog, part!.id), path, part, options: [], needed: true}));
+}
 export const partName = (catalog: Catalog, id: string) => catalog.parts[id]?.name ?? id;
 /** The names of the parts that the player can choose. */
 export const extrasOf = (catalog: Catalog, whole: Part) => placesIn(catalog, whole).flatMap(({part}) => part ? [partName(catalog, part.id)] : []);
@@ -67,6 +72,12 @@ export function withPart(catalog: Catalog, whole: Part, {path, part}: Pick<Place
   parent.slots[key] = fresh;
   return next;
 }
+/** The weapon with one part of another material. */
+export function withStuff(whole: Part, path: string[], material: string): Part {
+  const next = structuredClone(whole);
+  (partAt(next, path) as Part).material = material;
+  return next;
+}
 export const freshWeapon = (catalog: Catalog, weapon: Weapon, material: string): Part => withMaterial(catalog, weapon.part, material);
 
 /** The weapon in another shape. It keeps the material, and each part that the player chose and that the new shape also takes. */
@@ -74,6 +85,9 @@ export function reshape(catalog: Catalog, weapon: Weapon, old: Part): Part {
   const shape = shapeOf(catalog, old), usual = shape && placesIn(catalog, shape.weapon.part);
   // A whip is made of string, but its base still knows the material from before.
   const fresh: Part = withMaterial(catalog, freshWeapon(catalog, weapon, old.material), mainMaterial(catalog, old));
+  // A base that the player made of something else stays so, but not where it gives the weapon its name.
+  const main = mainMaterial(catalog, old), takes = (id: string, material: string) => materialsFor(catalog, id).some((m: Material) => m.id === material);
+  if (shape?.path.length && old.material !== main && takes(old.id, main) && shapeOf(catalog, fresh)?.path.length && takes(fresh.id, old.material)) fresh.material = old.material;
   let next = fresh;
   for (const {name, part} of placesIn(catalog, old)) {
     const place = part && placesIn(catalog, next).find(p => p.name === name);

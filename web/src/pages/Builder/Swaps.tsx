@@ -79,7 +79,7 @@ export function Swaps({list, old, retry, base, place, tried, onTry, small = fals
         <div role="group" aria-label={one === 'item' ? 'Swaps' : `${one === 'spell' ? 'Spells' : 'Passives'} to add`} className={[css.grid, small ? css.small : low && css.low].filter(Boolean).join(' ')} data-old={old || undefined} onKeyDown={moveFocus}>
           {tiles.map(c => (
             <button key={c.id} type="button" data-choice="" className={css.tile} aria-pressed={c.id === tried} data-shown={c === shown || undefined} tabIndex={c === stop ? 0 : -1}
-              onPointerDown={() => { before.current = picked; }} onPointerEnter={event => { if (event.pointerType !== 'touch') setPicked(c.id); }} onFocus={() => setPicked(c.id)} onClick={event => press(c, event)}>
+              onPointerDown={() => { before.current = picked; }} onPointerMove={event => { if (event.pointerType !== 'touch') setPicked(c.id); }} onFocus={() => setPicked(c.id)} onClick={event => press(c, event)}>
               <span className={css.pic}><Sprite icon={c.icon} name={c.name} size={small ? 40 : 44} bare /></span>
               <span className="sr">{c.name}</span>
               {c.doubt ? <span className={css.unsure}>{c.doubt.mark}</span> : <span className={css.gain}><Gain value={c.gain!} /><span className="sr"> DPS</span></span>}
