@@ -7,6 +7,7 @@
   --on: #14080c;           /* text on --fill. Lowest contrast: 5.0 on Vampire */
   --rarity: #ff9d3c;       /* gem diamonds on gear */
   --shade: #05060ab8;      /* over the page, behind a window or a sheet */
+  --cast: #00000077;       /* the shadow of something that floats */
 
   /* Shades for the damage split bar, after --c */
   --mix1: oklch(from var(--c) 0.62 0.13 calc(h - 45));

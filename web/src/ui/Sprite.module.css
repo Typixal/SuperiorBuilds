@@ -2,5 +2,6 @@
 /* Until it is loaded there is nothing to show, not even the frame of a missing picture. */
 .sprite:is(img):not([src]) { visibility: hidden; }
 .tile { border-radius: var(--r-tile); background: var(--tile); }
-.tile:is(img):not([src]) { visibility: visible; }
+/* The tile shows already, cut by a pixel where some browsers draw that frame. */
+.tile:is(img):not([src]) { visibility: visible; clip-path: inset(1px round 8px); }
 .letter { display: flex; align-items: center; justify-content: center; color: var(--mut); font-weight: 700; line-height: 1; }

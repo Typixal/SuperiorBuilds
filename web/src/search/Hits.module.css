@@ -1,0 +1,7 @@
+.hit { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 7px 12px; border-radius: var(--r-control); color: var(--ink); }
+.hit:hover, .hit[aria-selected='true'] { background: var(--up); }
+.text { flex: 1; min-width: 0; line-height: 1.25; }
+.text > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text b { font-weight: 600; }
+.text span { color: var(--mut); font-size: 13px; }
+.type { flex: none; color: var(--mut); font-size: 13px; }

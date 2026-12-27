@@ -160,11 +160,11 @@ const classNames = ids => {
 };
 const search = {
   items: catalog.items.map(i => [i.name, `${i.kind === 'Other' ? i.category : i.kind}, ${i.mod}`, i.icon, i.id]),
-  spells: catalog.spells.map(s => [s.name, `${title(s.school)} spell`, s.icon, s.id]),
+  spells: catalog.spells.map(s => [s.name, s.school ? `${title(s.school)} spell` : 'Spell', s.icon, s.id]),
   skills: classes.flatMap(c => c.skills.map(s => [s.name, `${c.name} skill`, s.icon, `${c.id}|${s.name}`])),
   passives: catalog.passives.map(p => [p.name, `${title(p.tree)} ${p.keystone ? 'keystone' : 'passive'}`, p.icon, p.code]),
   classes: cards.map(c => [c.name, `${c.role} class`, c.icons[0], c.id]),
-  builds: builds.map(b => [b.name, `${classNames(b.classes)}, ${b.dps.toLocaleString('en-US')} DPS`, classOf.get(b.classes[0])?.skills[1].icon ?? null, b.slug]),
+  builds: builds.map(b => [b.name, `${classNames(b.classes)}, ${b.dps.toLocaleString('en-US')} DPS`, classOf.get(b.classes[0])?.skills[1].icon ?? null, b.slug, ...(b.guide ? [b.guide] : [])]),
   gems: catalog.gems.map(g => [g.name, g.unique ? 'Unique gem' : 'Gem', null, g.id]),
   affixes: catalog.affixes.map(a => [a.name, `Affix, ${a.attr}`, null, a.id]),
   enchantments: catalog.enchants.map(e => [e.name, e.max > 1 ? `Enchantment, up to level ${e.max}` : 'Enchantment', null, e.id]),

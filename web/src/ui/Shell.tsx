@@ -1,6 +1,7 @@
-import {useRef} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Link, Outlet, ScrollRestoration, useLocation} from 'react-router';
 import {SearchBox} from '../search/SearchBox';
+import {SearchWindow} from '../search/SearchWindow';
 import {usePrefs} from '../state/prefs';
 import {Icon, type IconName} from './Icon';
 import css from './Shell.module.css';
@@ -22,7 +23,18 @@ const MORE = [
 
 /** The frame of every page: the header, the page itself, and the tab bar on phones. */
 export function Shell() {
-  const {pathname} = useLocation(), {theme, flipTheme} = usePrefs(), more = useRef<HTMLDivElement>(null);
+  const {pathname, key} = useLocation(), {theme, flipTheme} = usePrefs(), more = useRef<HTMLDivElement>(null);
+  const [searching, setSearching] = useState(false);
+  useEffect(() => {
+    const keys = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey || event.key.toLowerCase() !== 'k') return;
+      event.preventDefault();
+      setSearching(true);
+    };
+    document.addEventListener('keydown', keys);
+    return () => document.removeEventListener('keydown', keys);
+  }, []);
+  useEffect(() => setSearching(false), [key]);
   const current = (under: string) => pathname === under || pathname.startsWith(`${under}/`) ? 'page' : undefined;
   const other = theme === 'dark' ? 'Switch to light' : 'Switch to dark';
 
@@ -36,7 +48,8 @@ export function Shell() {
         <nav aria-label="Main" className={css.nav}>
           {PLACES.map(place => <Link key={place.to} to={place.to} aria-current={current(place.under)}>{place.name}</Link>)}
         </nav>
-        <div className={css.search}><SearchBox /></div>
+        {/* The results page has a box of its own. */}
+        <div className={css.search}>{pathname !== '/search' && <SearchBox onWindow={() => setSearching(true)} />}</div>
         <Link to="/commands" className={css.commands} aria-current={current('/commands')}>Commands</Link>
         <Link to="/search" className={css.find} aria-label="Search" aria-current={current('/search')}><Icon name="search" /></Link>
         <button className={css.theme} onClick={flipTheme} aria-label={other} title={other}><Icon name="theme" /></button>
@@ -59,6 +72,7 @@ export function Shell() {
           <Link key={place.to} to={place.to} aria-current={current(place.under)} onClick={() => more.current!.hidePopover()}>{place.name}</Link>
         ))}
       </div>
+      {searching && <SearchWindow onClose={() => setSearching(false)} />}
       <ScrollRestoration />
     </div>
   );

@@ -1,6 +1,7 @@
 import {Navigate, type RouteObject} from 'react-router';
 import {NotFound} from './pages/NotFound';
 import {Placeholder} from './pages/Placeholder';
+import {Search} from './pages/Search';
 import {Shell} from './ui/Shell';
 
 const soon = (path: string, title: string): RouteObject => ({path, element: <Placeholder title={title} />});
@@ -9,7 +10,7 @@ export const routes: RouteObject[] = [{
   element: <Shell />,
   children: [
     {index: true, element: <Placeholder title="Make your Superior RPG build" home />},
-    soon('search', 'Search'),
+    {path: 'search', element: <Search />},
 
     {path: 'builder', element: <Navigate to="/build/start" replace />},
     soon('build/start', 'How do you want to start?'),

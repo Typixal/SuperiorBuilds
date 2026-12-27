@@ -94,8 +94,8 @@ export type Commands = {
 export type Term = {name: string; type: string; text: string};
 
 export type SearchType = 'items' | 'spells' | 'skills' | 'passives' | 'classes' | 'builds' | 'gems' | 'affixes' | 'enchantments' | 'materials' | 'commands' | 'terms';
-/** `key` is the id, or what its address needs. */
-export type SearchRow = [name: string, sub: string, icon: Icon, key: string];
+/** `key` is the id, or what its address needs. `guide` is only on guide builds: the name by which settings.json can hide it. */
+export type SearchRow = [name: string, sub: string, icon: Icon, key: string, guide?: string];
 
 export type Files = {
   classes: ClassCard[];
@@ -107,16 +107,26 @@ export type Files = {
   search: Record<SearchType, SearchRow[]>;
 };
 
+/** What the owner of the site can switch off. See `guideShown` and `pageShown` in engine/logic.js. */
+export type Settings = {hideGuideBuilds?: boolean | string[]; hideGuidePages?: boolean | string[]};
+
 const files = new Map<string, Promise<unknown>>();
+const failed = (why: string) => Error(`This list could not be loaded${why}. Check your connection and try again.`);
 
 /** Reads a list. Each is fetched once. */
 export function load<N extends keyof Files>(name: N): Promise<Files[N]> {
-  if (!files.has(name)) files.set(name, fetch(`/data/${name}.json`).then(answer => {
-    if (!answer.ok) throw Error(`This list could not be loaded (${answer.status}). Check your connection and try again.`);
+  if (!files.has(name)) files.set(name, fetch(`/data/${name}.json`).catch(() => { throw failed(''); }).then(answer => {
+    if (!answer.ok) throw failed(` (${answer.status})`);
     return answer.json();
   }).catch(error => {
     files.delete(name);
     throw error;
   }));
   return files.get(name) as Promise<Files[N]>;
+}
+
+let settings: Promise<Settings | null> | undefined;
+/** The settings of the site, or null if they cannot be read. Then everything that can be hidden is hidden. */
+export function loadSettings(): Promise<Settings | null> {
+  return settings ??= fetch('/settings.json', {cache: 'no-cache'}).then(answer => answer.ok ? answer.json() : null).catch(() => null);
 }

@@ -43,7 +43,7 @@ test('/builder leads to the start page', async ({page}) => {
 test('an unknown address says so and offers a search', async ({page}) => {
   await page.goto('/no/such/page');
   await expect(page.getByRole('heading', {level: 1})).toHaveText('Page not found');
-  const search = page.getByRole('main').getByRole('searchbox');
+  const search = page.getByRole('main').getByRole('combobox');
   await search.fill('reap & sow');
   await search.press('Enter');
   await expect(page).toHaveURL('/search?q=reap+%26+sow');

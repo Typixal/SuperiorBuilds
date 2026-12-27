@@ -129,3 +129,8 @@ test('a list is fetched once, and again after a failure', async () => {
   expect(fetched).toHaveBeenCalledWith('/data/terms.json');
   vi.unstubAllGlobals();
 });
+
+test('the line below a search result starts with a capital, also for a spell without a school', () => {
+  const subs = Object.entries(read('search')).filter(([type]) => type !== 'commands').flatMap(([, rows]) => rows.map(([, sub]) => sub));
+  expect(subs.filter(sub => !/^[\p{Lu}\d]/u.test(sub))).toEqual([]);
+});
