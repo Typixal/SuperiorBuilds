@@ -6,7 +6,7 @@ import {useBuild} from '../../state/build';
 import {usePrefs} from '../../state/prefs';
 import {Icon} from '../../ui/Icon';
 import {Meter} from '../../ui/Meter';
-import {halves, num, percent, shareOf} from '../../ui/number';
+import {num, percent, shareOf} from '../../ui/number';
 import {NumberField} from '../../ui/NumberField';
 import {Select} from '../../ui/Select';
 import {useNarrow} from '../../ui/useNarrow';
@@ -64,8 +64,8 @@ export function ResultsPanel({aim, onHide, onGo}: {aim?: Aim | null; onHide: () 
       rates: stacks.rate.length ? {count: stacks.rate.length, body: <><p className={css.quiet}>These depend on the fight, so they count as zero until you set them.</p>{numbers('rate')}</>} : null,
       averages: stacks.average.length ? {count: stacks.average.length, body: <><p className={css.quiet}>Worked out from chance, hits per second, duration and cooldown. Change one to try another number.</p>{numbers('average')}</>} : null,
       ratings: {body: <div className={css.ratings}>{analysis.ratings.map(r => {
-        const old = was?.analysis.ratings.find(o => o.name === r.name), score = halves(r.score);
-        return <Meter key={r.name} name={r.name} score={score} was={old && halves(old.score) !== score ? halves(old.score) : undefined} why={whyOf(r)} />;
+        const old = was?.analysis.ratings.find(o => o.name === r.name);
+        return <Meter key={r.name} name={r.name} score={r.score} was={old && old.score !== r.score ? old.score : undefined} why={whyOf(r)} />;
       })}</div>},
       good: {body: <>
         {analysis.strengths.length > 0 && <ul aria-label="Good at" className={css.good}>{analysis.strengths.map(t => <li key={t}>{t}</li>)}</ul>}

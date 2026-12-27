@@ -138,10 +138,10 @@ test('items with a doubtful DPS come last and say so', async ({page}) => {
   await open(page, 'gear/browse?slot=weapon&kind=Sword');
   const cards = main(page).getByRole('button', {name: /DPS/});
   await expect(cards.first()).toContainText('Ghost Pirat Cutlass', long);
-  await expect(main(page).getByText('Probably too high')).toHaveCount(0);
-  await main(page).getByRole('searchbox', {name: 'Name or mod'}).fill('enigma');
-  await expect(cards.first()).toContainText(/Enigma.*Probably too high/);
-  await expect(details(page)).toContainText('DPS is probably too high. The pack data has no attack speed for this weapon');
+  await expect(main(page).getByText('Creative Mode only')).toHaveCount(0);
+  await main(page).getByRole('searchbox', {name: 'Name or mod'}).fill('glass sword');
+  await expect(cards.first()).toContainText(/Glass Sword.*Creative Mode only/);
+  await expect(details(page)).toContainText('Creative Mode only. Its own text in the pack says so.');
 });
 
 test('the browser filters by kind and mod, shows a table, and leads back to the slot', async ({page}) => {

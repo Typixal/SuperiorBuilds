@@ -235,3 +235,120 @@ fn small_nodes_show_names_instead_of_markup() {
     let orb = c.small.iter().find(|n| n.name.starts_with("+3% chance for an extra Orb")).expect("an Orb node");
     assert!(orb.id.contains("orb"), "{}", orb.id);
 }
+#[test]
+fn every_weapon_with_damage_has_an_attack_speed() {
+    let missing: Vec<&str> = Catalog::get().items.iter().filter(|i| i.category == "Weapon" && i.damage.is_some() && i.speed.is_none()).map(|i| i.id.as_str()).collect();
+    assert!(missing.is_empty(), "they would count as fast as bare hands: {missing:?}");
+}
+#[test]
+fn weapons_have_the_damage_and_speed_of_the_pack() {
+    for (id, damage, speed) in [
+        ("simplyswords:hearthflame", 14.0, 0.8),
+        ("simplyswords:enigma", 13.0, 0.8),
+        ("simplyswords:emberlash", 6.0, 2.5),
+        ("simplyswords:slumbering_lichblade", 13.0, 0.9),
+        ("simplyswords:the_devourer", 12.0, 1.2),
+        ("alexscaves:sharpened_candy_cane", 4.0, 8.0),
+        ("twilightforest:gold_minotaur_axe", 7.0, 1.2),
+        ("twilightforest:diamond_minotaur_axe", 10.0, 1.0),
+        ("companions:crystallized_blood_sword", 8.0, 1.6),
+        ("enigmaticlegacy:ender_slayer", 8.0, 1.4),
+        ("prefab:item_swift_blade_osmium", 5.5, 4.5),
+    ] {
+        let i = Catalog::get().item(id).unwrap();
+        assert_eq!((i.damage, i.speed), (Some(damage), Some(speed)), "{id}");
+    }
+}
+/// The values of one label in a list such as `r1: Uses 2; Range 5` by rank.
+fn by_rank(list: &[String], label: &str) -> Vec<(u8, String)> {
+    let lines = list.iter().flat_map(|l| l.split("; r").enumerate().map(|(n, x)| if n == 0 { x.to_string() } else { format!("r{x}") }));
+    lines
+        .filter_map(|l| {
+            let (rank, text) = l.strip_prefix('r')?.split_once(": ")?;
+            let value = text.split("; ").find_map(|p| p.strip_prefix(label)?.strip_prefix(' '))?.to_string();
+            Some((rank.parse().ok()?, value))
+        })
+        .collect()
+}
+fn ranks_of(class: &str, skill: &str, option: &str) -> Vec<String> {
+    let s = Catalog::get().class(class).unwrap().skills.iter().find(|s| s.name == skill).unwrap();
+    if option.is_empty() {
+        return s.ranks.clone();
+    }
+    s.choices.iter().filter_map(|c| c.strip_prefix(&format!("{option}: "))).filter(|c| c.starts_with('r')).map(str::to_string).collect()
+}
+#[test]
+fn spell_levels_follow_the_rank_of_the_skill() {
+    for (class, skill, option, label) in [
+        ("kensei", "Basilisk", "", "Splitting Shuriken level"),
+        ("kensei", "Typhon", "", "Dragon Glide: Level"),
+        ("mercenary", "Artillery Strike", "Holy", "Rain of Holy Arrows"),
+        ("stormborn", "Vortex", "Frost", "Frostwave Spell level"),
+        ("stormborn", "Maelstrom", "Lightning", "Chain Lightning: Spell level"),
+        ("stormborn", "Stormlance", "", "Shockwave Spell level"),
+        ("stormborn", "Stormlance", "Lightning", "Chain Lightning Spell level"),
+        ("stormborn", "Tempest", "Frost", "Ice Pillar Spell level"),
+        ("stormborn", "Galeforce", "", "Almighty Push Spell level"),
+        ("stormborn", "Cyclone", "Lightning", "Shockwave Spell level"),
+        ("stormborn", "Stormlord", "", "Storm Charge: Lightning Despair Spell level"),
+        ("berserker", "Nidhogg", "Surtr", "Solar Storm level"),
+        ("bloodripper", "Rage", "", "Blood Slash level"),
+        ("reaper", "Dead Man's Dance", "", "Flaming Strike level"),
+        ("trickster", "Crystalline Illusion", "", "Magic Missile: Level"),
+        ("trickster", "Illusionist", "", "Magic Missile level"),
+        ("warmonger", "Rolling Thunder", "", "Lightning Chain Grapple level"),
+    ] {
+        let got: Vec<String> = by_rank(&ranks_of(class, skill, option), label).into_iter().map(|(r, v)| format!("{r}:{v}")).collect();
+        assert_eq!(got, ["1:1", "2:2", "3:3", "4:4", "5:5"], "{class} {skill}: {label}");
+    }
+}
+#[test]
+fn no_spell_level_is_one_rank_behind() {
+    let c = Catalog::get();
+    for class in &c.classes {
+        for s in &class.skills {
+            let lists = s.choices.iter().filter_map(|c| c.split_once(": r")).map(|(_, l)| vec![format!("r{l}")]).chain([s.ranks.clone()]);
+            for list in lists {
+                for part in list.iter().flat_map(|l| l.split("; ")).filter_map(|p| p.rsplit_once(' ')).map(|(l, _)| l.split_once(": ").filter(|(r, _)| r.starts_with('r') && r.len() == 2).map_or(l, |x| x.1)) {
+                    let at = |rank: u8| by_rank(&list, part).into_iter().find(|(r, _)| *r == rank).map(|x| x.1);
+                    assert!(!(at(2).as_deref() == Some("1") && at(3).as_deref() == Some("2")), "{} {}: {part}", class.id, s.name);
+                }
+            }
+        }
+    }
+}
+#[test]
+fn levels_that_do_not_go_from_one_to_five() {
+    let values = |class, skill, label| by_rank(&ranks_of(class, skill, ""), label).into_iter().map(|x| x.1).collect::<Vec<_>>();
+    assert_eq!(values("disciple", "Combustion", "Sunbeam level"), ["2", "4", "6", "8", "10"]);
+    assert_eq!(values("warmonger", "Storm Vault", "Wind Jump level"), ["1", "2", "3"], "the pack stops at 3");
+    assert_eq!(values("monk", "Ascendance", "Wind Jump level"), ["I", "II", "III"], "the spell has 3 levels");
+    assert_eq!(values("nomad", "Mining Fever", "Fever: Maximum"), ["25", "50", "75", "100", "125"]);
+}
+#[test]
+fn rank_lists_start_at_rank_1() {
+    for (class, skill, option, label, first) in [
+        ("kensei", "Basilisk", "", "Charge chance", "20%"),
+        ("stormborn", "Vortex", "Lightning", "Static Shock Duration", "3s"),
+        ("stormborn", "Stormlance", "Frost", "Frozen Duration", "3s"),
+        ("stormborn", "Stormlance", "Lightning", "Shocked Duration", "3s"),
+        ("nomad", "Mining Fever", "", "Fever: Maximum", "25"),
+        ("nomad", "Mining Fever", "", "Fever: Final bonus at", "25"),
+        ("nomad", "Sisyphean Thrall", "", "Charges", "1"),
+        ("disciple", "Flaming Crown", "", "Fire Orbiter: Maximum active", "1"),
+        ("soulbinder", "Of One Flesh, Begat Many", "", "Minions: Count", "2"),
+        ("pirate", "Fortune and Folly", "", "Lootr chests: Luck per reroll", "+0"),
+        ("pirate", "Fortune and Folly", "", "Lootr chests: Rerolls", "1"),
+        ("reaper", "Ashen Decoy", "", "Decoy: Scorch power", "100%"),
+        ("runeweaver", "Residual Magic", "", "Runes: Maximum", "1"),
+        ("runeweaver", "Living Scripture", "", "Tomes: Maximum active", "1"),
+        ("trickster", "Dancing Daggers", "", "Additional projectiles", "2"),
+        ("shinobi", "Seeking Steel", "", "Ricochet: Maximum count", "1"),
+        ("shinobi", "Spiritbound Leap", "", "Forward launch speed", "1.2 blocks/tick"),
+        ("shinobi", "Spiritbound Leap", "", "Upward launch speed", "0.55 blocks/tick"),
+    ] {
+        assert_eq!(by_rank(&ranks_of(class, skill, option), label).first(), Some(&(1, first.to_string())), "{class} {skill}: {label}");
+    }
+    let tempest = by_rank(&ranks_of("stormborn", "Tempest", "Frost"), "Chilled Duration");
+    assert_eq!(tempest.first(), Some(&(2, "6s".to_string())), "this effect starts at rank 2");
+}

@@ -49,7 +49,7 @@ test('a skill in short: at most three values that grow', () => {
   const short = (id: string, skill: string) => steps(numbers.classes[id]!.skills[skill]!);
   expect(short('bloodripper', 'Ripping Flesh')).toEqual(['Laceration: Trigger chance 5%\u00a0→\u00a025%', 'Laceration: Duration 2s\u00a0→\u00a06s']);
   expect(short('bloodripper', 'Blood Pact'), 'without the cooldown, which stays the same').toHaveLength(2);
-  expect(short('shinobi', 'Spiritbound Leap')).toContain('Forward launch speed (blocks/tick) up to 1.6');
+  expect(short('shinobi', 'Spiritbound Leap')).toContain('Forward launch speed (blocks/tick) 1.2\u00a0→\u00a01.6');
   for (const c of Object.values(numbers.classes)) for (const s of Object.values(c.skills)) expect(steps(s).length).toBeLessThanOrEqual(3);
 });
 

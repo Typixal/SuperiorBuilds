@@ -1,5 +1,4 @@
 // What a build page shows of a build. tools/site-data.mjs uses it for the ready builds, and the page itself for a build from a link.
-import {halves} from '../ui/number';
 import type {Build, Catalog, Evaluation, Gear} from '../engine/types';
 import {wornIn} from './gear';
 import type {BuildSheet} from './load';
@@ -32,7 +31,7 @@ export function sheetOf(catalog: Catalog, build: Build, {report, analysis, cost}
     ...(build.exploits && {exploits: true as const}),
     cost: {points: cost.total, passives: cost.passives, power: cost.power},
     strengths: analysis.strengths, weaknesses: analysis.weaknesses,
-    ratings: analysis.ratings.map(r => ({name: r.name, score: halves(r.score), why: reason(r.why)})),
+    ratings: analysis.ratings.map(r => ({name: r.name, score: r.score, why: reason(r.why)})),
     parts: report.parts.filter(p => p.dps >= 0.05).sort((a, b) => b.dps - a.dps).slice(0, 4).map(p => ({name: called(p.name), share: Math.round(p.share * 1e4) / 1e4})),
     gear: [
       ...line('Weapon', build.weapon), ...line('Offhand', build.offhand),

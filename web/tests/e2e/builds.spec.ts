@@ -71,6 +71,7 @@ test('the class gives the page its colour', async ({page}) => {
 test('more builds show on request, and are still there after a look at one', async ({page}) => {
   await page.goto('/builds');
   await main(page).getByRole('button', {name: 'Show 12 more'}).click();
+  await expect(cards(page)).toHaveCount(24);
   await main(page).getByRole('button', {name: 'Show 12 more'}).click();
   await expect(cards(page)).toHaveCount(36);
   await cards(page).nth(35).scrollIntoViewIfNeeded();

@@ -248,3 +248,11 @@ fn affixes_that_raise_the_same_stat_the_same_way_are_marked() {
     assert!(said(&wearing([&a.id, &z.id]), "raise the same stat"));
     assert!(!said(&wearing([&a.id, &other.id]), "raise the same stat"));
 }
+#[test]
+fn ratings_come_in_halves() {
+    for n in 0..combos(c()).len() {
+        for r in view(&combo_build(c(), n).unwrap()).ratings {
+            assert_eq!((r.score * 2.0).fract(), 0.0, "build {n}, {}: {}", r.name, r.score);
+        }
+    }
+}

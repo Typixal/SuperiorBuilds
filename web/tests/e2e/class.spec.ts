@@ -68,14 +68,16 @@ test('a skill with choices says when and what to pick, and what each choice does
   await expect(chosen(page)).toContainText(/Frost: Frozen Trigger chance\s*3% → 15%/);
 });
 
-test('ranks that add something new are listed, and unknown ones have a dash', async ({page}) => {
+test('ranks that add something new are listed, and a value that starts later has a dash', async ({page}) => {
   await page.goto('/classes/plague_doctor?skill=Pestilence');
   await expect(chosen(page)).toContainText(/Added to the Rat Upgrade pool\s*Remedy, Bee, Support, Ender, Armor/);
   await mode(page, 'Advanced').click();
   await expect(chosen(page)).toContainText('Added to the Rat Upgrade pool. Rank 2: Remedy, Bee, Support. Rank 3: Ender, Armor, Strength, Poison. Rank 4:');
   await expect(chosen(page).getByRole('columnheader'), 'no columns without numbers').toHaveCount(0);
+  await page.goto('/classes/stormborn?skill=Tempest');
+  await expect(chosen(page).getByRole('row').filter({hasText: 'Chilled Duration'})).toHaveText(/–\s*6s\s*9s\s*12s\s*15s$/);
   await page.goto('/classes/shinobi?skill=Spiritbound+Leap');
-  await expect(chosen(page).getByRole('row').filter({hasText: 'Forward launch speed'})).toHaveText(/–\s*1\.3\s*1\.4\s*1\.5\s*1\.6$/);
+  await expect(chosen(page).getByRole('row').filter({hasText: 'Forward launch speed'})).toHaveText(/1\.2\s*1\.3\s*1\.4\s*1\.5\s*1\.6$/);
 });
 
 test('a skill that costs damage at a low rank shows it as a loss', async ({page}) => {

@@ -3,7 +3,7 @@ import {wornIn} from '../../data/gear';
 import {passiveOf, spellOf} from '../../data/picks';
 import {useBuild} from '../../state/build';
 import {Meter} from '../../ui/Meter';
-import {halves, num} from '../../ui/number';
+import {num} from '../../ui/number';
 import {Panel} from '../../ui/Panel';
 import {Sprite} from '../../ui/Sprite';
 import {Layout} from './Layout';
@@ -30,7 +30,7 @@ export function ReviewStep() {
     <Layout {...GO} split="tiles"
       main={<>
         <Panel tight title="How it plays">
-          {result ? <div className={css.plays}>{result.analysis.ratings.map(r => <Meter key={r.name} name={r.name} score={halves(r.score)} why={whyOf(r)} />)}</div> : <p className={css.quiet}>Working it out</p>}
+          {result ? <div className={css.plays}>{result.analysis.ratings.map(r => <Meter key={r.name} name={r.name} score={r.score} why={whyOf(r)} />)}</div> : <p className={css.quiet}>Working it out</p>}
         </Panel>
         <Parts title="Gear" to="/build/gear" of={gear} size={44} />
         <div className={css.pairs}>

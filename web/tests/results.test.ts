@@ -1,6 +1,6 @@
 import {expect, test} from 'vitest';
 import {costRows, damageOf, lifeRows, SECTIONS, statRows, weaponRows} from '../src/pages/Builder/results';
-import {halves, shareOf} from '../src/ui/number';
+import {shareOf} from '../src/ui/number';
 import {catalog, evaluate, readyBuild} from './engine/real';
 
 const build = readyBuild(0), was = evaluate(build), gauntlet = catalog.items.find(i => i.name === 'Elemental Gauntlet')!;
@@ -8,8 +8,8 @@ const tried = structuredClone(build);
 tried.curios.find(c => c.slot === 'hands')!.gear.item = gauntlet.id;
 const now = evaluate(tried);
 
-test('ratings are shown in halves', () => {
-  expect([0, 0.2, 0.3, 2.74, 2.75, 5].map(halves)).toEqual([0, 0, 0.5, 2.5, 3, 5]);
+test('ratings come in halves', () => {
+  expect(was.analysis.ratings.map(r => r.score * 2 % 1)).toEqual(was.analysis.ratings.map(() => 0));
 });
 
 test('the damage is listed from most to least, without what adds nothing', () => {

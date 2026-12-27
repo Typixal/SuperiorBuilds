@@ -16,24 +16,24 @@ export function useAddress() {
   }, [asked]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  // Read from the address itself: the page may not be drawn again yet since the last change.
+  const inAddress = () => new URLSearchParams(window.location.search);
   /** Empty values go out of the address. Another filter starts the list from its beginning. */
-  const set = (values: Record<string, string>) => setParams(now => {
+  const set = (values: Record<string, string>) => {
+    const now = inAddress();
     if (!('show' in values)) now.delete('show');
     for (const [name, value] of Object.entries(values)) {
       if (value) now.set(name, value);
       else now.delete(name);
     }
-    return now;
-  }, {replace: true, preventScrollReset: true});
-  // For the timer, which would otherwise write the filters as they were when it started.
-  const latest = useRef(set);
-  useEffect(() => { latest.current = set; });
+    setParams(now, {replace: true, preventScrollReset: true});
+  };
   function type(next: string) {
     setText(next);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       written.current = next.trim() ? next : '';
-      latest.current({q: written.current});
+      set({q: written.current});
     }, WRITE_AFTER);
   }
   /** Takes all filters away, apart from those that `keep` names. */
@@ -41,7 +41,7 @@ export function useAddress() {
     clearTimeout(timer.current);
     written.current = '';
     setText('');
-    setParams(Object.fromEntries([...params].filter(([name]) => keep.includes(name))), {replace: true, preventScrollReset: true});
+    setParams(Object.fromEntries([...inAddress()].filter(([name]) => keep.includes(name))), {replace: true, preventScrollReset: true});
   }
   return {params, text, type, set, clear};
 }

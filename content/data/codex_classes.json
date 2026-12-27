@@ -140,6 +140,7 @@
      "Spell casts have a 2% chance to consume no Mana."
     ],
     "ranks": [
+     "r1: Free cast chance 2%",
      "r2: Free cast chance 4%",
      "r3: Free cast chance 6%",
      "r4: Free cast chance 8%",
@@ -172,10 +173,11 @@
      "▸ Cooldown: 8s"
     ],
     "ranks": [
-     "r2: Mana restored 20%; Shield Spell level 1; Cooldown 8s",
-     "r3: Mana restored 30%; Shield Spell level 2; Cooldown 8s",
-     "r4: Mana restored 40%; Shield Spell level 3; Cooldown 8s",
-     "r5: Mana restored 50%; Shield Spell level 4; Cooldown 8s"
+     "r1: Mana restored 10%; Shield Spell level 1; Cooldown 8s",
+     "r2: Mana restored 20%; Shield Spell level 2; Cooldown 8s",
+     "r3: Mana restored 30%; Shield Spell level 3; Cooldown 8s",
+     "r4: Mana restored 40%; Shield Spell level 4; Cooldown 8s",
+     "r5: Mana restored 50%; Shield Spell level 5; Cooldown 8s"
     ],
     "choices": [],
     "options": [],
@@ -209,6 +211,7 @@
      "▸ Cooldown: 1s"
     ],
     "ranks": [
+     "r1: Trigger chance 2%; Spell level I",
      "r2: Trigger chance 4%; Spell level II",
      "r3: Trigger chance 6%; Spell level III",
      "r4: Trigger chance 8%; Spell level IV",
@@ -241,6 +244,7 @@
      "▸ Cooldown: 1s"
     ],
     "ranks": [
+     "r1: Hastened: Trigger chance 3%; Hastened: Duration 3s; Hastened: Max stacks 2",
      "r2: Hastened: Trigger chance 6%; Hastened: Duration 6s; Hastened: Max stacks 4",
      "r3: Hastened: Trigger chance 9%; Hastened: Duration 9s; Hastened: Max stacks 6",
      "r4: Hastened: Trigger chance 12%; Hastened: Duration 12s; Hastened: Max stacks 8",
@@ -273,6 +277,7 @@
      "▸ Cooldown: 1s"
     ],
     "ranks": [
+     "r1: Charged: Trigger chance 3%; Charged: Duration 3s; Charged: Max stacks 2",
      "r2: Charged: Trigger chance 6%; Charged: Duration 6s; Charged: Max stacks 4",
      "r3: Charged: Trigger chance 9%; Charged: Duration 9s; Charged: Max stacks 6",
      "r4: Charged: Trigger chance 12%; Charged: Duration 12s; Charged: Max stacks 8",
@@ -304,6 +309,7 @@
      "You and allies within 10 blocks have 1 stacks of the School Affinity matching the school of your last spell cast."
     ],
     "ranks": [
+     "r1: Stacks granted 1",
      "r2: Stacks granted 2",
      "r3: Stacks granted 3",
      "r4: Stacks granted 4",
@@ -335,6 +341,7 @@
      "While Hastened or Charged is active, spell projectiles have a 3% chance to Ricochet to 1 additional enemies within 10 blocks."
     ],
     "ranks": [
+     "r1: Trigger chance 3%; Ricochet targets 1",
      "r2: Trigger chance 6%; Ricochet targets 2",
      "r3: Trigger chance 9%; Ricochet targets 3",
      "r4: Trigger chance 12%; Ricochet targets 4",
@@ -366,10 +373,11 @@
      "Taking damage has a 5% chance to trigger level 1 Thunderstorm."
     ],
     "ranks": [
-     "r2: Thunderstorm: Trigger chance 10%; Thunderstorm: Spell level 1",
-     "r3: Thunderstorm: Trigger chance 15%; Thunderstorm: Spell level 2",
-     "r4: Thunderstorm: Trigger chance 20%; Thunderstorm: Spell level 3",
-     "r5: Thunderstorm: Trigger chance 25%; Thunderstorm: Spell level 4"
+     "r1: Thunderstorm: Trigger chance 5%; Thunderstorm: Spell level 1",
+     "r2: Thunderstorm: Trigger chance 10%; Thunderstorm: Spell level 2",
+     "r3: Thunderstorm: Trigger chance 15%; Thunderstorm: Spell level 3",
+     "r4: Thunderstorm: Trigger chance 20%; Thunderstorm: Spell level 4",
+     "r5: Thunderstorm: Trigger chance 25%; Thunderstorm: Spell level 5"
     ],
     "choices": [],
     "options": [],
@@ -398,6 +406,7 @@
      "▸ Cooldown: 1s"
     ],
     "ranks": [
+     "r1: Arcane Vulnerability: Trigger chance 2%; Arcane Vulnerability: Duration 2s",
      "r2: Arcane Vulnerability: Trigger chance 4%; Arcane Vulnerability: Duration 4s",
      "r3: Arcane Vulnerability: Trigger chance 6%; Arcane Vulnerability: Duration 6s",
      "r4: Arcane Vulnerability: Trigger chance 8%; Arcane Vulnerability: Duration 8s",
@@ -429,6 +438,7 @@
      "Spell projectiles have a 2% chance to become Turrets that fire copies at enemies within 5 blocks every 1.5s for up to 5s."
     ],
     "ranks": [
+     "r1: Trigger chance 2%; Range 5 blocks; Shot interval 1.5s",
      "r2: Trigger chance 4%; Range 10 blocks; Shot interval 1.25s",
      "r3: Trigger chance 6%; Range 15 blocks; Shot interval 1s",
      "r4: Trigger chance 8%; Range 20 blocks; Shot interval 0.75s",
@@ -462,6 +472,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Companion Max Health 20% of yours; Banner radius 4 blocks; Cooldown 60s",
      "r2: Companion Max Health 40% of yours; Banner radius 5 blocks; Cooldown 60s",
      "r3: Companion Max Health 60% of yours; Banner radius 6 blocks; Cooldown 60s",
      "r4: Companion Max Health 80% of yours; Banner radius 7 blocks; Cooldown 60s",
@@ -502,10 +513,11 @@
      "Killing an enemy has a 3% chance to trigger Summon Swords I."
     ],
     "ranks": [
-     "r2: Summon Swords: Trigger chance 6%; Summon Swords: Spell level 1",
-     "r3: Summon Swords: Trigger chance 9%; Summon Swords: Spell level 2",
-     "r4: Summon Swords: Trigger chance 12%; Summon Swords: Spell level 3",
-     "r5: Summon Swords: Trigger chance 15%; Summon Swords: Spell level 4"
+     "r1: Summon Swords: Trigger chance 3%; Summon Swords: Spell level 1",
+     "r2: Summon Swords: Trigger chance 6%; Summon Swords: Spell level 2",
+     "r3: Summon Swords: Trigger chance 9%; Summon Swords: Spell level 3",
+     "r4: Summon Swords: Trigger chance 12%; Summon Swords: Spell level 4",
+     "r5: Summon Swords: Trigger chance 15%; Summon Swords: Spell level 5"
     ],
     "choices": [],
     "options": [],
@@ -533,6 +545,7 @@
      "Your Beams have a 10% chance to bounce to 1 additional enemies, searching within 5 blocks of each enemy. Each bounce deals 50% less damage than the previous hit."
     ],
     "ranks": [
+     "r1: Trigger chance 10%; Additional enemies 1; Range 5 blocks; Damage reduction per bounce 50%",
      "r2: Trigger chance 20%; Additional enemies 2; Range 10 blocks; Damage reduction per bounce 45%",
      "r3: Trigger chance 30%; Additional enemies 3; Range 15 blocks; Damage reduction per bounce 40%",
      "r4: Trigger chance 40%; Additional enemies 4; Range 20 blocks; Damage reduction per bounce 35%",
@@ -702,6 +715,7 @@
      "Unlocks Bloodlust. Melee hits grant 1% of maximum Bloodlust. Thrown weapon hits grant 2%."
     ],
     "ranks": [
+     "r1: Bloodlust: Gain per melee hit 1% of maximum; Bloodlust: Gain per thrown weapon hit 2% of maximum",
      "r2: Bloodlust: Gain per melee hit 2% of maximum; Bloodlust: Gain per thrown weapon hit 4% of maximum",
      "r3: Bloodlust: Gain per melee hit 3% of maximum; Bloodlust: Gain per thrown weapon hit 6% of maximum",
      "r4: Bloodlust: Gain per melee hit 4% of maximum; Bloodlust: Gain per thrown weapon hit 8% of maximum",
@@ -721,6 +735,7 @@
      {
       "name": "Heimdall",
       "text": [
+       "r1: Armor per 10 points of Bloodlust 1% increased",
        "r2: Armor per 10 points of Bloodlust 2% increased",
        "r3: Armor per 10 points of Bloodlust 3% increased",
        "r4: Armor per 10 points of Bloodlust 4% increased",
@@ -730,6 +745,7 @@
      {
       "name": "Týr",
       "text": [
+       "r1: Damage per 20 points of Bloodlust 1% increased",
        "r2: Damage per 20 points of Bloodlust 2% increased",
        "r3: Damage per 20 points of Bloodlust 3% increased",
        "r4: Damage per 20 points of Bloodlust 4% increased",
@@ -763,6 +779,7 @@
      "▸ Combat Dash charges: +1"
     ],
     "ranks": [
+     "r1: Chosen Strike damage 10% increased",
      "r2: Chosen Strike damage 20% increased",
      "r3: Chosen Strike damage 30% increased",
      "r4: Chosen Strike damage 40% increased",
@@ -826,6 +843,7 @@
      "Combat Roll primes Smash for 10s. Press RMB with a combat weapon during that window to trigger Smash with 25% more knockback."
     ],
     "ranks": [
+     "r1: Smash knockback 25% more",
      "r2: Smash knockback 50% more",
      "r3: Smash knockback 75% more",
      "r4: Smash knockback 100% more",
@@ -889,6 +907,7 @@
      "Hits with Strikes grant 20% more Bloodlust."
     ],
     "ranks": [
+     "r1: Base Bloodlust gain bonus from Strikes 20% more",
      "r2: Base Bloodlust gain bonus from Strikes 40% more",
      "r3: Base Bloodlust gain bonus from Strikes 60% more",
      "r4: Base Bloodlust gain bonus from Strikes 80% more",
@@ -947,6 +966,7 @@
      "Each Throwing Axe attack swing has a 3% chance to trigger the chosen Strike instead."
     ],
     "ranks": [
+     "r1: Attack replacement chance 3%",
      "r2: Attack replacement chance 6%",
      "r3: Attack replacement chance 9%",
      "r4: Attack replacement chance 12%",
@@ -1000,6 +1020,7 @@
      "Hits with Strikes restore 3% of one Combat Dash charge."
     ],
     "ranks": [
+     "r1: Combat Dash charge restored per hit 3%",
      "r2: Combat Dash charge restored per hit 6%",
      "r3: Combat Dash charge restored per hit 9%",
      "r4: Combat Dash charge restored per hit 12%",
@@ -1031,6 +1052,7 @@
      "Above 50% of maximum Bloodlust, melee hits, thrown weapon hits and Strikes have a 10% chance to spend 5% of maximum Bloodlust and grant 1 stack of Lesser Haste for 5s, up to 5 stacks."
     ],
     "ranks": [
+     "r1: Bloodlust required above 50% of maximum; Base trigger chance 10%",
      "r2: Bloodlust required above 45% of maximum; Base trigger chance 20%",
      "r3: Bloodlust required above 40% of maximum; Base trigger chance 30%",
      "r4: Bloodlust required above 35% of maximum; Base trigger chance 40%",
@@ -1076,6 +1098,7 @@
      "Attacking an enemy in melee reach while looking at the enemy triggers the chosen Strike to Execute the enemy at or below 2% Health."
     ],
     "ranks": [
+     "r1: Execution threshold 2% Health",
      "r2: Execution threshold 4% Health",
      "r3: Execution threshold 6% Health",
      "r4: Execution threshold 8% Health",
@@ -1134,6 +1157,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Increased Impale damage per 4 points of Bloodlust 1%; Cooldown 60s",
      "r2: Increased Impale damage per 4 points of Bloodlust 2%; Cooldown 55s",
      "r3: Increased Impale damage per 4 points of Bloodlust 3%; Cooldown 50s",
      "r4: Increased Impale damage per 4 points of Bloodlust 4%; Cooldown 45s",
@@ -1198,6 +1222,7 @@
      "▸ Cooldown: 25s"
     ],
     "ranks": [
+     "r1: Ground Slam: Weapon damage 100%; Ground Slam: Radius 2 blocks; Ground Slam: Cooldown 25s",
      "r2: Ground Slam: Weapon damage 150%; Ground Slam: Radius 4 blocks; Ground Slam: Cooldown 20s",
      "r3: Ground Slam: Weapon damage 200%; Ground Slam: Radius 6 blocks; Ground Slam: Cooldown 15s",
      "r4: Ground Slam: Weapon damage 250%; Ground Slam: Radius 8 blocks; Ground Slam: Cooldown 10s",
@@ -1243,6 +1268,7 @@
      "Activate to spend 50% of maximum Bloodlust and gain Elemental Conduit for 5s."
     ],
     "ranks": [
+     "r1: Elemental Conduit duration 5s",
      "r2: Elemental Conduit duration 10s",
      "r3: Elemental Conduit duration 15s",
      "r4: Elemental Conduit duration 20s",
@@ -1274,10 +1300,11 @@
      "Above 50% of maximum Bloodlust, ranged hits have a 10% chance to trigger level 1 Sunbeam at the enemy."
     ],
     "ranks": [
-     "r2: Sunbeam: Trigger chance 20%; Sunbeam: Level 1",
-     "r3: Sunbeam: Trigger chance 30%; Sunbeam: Level 2",
-     "r4: Sunbeam: Trigger chance 40%; Sunbeam: Level 3",
-     "r5: Sunbeam: Trigger chance 50%; Sunbeam: Level 4"
+     "r1: Sunbeam: Trigger chance 10%; Sunbeam: Level 1",
+     "r2: Sunbeam: Trigger chance 20%; Sunbeam: Level 2",
+     "r3: Sunbeam: Trigger chance 30%; Sunbeam: Level 3",
+     "r4: Sunbeam: Trigger chance 40%; Sunbeam: Level 4",
+     "r5: Sunbeam: Trigger chance 50%; Sunbeam: Level 5"
     ],
     "choices": [
      {
@@ -1319,6 +1346,7 @@
      "Above 50% of maximum Bloodlust, kills have a 3% chance to trigger the chosen storm while neither Solar Storm nor Thunderstorm is active."
     ],
     "ranks": [
+     "r1: Storm trigger chance 3%",
      "r2: Storm trigger chance 6%",
      "r3: Storm trigger chance 9%",
      "r4: Storm trigger chance 12%",
@@ -1338,19 +1366,21 @@
      {
       "name": "Surtr",
       "text": [
-       "r2: Solar Storm level 1",
-       "r3: Solar Storm level 2",
-       "r4: Solar Storm level 3",
-       "r5: Solar Storm level 4"
+       "r1: Solar Storm level 1",
+       "r2: Solar Storm level 2",
+       "r3: Solar Storm level 3",
+       "r4: Solar Storm level 4",
+       "r5: Solar Storm level 5"
       ]
      },
      {
       "name": "Thor",
       "text": [
-       "r2: Thunderstorm level 1",
-       "r3: Thunderstorm level 2",
-       "r4: Thunderstorm level 3",
-       "r5: Thunderstorm level 4"
+       "r1: Thunderstorm level 1",
+       "r2: Thunderstorm level 2",
+       "r3: Thunderstorm level 3",
+       "r4: Thunderstorm level 4",
+       "r5: Thunderstorm level 5"
       ]
      }
     ],
@@ -1378,6 +1408,7 @@
      "Kills have a 3% chance per 100 points of Bloodlust to trigger the chosen pillar at the defeated enemy."
     ],
     "ranks": [
+     "r1: Pillar trigger chance per 100 points of Bloodlust 3%",
      "r2: Pillar trigger chance per 100 points of Bloodlust 6%",
      "r3: Pillar trigger chance per 100 points of Bloodlust 9%",
      "r4: Pillar trigger chance per 100 points of Bloodlust 12%",
@@ -1405,19 +1436,21 @@
      {
       "name": "Thor",
       "text": [
-       "r2: Lightning Pillar level 1",
-       "r3: Lightning Pillar level 2",
-       "r4: Lightning Pillar level 3",
-       "r5: Lightning Pillar level 4"
+       "r1: Lightning Pillar level 1",
+       "r2: Lightning Pillar level 2",
+       "r3: Lightning Pillar level 3",
+       "r4: Lightning Pillar level 4",
+       "r5: Lightning Pillar level 5"
       ]
      },
      {
       "name": "Surtr",
       "text": [
-       "r2: Fire Pillar level 1",
-       "r3: Fire Pillar level 2",
-       "r4: Fire Pillar level 3",
-       "r5: Fire Pillar level 4"
+       "r1: Fire Pillar level 1",
+       "r2: Fire Pillar level 2",
+       "r3: Fire Pillar level 3",
+       "r4: Fire Pillar level 4",
+       "r5: Fire Pillar level 5"
       ]
      }
     ],
@@ -1593,6 +1626,7 @@
      "Melee hits have a 5% chance to add 1 level of Laceration for 2s."
     ],
     "ranks": [
+     "r1: Laceration: Trigger chance 5%; Laceration: Duration 2s",
      "r2: Laceration: Trigger chance 10%; Laceration: Duration 3s",
      "r3: Laceration: Trigger chance 15%; Laceration: Duration 4s",
      "r4: Laceration: Trigger chance 20%; Laceration: Duration 5s",
@@ -1630,6 +1664,7 @@
      "Basic War Sickle hits apply Bleeding for 4s to enemies that already have Laceration but lack Bleeding."
     ],
     "ranks": [
+     "r1: Harvest critical hit chance 5%",
      "r2: Harvest critical hit chance 10%",
      "r3: Harvest critical hit chance 15%",
      "r4: Harvest critical hit chance 20%",
@@ -1662,6 +1697,7 @@
      "Gain up to 2 levels this way."
     ],
     "ranks": [
+     "r1: Lesser Haste: Chance 3%; Lesser Haste: Duration 3s; Lesser Haste: Maximum level 2",
      "r2: Lesser Haste: Chance 6%; Lesser Haste: Duration 6s; Lesser Haste: Maximum level 3",
      "r3: Lesser Haste: Chance 9%; Lesser Haste: Duration 9s; Lesser Haste: Maximum level 4",
      "r4: Lesser Haste: Chance 12%; Lesser Haste: Duration 12s; Lesser Haste: Maximum level 5",
@@ -1701,6 +1737,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Crow burst: Radius 2 blocks; Crow burst: Laceration duration 2s; Crow burst: Cooldown 60s",
      "r2: Crow burst: Radius 4 blocks; Crow burst: Laceration duration 3s; Crow burst: Cooldown 60s",
      "r3: Crow burst: Radius 6 blocks; Crow burst: Laceration duration 4s; Crow burst: Cooldown 60s",
      "r4: Crow burst: Radius 8 blocks; Crow burst: Laceration duration 5s; Crow burst: Cooldown 60s",
@@ -1732,6 +1769,7 @@
      "Harvest hits copy the target's Bleeding level and remaining duration to up to 2 other enemies within 3 blocks."
     ],
     "ranks": [
+     "r1: Bleeding spread: Maximum targets 2; Bleeding spread: Radius 3 blocks",
      "r2: Bleeding spread: Maximum targets 3; Bleeding spread: Radius 6 blocks",
      "r3: Bleeding spread: Maximum targets 4; Bleeding spread: Radius 9 blocks",
      "r4: Bleeding spread: Maximum targets 5; Bleeding spread: Radius 12 blocks",
@@ -1766,6 +1804,7 @@
      "Blood Needles deal 25% of held weapon damage."
     ],
     "ranks": [
+     "r1: Blood Needles damage 25% of held weapon damage",
      "r2: Blood Needles damage 50% of held weapon damage",
      "r3: Blood Needles damage 75% of held weapon damage",
      "r4: Blood Needles damage 100% of held weapon damage",
@@ -1797,6 +1836,7 @@
      "Swinging a War Sickle has a 3% chance to trigger Cleave."
     ],
     "ranks": [
+     "r1: Cleave chance 3%",
      "r2: Cleave chance 6%",
      "r3: Cleave chance 9%",
      "r4: Cleave chance 12%",
@@ -1828,6 +1868,7 @@
      "Melee hits against enemies with Bleeding have a 1% chance to apply Condemned for 3s."
     ],
     "ranks": [
+     "r1: Condemned: Trigger chance 1%; Condemned: Duration 3s",
      "r2: Condemned: Trigger chance 2%; Condemned: Duration 6s",
      "r3: Condemned: Trigger chance 3%; Condemned: Duration 9s",
      "r4: Condemned: Trigger chance 4%; Condemned: Duration 12s",
@@ -1863,6 +1904,7 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
+     "r1: Uses 1; Boss damage 1% of the target's Max Health; Cooldown 120s",
      "r2: Uses 2; Boss damage 2% of the target's Max Health; Cooldown 105s",
      "r3: Uses 3; Boss damage 3% of the target's Max Health; Cooldown 90s",
      "r4: Uses 4; Boss damage 4% of the target's Max Health; Cooldown 75s",
@@ -1894,6 +1936,7 @@
      "Blood spell kills have a 15% chance to reduce Reap's cooldown by 1s."
     ],
     "ranks": [
+     "r1: Reap cooldown reduction: Chance 15%; Reap cooldown reduction: Time removed 1s",
      "r2: Reap cooldown reduction: Chance 30%; Reap cooldown reduction: Time removed 1.5s",
      "r3: Reap cooldown reduction: Chance 45%; Reap cooldown reduction: Time removed 2s",
      "r4: Reap cooldown reduction: Chance 60%; Reap cooldown reduction: Time removed 2.5s",
@@ -1926,6 +1969,7 @@
      "A primed swing triggers Blood Despair."
     ],
     "ranks": [
+     "r1: Chance to prime 5%; Prime duration 5s",
      "r2: Chance to prime 10%; Prime duration 7.5s",
      "r3: Chance to prime 15%; Prime duration 10s",
      "r4: Chance to prime 20%; Prime duration 12.5s",
@@ -1965,10 +2009,11 @@
      "▸ Cooldown: 180s"
     ],
     "ranks": [
-     "r2: Active duration 20s; Blood Slash level 1; Condemned: Level II; Condemned: Duration 10s; Condemned: Cooldown 180s",
-     "r3: Active duration 30s; Blood Slash level 2; Condemned: Level III; Condemned: Duration 15s; Condemned: Cooldown 180s",
-     "r4: Active duration 40s; Blood Slash level 3; Condemned: Level IV; Condemned: Duration 20s; Condemned: Cooldown 180s",
-     "r5: Active duration 50s; Blood Slash level 4; Condemned: Level V; Condemned: Duration 25s; Condemned: Cooldown 180s"
+     "r1: Active duration 10s; Blood Slash level 1; Condemned: Duration 5s; Condemned: Cooldown 180s; Condemned: Level I",
+     "r2: Active duration 20s; Blood Slash level 2; Condemned: Level II; Condemned: Duration 10s; Condemned: Cooldown 180s",
+     "r3: Active duration 30s; Blood Slash level 3; Condemned: Level III; Condemned: Duration 15s; Condemned: Cooldown 180s",
+     "r4: Active duration 40s; Blood Slash level 4; Condemned: Level IV; Condemned: Duration 20s; Condemned: Cooldown 180s",
+     "r5: Active duration 50s; Blood Slash level 5; Condemned: Level V; Condemned: Duration 25s; Condemned: Cooldown 180s"
     ],
     "choices": [],
     "options": [],
@@ -1996,6 +2041,7 @@
      "An Execution has a 10% chance to trigger Blood Latch on the nearest enemy within 64 blocks of the victim that you can see and reach with the spell."
     ],
     "ranks": [
+     "r1: Blood Latch chance 10%",
      "r2: Blood Latch chance 20%",
      "r3: Blood Latch chance 30%",
      "r4: Blood Latch chance 40%",
@@ -2028,6 +2074,7 @@
      "Each mob has a 15% chance to be executed, for up to 1 additional kill."
     ],
     "ranks": [
+     "r1: Execution chain: Radius per victim 3 blocks; Execution chain: Chance 15%; Execution chain: Maximum additional kills 1",
      "r2: Execution chain: Radius per victim 6 blocks; Execution chain: Chance 30%; Execution chain: Maximum additional kills 2",
      "r3: Execution chain: Radius per victim 9 blocks; Execution chain: Chance 45%; Execution chain: Maximum additional kills 3",
      "r4: Execution chain: Radius per victim 12 blocks; Execution chain: Chance 60%; Execution chain: Maximum additional kills 4",
@@ -2206,6 +2253,7 @@
      "Taking damage has a 5% chance to cast Soul Burst I."
     ],
     "ranks": [
+     "r1: Soul Burst level I",
      "r2: Soul Burst level II",
      "r3: Soul Burst level III",
      "r4: Soul Burst level IV",
@@ -2237,6 +2285,7 @@
      "Strike hits have a 3% chance to summon a Dark Servant."
     ],
     "ranks": [
+     "r1: Summon chance 3%",
      "r2: Summon chance 6%",
      "r3: Summon chance 9%",
      "r4: Summon chance 12%",
@@ -2277,6 +2326,7 @@
      "Your kills against enemies afflicted with a Curse have a 3% chance to summon a random Dark Servant."
     ],
     "ranks": [
+     "r1: Summon chance 3%",
      "r2: Summon chance 6%",
      "r3: Summon chance 9%",
      "r4: Summon chance 12%",
@@ -2322,6 +2372,7 @@
      "Killing a Cursed enemy has a 5% chance to trigger Conjure Spirit Tomes while you have no active Tomes."
     ],
     "ranks": [
+     "r1: Tome chance 5%",
      "r2: Tome chance 10%",
      "r3: Tome chance 15%",
      "r4: Tome chance 20%",
@@ -2353,6 +2404,7 @@
      "Scythe hits have a 2% chance to trigger Swift Strikes."
     ],
     "ranks": [
+     "r1: Trigger chance 2%",
      "r2: Trigger chance 4%",
      "r3: Trigger chance 6%",
      "r4: Trigger chance 8%",
@@ -2384,6 +2436,7 @@
      "Final Scythe swings have a 20% chance to cast Spirit Strike."
     ],
     "ranks": [
+     "r1: Spirit Strike chance 20%",
      "r2: Spirit Strike chance 40%",
      "r3: Spirit Strike chance 60%",
      "r4: Spirit Strike chance 80%",
@@ -2415,6 +2468,7 @@
      "Casting a Spirit spell has a 1% chance to summon a Dark Servant."
     ],
     "ranks": [
+     "r1: Summon chance 1%",
      "r2: Summon chance 2%",
      "r3: Summon chance 3%",
      "r4: Summon chance 4%",
@@ -2455,6 +2509,7 @@
      "Your Dark Servant attack hits have a 3% chance to apply a random Curse for 10s."
     ],
     "ranks": [
+     "r1: Curse chance 3%",
      "r2: Curse chance 6%",
      "r3: Curse chance 9%",
      "r4: Curse chance 12%",
@@ -2513,6 +2568,7 @@
      "▸ Cooldown: 40s"
     ],
     "ranks": [
+     "r1: Recall radius 10 blocks; Healing 5% of Max Health; Cooldown 40s",
      "r2: Recall radius 15 blocks; Healing 10% of Max Health; Cooldown 35s",
      "r3: Recall radius 20 blocks; Healing 15% of Max Health; Cooldown 30s",
      "r4: Recall radius 25 blocks; Healing 20% of Max Health; Cooldown 25s",
@@ -2553,6 +2609,7 @@
      "Each Dark Servant within 5 blocks grants nearby Dark Servant summons a stack of Fortitude, up to 2 stacks."
     ],
     "ranks": [
+     "r1: Dark Servant radius 5 blocks; Fortitude stack cap 2",
      "r2: Dark Servant radius 10 blocks; Fortitude stack cap 4",
      "r3: Dark Servant radius 15 blocks; Fortitude stack cap 6",
      "r4: Dark Servant radius 20 blocks; Fortitude stack cap 8",
@@ -2593,6 +2650,7 @@
      "When a Dark Servant dies, it has a 10% chance to trigger Spirit Sunbeam at its death location."
     ],
     "ranks": [
+     "r1: Sunbeam chance 10%",
      "r2: Sunbeam chance 20%",
      "r3: Sunbeam chance 30%",
      "r4: Sunbeam chance 40%",
@@ -2634,6 +2692,7 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
+     "r1: Pull radius 3 blocks; Cooldown 120s; Soulfall Judgment level I",
      "r2: Pull radius 6 blocks; Soulfall Judgment level II; Cooldown 120s",
      "r3: Pull radius 9 blocks; Soulfall Judgment level III; Cooldown 120s",
      "r4: Pull radius 12 blocks; Soulfall Judgment level IV; Cooldown 120s",
@@ -2665,6 +2724,7 @@
      "Using Cleave has a 10% chance to trigger Spirit Despair."
     ],
     "ranks": [
+     "r1: Trigger chance 10%",
      "r2: Trigger chance 20%",
      "r3: Trigger chance 30%",
      "r4: Trigger chance 40%",
@@ -2824,10 +2884,11 @@
      "▸ Cooldown: 6s"
     ],
     "ranks": [
-     "r2: Heat Surge level 1; Cooldown 5.25s",
-     "r3: Heat Surge level 2; Cooldown 4.5s",
-     "r4: Heat Surge level 3; Cooldown 3.75s",
-     "r5: Heat Surge level 4; Cooldown 3s"
+     "r1: Heat Surge level 1; Cooldown 6s",
+     "r2: Heat Surge level 2; Cooldown 5.25s",
+     "r3: Heat Surge level 3; Cooldown 4.5s",
+     "r4: Heat Surge level 4; Cooldown 3.75s",
+     "r5: Heat Surge level 5; Cooldown 3s"
     ],
     "choices": [],
     "options": [],
@@ -2860,6 +2921,7 @@
      "Applying Smoldering to an enemy without it has a 5% chance to add 1 Rend stack for 6s, up to 5 stacks."
     ],
     "ranks": [
+     "r1: Rend chance 5%",
      "r2: Rend chance 10%",
      "r3: Rend chance 15%",
      "r4: Rend chance 20%",
@@ -2892,10 +2954,11 @@
      "Triggers Firebolt 1 every 2.5s at enemies within 12 blocks."
     ],
     "ranks": [
-     "r2: Fire Orbiter: Creation chance 6%; Fire Orbiter: Duration 15s; Fire Orbiter: Firing interval 2.25s; Fire Orbiter: Firebolt level 1",
-     "r3: Fire Orbiter: Creation chance 9%; Fire Orbiter: Duration 20s; Fire Orbiter: Firing interval 2s; Fire Orbiter: Maximum active 2; Fire Orbiter: Firebolt level 2",
-     "r4: Fire Orbiter: Creation chance 12%; Fire Orbiter: Duration 25s; Fire Orbiter: Firing interval 1.75s; Fire Orbiter: Firebolt level 3",
-     "r5: Fire Orbiter: Creation chance 15%; Fire Orbiter: Duration 30s; Fire Orbiter: Firing interval 1.5s; Fire Orbiter: Maximum active 3; Fire Orbiter: Firebolt level 4"
+     "r1: Fire Orbiter: Creation chance 3%; Fire Orbiter: Duration 10s; Fire Orbiter: Firing interval 2.5s; Fire Orbiter: Firebolt level 1; Fire Orbiter: Maximum active 1",
+     "r2: Fire Orbiter: Creation chance 6%; Fire Orbiter: Duration 15s; Fire Orbiter: Firing interval 2.25s; Fire Orbiter: Firebolt level 2",
+     "r3: Fire Orbiter: Creation chance 9%; Fire Orbiter: Duration 20s; Fire Orbiter: Firing interval 2s; Fire Orbiter: Maximum active 2; Fire Orbiter: Firebolt level 3",
+     "r4: Fire Orbiter: Creation chance 12%; Fire Orbiter: Duration 25s; Fire Orbiter: Firing interval 1.75s; Fire Orbiter: Firebolt level 4",
+     "r5: Fire Orbiter: Creation chance 15%; Fire Orbiter: Duration 30s; Fire Orbiter: Firing interval 1.5s; Fire Orbiter: Maximum active 3; Fire Orbiter: Firebolt level 5"
     ],
     "choices": [],
     "options": [],
@@ -2923,6 +2986,7 @@
      "Katar hits have a 10% chance to add an Immolation stack for 3s."
     ],
     "ranks": [
+     "r1: Immolation duration 3s",
      "r2: Immolation duration 6s",
      "r3: Immolation duration 9s",
      "r4: Immolation duration 12s",
@@ -2960,10 +3024,11 @@
      "▸ Cooldown: 6s"
     ],
     "ranks": [
-     "r2: Flaming Strike level 1; Cooldown 5s",
-     "r3: Flaming Strike level 2; Cooldown 4s",
-     "r4: Flaming Strike level 3; Cooldown 3s",
-     "r5: Flaming Strike level 4; Cooldown 2s"
+     "r1: Flaming Strike level 1; Cooldown 6s",
+     "r2: Flaming Strike level 2; Cooldown 5s",
+     "r3: Flaming Strike level 3; Cooldown 4s",
+     "r4: Flaming Strike level 4; Cooldown 3s",
+     "r5: Flaming Strike level 5; Cooldown 2s"
     ],
     "choices": [],
     "options": [],
@@ -2991,10 +3056,11 @@
      "Katar critical hits have a 10% chance to prime the next Katar hit within 5s to trigger Raise Hell 1. Combat Roll also primes your next Katar hit within 5s to roll that chance."
     ],
     "ranks": [
-     "r2: Raise Hell: Priming chance 20%; Raise Hell: Prime duration 7.5s; Raise Hell: Level 1; Raise Hell: After-roll window 7.5s",
-     "r3: Raise Hell: Priming chance 30%; Raise Hell: Prime duration 10s; Raise Hell: Level 2; Raise Hell: After-roll window 10s",
-     "r4: Raise Hell: Priming chance 40%; Raise Hell: Prime duration 12.5s; Raise Hell: Level 3; Raise Hell: After-roll window 12.5s",
-     "r5: Raise Hell: Priming chance 50%; Raise Hell: Prime duration 15s; Raise Hell: Level 4; Raise Hell: After-roll window 15s"
+     "r1: Raise Hell: Priming chance 10%; Raise Hell: Prime duration 5s; Raise Hell: Level 1; Raise Hell: After-roll window 5s",
+     "r2: Raise Hell: Priming chance 20%; Raise Hell: Prime duration 7.5s; Raise Hell: Level 2; Raise Hell: After-roll window 7.5s",
+     "r3: Raise Hell: Priming chance 30%; Raise Hell: Prime duration 10s; Raise Hell: Level 3; Raise Hell: After-roll window 10s",
+     "r4: Raise Hell: Priming chance 40%; Raise Hell: Prime duration 12.5s; Raise Hell: Level 4; Raise Hell: After-roll window 12.5s",
+     "r5: Raise Hell: Priming chance 50%; Raise Hell: Prime duration 15s; Raise Hell: Level 5; Raise Hell: After-roll window 15s"
     ],
     "choices": [],
     "options": [],
@@ -3022,10 +3088,11 @@
      "An expiring Fire Orbiter triggers Sunbeam 2 at the nearest enemy within 12 blocks."
     ],
     "ranks": [
-     "r2: Sunbeam level 2",
-     "r3: Sunbeam level 4",
-     "r4: Sunbeam level 6",
-     "r5: Sunbeam level 8"
+     "r1: Sunbeam level 2",
+     "r2: Sunbeam level 4",
+     "r3: Sunbeam level 6",
+     "r4: Sunbeam level 8",
+     "r5: Sunbeam level 10"
     ],
     "choices": [],
     "options": [],
@@ -3048,6 +3115,7 @@
      "On kill, Smoldering has a 10% chance to spread to up to 5 enemies within 5 blocks, retaining 100% of its remaining duration."
     ],
     "ranks": [
+     "r1: Smoldering: Spread chance 10%; Smoldering: Radius 5 blocks; Smoldering: Maximum targets 5",
      "r2: Smoldering: Spread chance 20%; Smoldering: Radius 10 blocks; Smoldering: Maximum targets 10",
      "r3: Smoldering: Spread chance 30%; Smoldering: Radius 15 blocks; Smoldering: Maximum targets 15",
      "r4: Smoldering: Spread chance 40%; Smoldering: Radius 20 blocks; Smoldering: Maximum targets 20",
@@ -3079,6 +3147,7 @@
      "Killing an enemy with Smoldering has a 5% chance to grant Invisibility and 1 Lesser Speed stack for 3s."
     ],
     "ranks": [
+     "r1: Trigger chance 5%; Invisibility and Lesser Speed duration 3s",
      "r2: Trigger chance 10%; Invisibility and Lesser Speed duration 6s",
      "r3: Trigger chance 15%; Invisibility and Lesser Speed duration 9s",
      "r4: Trigger chance 20%; Invisibility and Lesser Speed duration 12s",
@@ -3111,6 +3180,7 @@
      "▸ Cooldown: 90s"
     ],
     "ranks": [
+     "r1: Sunbeam: Maximum targets 5; Sunbeam: Weapon damage 50%; Sunbeam: Radius 2 blocks; Pyromaniac: Duration 5s; Pyromaniac: Range 10 blocks; Pyromaniac: Cooldown 90s; Pyromaniac: Level I",
      "r2: Sunbeam: Maximum targets 10; Sunbeam: Weapon damage 100%; Sunbeam: Radius 3 blocks; Pyromaniac: Level II; Pyromaniac: Duration 10s; Pyromaniac: Range 15 blocks; Pyromaniac: Cooldown 75s",
      "r3: Sunbeam: Maximum targets 15; Sunbeam: Weapon damage 150%; Sunbeam: Radius 4 blocks; Pyromaniac: Level III; Pyromaniac: Duration 15s; Pyromaniac: Range 20 blocks; Pyromaniac: Cooldown 60s",
      "r4: Sunbeam: Maximum targets 20; Sunbeam: Weapon damage 200%; Sunbeam: Radius 5 blocks; Pyromaniac: Level IV; Pyromaniac: Duration 20s; Pyromaniac: Range 25 blocks; Pyromaniac: Cooldown 45s",
@@ -3143,10 +3213,11 @@
      "▸ Cooldown: 5s"
     ],
     "ranks": [
-     "r2: Heat Surge: Trigger chance 10%; Heat Surge: Level 1; Heat Surge: Cooldown 4.25s",
-     "r3: Heat Surge: Trigger chance 15%; Heat Surge: Level 2; Heat Surge: Cooldown 3.5s",
-     "r4: Heat Surge: Trigger chance 20%; Heat Surge: Level 3; Heat Surge: Cooldown 2.75s",
-     "r5: Heat Surge: Trigger chance 25%; Heat Surge: Level 4; Heat Surge: Cooldown 2s"
+     "r1: Heat Surge: Trigger chance 5%; Heat Surge: Level 1; Heat Surge: Cooldown 5s",
+     "r2: Heat Surge: Trigger chance 10%; Heat Surge: Level 2; Heat Surge: Cooldown 4.25s",
+     "r3: Heat Surge: Trigger chance 15%; Heat Surge: Level 3; Heat Surge: Cooldown 3.5s",
+     "r4: Heat Surge: Trigger chance 20%; Heat Surge: Level 4; Heat Surge: Cooldown 2.75s",
+     "r5: Heat Surge: Trigger chance 25%; Heat Surge: Level 5; Heat Surge: Cooldown 2s"
     ],
     "choices": [],
     "options": [],
@@ -3174,6 +3245,7 @@
      "Ember Fire Slash hits have a 3% chance to grant Invisibility for 2s."
     ],
     "ranks": [
+     "r1: Invisibility duration 2s",
      "r2: Invisibility duration 4s",
      "r3: Invisibility duration 6s",
      "r4: Invisibility duration 8s",
@@ -3205,10 +3277,11 @@
      "While invisible, Katar swings have a 10% chance to trigger Fire Spit 1."
     ],
     "ranks": [
-     "r2: Fire Spit: Trigger chance 20%; Fire Spit: Level 1",
-     "r3: Fire Spit: Trigger chance 30%; Fire Spit: Level 2",
-     "r4: Fire Spit: Trigger chance 40%; Fire Spit: Level 3",
-     "r5: Fire Spit: Trigger chance 50%; Fire Spit: Level 4"
+     "r1: Fire Spit: Trigger chance 10%; Fire Spit: Level 1",
+     "r2: Fire Spit: Trigger chance 20%; Fire Spit: Level 2",
+     "r3: Fire Spit: Trigger chance 30%; Fire Spit: Level 3",
+     "r4: Fire Spit: Trigger chance 40%; Fire Spit: Level 4",
+     "r5: Fire Spit: Trigger chance 50%; Fire Spit: Level 5"
     ],
     "choices": [],
     "options": [],
@@ -3237,10 +3310,11 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
-     "r2: Firebolt: Level 1; Firebolt: Projectiles 4; Firebolt: Duration 20s; Firebolt: Cooldown 105s",
-     "r3: Firebolt: Level 2; Firebolt: Projectiles 5; Firebolt: Duration 30s; Firebolt: Cooldown 90s",
-     "r4: Firebolt: Level 3; Firebolt: Projectiles 6; Firebolt: Duration 40s; Firebolt: Cooldown 75s",
-     "r5: Firebolt: Level 4; Firebolt: Projectiles 7; Firebolt: Duration 50s; Firebolt: Cooldown 60s"
+     "r1: Firebolt: Level 1; Firebolt: Projectiles 3; Firebolt: Duration 10s; Firebolt: Cooldown 120s",
+     "r2: Firebolt: Level 2; Firebolt: Projectiles 4; Firebolt: Duration 20s; Firebolt: Cooldown 105s",
+     "r3: Firebolt: Level 3; Firebolt: Projectiles 5; Firebolt: Duration 30s; Firebolt: Cooldown 90s",
+     "r4: Firebolt: Level 4; Firebolt: Projectiles 6; Firebolt: Duration 40s; Firebolt: Cooldown 75s",
+     "r5: Firebolt: Level 5; Firebolt: Projectiles 7; Firebolt: Duration 50s; Firebolt: Cooldown 60s"
     ],
     "choices": [],
     "options": [],
@@ -3398,6 +3472,7 @@
      "Melee hits have a 10% chance to link the enemy to the nearest eligible enemy within 5 blocks with a Divine Chain for 10s."
     ],
     "ranks": [
+     "r1: Divine Chain: Trigger chance 10%; Divine Chain: Link range 5 blocks",
      "r2: Divine Chain: Trigger chance 20%; Divine Chain: Link range 10 blocks",
      "r3: Divine Chain: Trigger chance 30%; Divine Chain: Link range 15 blocks",
      "r4: Divine Chain: Trigger chance 40%; Divine Chain: Link range 20 blocks",
@@ -3429,6 +3504,7 @@
      "While you stand inside an allied Holy Arcane Font, your melee hits heal you for 1% of damage dealt. Allies in the same Font heal for 20% of that amount."
     ],
     "ranks": [
+     "r1: Self healing 1% of melee damage; Ally healing 20% of calculated self healing",
      "r2: Self healing 2% of melee damage; Ally healing 40% of calculated self healing",
      "r3: Self healing 3% of melee damage; Ally healing 60% of calculated self healing",
      "r4: Self healing 4% of melee damage; Ally healing 80% of calculated self healing",
@@ -3461,6 +3537,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Trigger chance 10%; Healing 2% of Max Health; Range 15 blocks; Cooldown 3s",
      "r2: Trigger chance 20%; Healing 4% of Max Health; Range 20 blocks; Cooldown 2.5s",
      "r3: Trigger chance 30%; Healing 6% of Max Health; Range 25 blocks; Cooldown 2s",
      "r4: Trigger chance 40%; Healing 8% of Max Health; Range 30 blocks; Cooldown 1.5s",
@@ -3497,6 +3574,7 @@
      "You and allies within 15 blocks gain Luck level 1."
     ],
     "ranks": [
+     "r1: Luck level 1",
      "r2: Luck level 2",
      "r3: Luck level 3",
      "r4: Luck level 4",
@@ -3538,6 +3616,7 @@
      "Look down and swing while airborne to descend. On landing, deal 85% weapon damage to enemies within 5 blocks and trigger Holy Wave level 1."
     ],
     "ranks": [
+     "r1: Landing damage 85% weapon damage; Holy Wave level 1",
      "r2: Landing damage 95% weapon damage; Holy Wave level 2",
      "r3: Landing damage 105% weapon damage; Holy Wave level 3",
      "r4: Landing damage 115% weapon damage; Holy Wave level 4",
@@ -3569,10 +3648,11 @@
      "Activate to toggle Angel Wings level 1 and Weakness level 5."
     ],
     "ranks": [
-     "r2: Weakness falls to level 4.",
-     "r3: Weakness falls to level 3.",
-     "r4: Weakness falls to level 2.",
-     "r5: Seraphim no longer applies Weakness."
+     "r1: Weakness level 5",
+     "r2: Weakness level 4",
+     "r3: Weakness level 3",
+     "r4: Weakness level 2",
+     "r5: Weakness level 0; Seraphim no longer applies Weakness."
     ],
     "choices": [],
     "options": [],
@@ -3601,6 +3681,7 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
+     "r1: Cooldown 120s; Holy Sunbeam level I",
      "r2: Holy Sunbeam level II; Cooldown 120s",
      "r3: Holy Sunbeam level III; Cooldown 120s",
      "r4: Holy Sunbeam level IV; Cooldown 120s",
@@ -3634,6 +3715,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Companion Max Health 20% of yours; Holy Battle Banner radius 4 blocks; Cooldown 60s",
      "r2: Companion Max Health 40% of yours; Holy Battle Banner radius 5 blocks; Cooldown 60s",
      "r3: Companion Max Health 60% of yours; Holy Battle Banner radius 6 blocks; Cooldown 60s",
      "r4: Companion Max Health 80% of yours; Holy Battle Banner radius 7 blocks; Cooldown 60s",
@@ -3665,6 +3747,7 @@
      "Gain one level of Strong Armor per 10 enemies within 5 blocks, up to level 5."
     ],
     "ranks": [
+     "r1: Strong Armor: Enemies per level 10; Strong Armor: Range 5 blocks",
      "r2: Strong Armor: Enemies per level 8; Strong Armor: Range 6.25 blocks",
      "r3: Strong Armor: Enemies per level 6; Strong Armor: Range 7.5 blocks",
      "r4: Strong Armor: Enemies per level 4; Strong Armor: Range 8.75 blocks",
@@ -3696,6 +3779,7 @@
      "At or below 5% of Max Health, grant you and allies within 4 blocks Regeneration level 1 for 5s every 3s."
     ],
     "ranks": [
+     "r1: Health threshold 5% of maximum; Range 4 blocks; Regeneration level 1",
      "r2: Health threshold 10% of maximum; Range 8 blocks; Regeneration level 2",
      "r3: Health threshold 15% of maximum; Range 12 blocks; Regeneration level 3",
      "r4: Health threshold 20% of maximum; Range 16 blocks; Regeneration level 4",
@@ -3727,6 +3811,7 @@
      "Take 5% less damage inside an allied Holy Arcane Font."
     ],
     "ranks": [
+     "r1: Less damage taken 5%",
      "r2: Less damage taken 10%",
      "r3: Less damage taken 15%",
      "r4: Less damage taken 20%",
@@ -3759,6 +3844,7 @@
      "Gain Aegis level 1 while a Rune created by this skill remains. Keep up to 1 Runes."
     ],
     "ranks": [
+     "r1: Holy Rune: Kill chance 5%; Holy Rune: Duration 12s; Holy Rune: Aegis level 1",
      "r2: Holy Rune: Kill chance 10%; Holy Rune: Duration 24s; Holy Rune: Aegis level 2",
      "r3: Holy Rune: Kill chance 15%; Holy Rune: Duration 36s; Holy Rune: Aegis level 3",
      "r4: Holy Rune: Kill chance 20%; Holy Rune: Duration 48s; Holy Rune: Aegis level 4",
@@ -3795,6 +3881,7 @@
      "Melee kills have a 5% chance to add 1 Touch of Divinity stack and 3s to its duration, up to 5 stacks and 60s."
     ],
     "ranks": [
+     "r1: Trigger chance 5%; Touch of Divinity duration added 3s",
      "r2: Trigger chance 10%; Touch of Divinity duration added 6s",
      "r3: Trigger chance 15%; Touch of Divinity duration added 9s",
      "r4: Trigger chance 20%; Touch of Divinity duration added 12s",
@@ -3827,6 +3914,7 @@
      "When the first recipient reaches full Health, the beam retargets the injured ally with the lowest Health percentage in the same Holy Arcane Font."
     ],
     "ranks": [
+     "r1: Holy Pillar healing beams: Bounce range 3 blocks; Holy Pillar healing beams: Maximum recipients 3; Holy Pillar healing beams: Less healing per bounce 50%",
      "r2: Holy Pillar healing beams: Bounce range 6 blocks; Holy Pillar healing beams: Maximum recipients 6; Holy Pillar healing beams: Less healing per bounce 45%",
      "r3: Holy Pillar healing beams: Bounce range 9 blocks; Holy Pillar healing beams: Maximum recipients 9; Holy Pillar healing beams: Less healing per bounce 40%",
      "r4: Holy Pillar healing beams: Bounce range 12 blocks; Holy Pillar healing beams: Maximum recipients 12; Holy Pillar healing beams: Less healing per bounce 35%",
@@ -3964,6 +4052,7 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
+     "r1: Gravity Well: Stacks 2; Gravity Well: Radius 5 blocks; Gravity Well: Effect and marking duration 10s; Gravity Well: Cooldown 120s",
      "r2: Gravity Well: Stacks 4; Gravity Well: Radius 10 blocks; Gravity Well: Effect and marking duration 12.5s; Gravity Well: Cooldown 105s",
      "r3: Gravity Well: Stacks 6; Gravity Well: Radius 15 blocks; Gravity Well: Effect and marking duration 15s; Gravity Well: Cooldown 90s",
      "r4: Gravity Well: Stacks 8; Gravity Well: Radius 20 blocks; Gravity Well: Effect and marking duration 17.5s; Gravity Well: Cooldown 75s",
@@ -3996,6 +4085,7 @@
      "▸ Launch speed: 0.9 blocks/tick"
     ],
     "ranks": [
+     "r1: Launch speed 0.9 blocks/tick",
      "r2: Launch speed 1.05 blocks/tick",
      "r3: Launch speed 1.2 blocks/tick",
      "r4: Launch speed 1.35 blocks/tick",
@@ -4028,6 +4118,7 @@
      "For 9s, the cloud grants Double Tap to allies within 2 blocks."
     ],
     "ranks": [
+     "r1: Double Tap Rootbeer Cask: Chance on kill 3%; Double Tap Rootbeer Cask: Cloud radius 2 blocks; Double Tap Rootbeer Cask: Level I",
      "r2: Double Tap Rootbeer Cask: Chance on kill 6%; Double Tap Rootbeer Cask: Level II; Double Tap Rootbeer Cask: Cloud radius 4 blocks",
      "r3: Double Tap Rootbeer Cask: Chance on kill 9%; Double Tap Rootbeer Cask: Level III; Double Tap Rootbeer Cask: Cloud radius 6 blocks",
      "r4: Double Tap Rootbeer Cask: Chance on kill 12%; Double Tap Rootbeer Cask: Level IV; Double Tap Rootbeer Cask: Cloud radius 8 blocks",
@@ -4060,6 +4151,7 @@
      "For 9s, the cloud grants Speed Cola to allies within 2 blocks."
     ],
     "ranks": [
+     "r1: Speed Cola Cask: Chance on kill 3%; Speed Cola Cask: Cloud radius 2 blocks; Speed Cola Cask: Level I",
      "r2: Speed Cola Cask: Chance on kill 6%; Speed Cola Cask: Level II; Speed Cola Cask: Cloud radius 4 blocks",
      "r3: Speed Cola Cask: Chance on kill 9%; Speed Cola Cask: Level III; Speed Cola Cask: Cloud radius 6 blocks",
      "r4: Speed Cola Cask: Chance on kill 12%; Speed Cola Cask: Level IV; Speed Cola Cask: Cloud radius 8 blocks",
@@ -4092,6 +4184,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Cooldown 30s",
      "r2: Cooldown 25s",
      "r3: Cooldown 20s",
      "r4: Cooldown 15s",
@@ -4132,6 +4225,7 @@
      "Gain 5% increased headshot damage."
     ],
     "ranks": [
+     "r1: Increased headshot damage 5%",
      "r2: Increased headshot damage 10%",
      "r3: Increased headshot damage 15%",
      "r4: Increased headshot damage 20%",
@@ -4165,6 +4259,7 @@
      "▸ Cooldown: 60s, after death"
     ],
     "ranks": [
+     "r1: Companion Max Health 20% of yours; Cooldown 60s",
      "r2: Companion Max Health 40% of yours; Cooldown 60s",
      "r3: Companion Max Health 60% of yours; Cooldown 60s",
      "r4: Companion Max Health 80% of yours; Cooldown 60s",
@@ -4196,6 +4291,7 @@
      "Reloading an empty firearm has a 10% chance to trigger Shockwave I."
     ],
     "ranks": [
+     "r1: Shockwave: Chance 10%; Shockwave: Level I",
      "r2: Shockwave: Chance 20%; Shockwave: Level II",
      "r3: Shockwave: Chance 30%; Shockwave: Level III",
      "r4: Shockwave: Chance 40%; Shockwave: Level IV",
@@ -4229,6 +4325,7 @@
      "▸ Cooldown: 60s, after the firearm expires"
     ],
     "ranks": [
+     "r1: Firearm duration 20s; Cooldown 60s",
      "r2: Firearm duration 30s; Cooldown 60s",
      "r3: Firearm duration 40s; Cooldown 60s",
      "r4: Firearm duration 50s; Cooldown 60s",
@@ -4281,6 +4378,7 @@
      "Move 5% faster while holding a firearm."
     ],
     "ranks": [
+     "r1: More movement speed 5%",
      "r2: More movement speed 10%",
      "r3: More movement speed 15%",
      "r4: More movement speed 20%",
@@ -4312,6 +4410,7 @@
      "Firearm shots have a 5% chance to consume an extra round and deal 2.5× damage."
     ],
     "ranks": [
+     "r1: Extra round: Chance 5%; Extra round: Damage 2.5×",
      "r2: Extra round: Chance 10%; Extra round: Damage 2.75×",
      "r3: Extra round: Chance 15%; Extra round: Damage 3×",
      "r4: Extra round: Chance 20%; Extra round: Damage 3.25×",
@@ -4345,6 +4444,7 @@
      "▸ Recharge: 5s per charge"
     ],
     "ranks": [
+     "r1: Charges 1",
      "r2: Charges 2",
      "r3: Charges 3",
      "r4: Charges 4",
@@ -4386,6 +4486,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Extra bullets 3; Cooldown 30s",
      "r2: Extra bullets 6; Cooldown 27.5s",
      "r3: Extra bullets 9; Cooldown 25s",
      "r4: Extra bullets 12; Cooldown 22.5s",
@@ -4417,6 +4518,7 @@
      "Crouch with a firearm to highlight enemies within 3 blocks and deal 5% more firearm damage to them."
     ],
     "ranks": [
+     "r1: Crouched shots: Range 3 blocks; Crouched shots: More damage 5%",
      "r2: Crouched shots: Range 6 blocks; Crouched shots: More damage 10%",
      "r3: Crouched shots: Range 9 blocks; Crouched shots: More damage 15%",
      "r4: Crouched shots: Range 12 blocks; Crouched shots: More damage 20%",
@@ -4450,6 +4552,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Conjured firearm: Chance on kill 2%; Conjured firearm: Range 5 blocks; Conjured firearm: Cooldown 30s",
      "r2: Conjured firearm: Chance on kill 4%; Conjured firearm: Range 7.5 blocks; Conjured firearm: Cooldown 27.5s",
      "r3: Conjured firearm: Chance on kill 6%; Conjured firearm: Range 10 blocks; Conjured firearm: Cooldown 25s",
      "r4: Conjured firearm: Chance on kill 8%; Conjured firearm: Range 12.5 blocks; Conjured firearm: Cooldown 22.5s",
@@ -4723,6 +4826,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Level 1; Cooldown 60s",
      "r2: Level 2; Cooldown 55s",
      "r3: Level 3; Cooldown 50s",
      "r4: Level 4; Cooldown 45s",
@@ -4754,6 +4858,7 @@
      "Melee hits have a 3% chance to apply a random Mutilate for 5s."
     ],
     "ranks": [
+     "r1: Mutilate: Chance 3%; Mutilate: Duration 5s",
      "r2: Mutilate: Chance 6%; Mutilate: Duration 6.25s",
      "r3: Mutilate: Chance 9%; Mutilate: Duration 7.5s",
      "r4: Mutilate: Chance 12%; Mutilate: Duration 8.75s",
@@ -4785,6 +4890,7 @@
      "Your Eroding Boulder hits have a 5% chance to apply 1 Geo Vulnerability stack for 3s."
     ],
     "ranks": [
+     "r1: Geo Vulnerability: Chance 5%; Geo Vulnerability: Duration 3s",
      "r2: Geo Vulnerability: Chance 10%; Geo Vulnerability: Duration 6s",
      "r3: Geo Vulnerability: Chance 15%; Geo Vulnerability: Duration 9s",
      "r4: Geo Vulnerability: Chance 20%; Geo Vulnerability: Duration 12s",
@@ -4816,6 +4922,7 @@
      "The final Greathammer swing triggers Stomp 1."
     ],
     "ranks": [
+     "r1: Stomp level 1",
      "r2: Stomp level 2",
      "r3: Stomp level 3",
      "r4: Stomp level 4",
@@ -4847,6 +4954,7 @@
      "Pulverize's Eroding Boulder triggers Geo Wave at your Geo Pillar, shortening its lifetime by 5s."
     ],
     "ranks": [
+     "r1: Lifetime cost 5s",
      "r2: Lifetime cost 4.5s",
      "r3: Lifetime cost 4s",
      "r4: Lifetime cost 3.5s",
@@ -4879,6 +4987,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Cooldown 30s",
      "r2: Cooldown 30s",
      "r3: Cooldown 30s",
      "r4: Cooldown 30s",
@@ -4916,6 +5025,7 @@
      "While Tremor Step is active, gain an additional 7.5% movement speed."
     ],
     "ranks": [
+     "r1: Tremor Step duration per enemy 1s",
      "r2: Tremor Step duration per enemy 2s",
      "r3: Tremor Step duration per enemy 3s",
      "r4: Tremor Step duration per enemy 4s",
@@ -4947,6 +5057,7 @@
      "Hammerfall's Geo Wave has a 3% chance to knock down Mutilated enemies for 2s."
     ],
     "ranks": [
+     "r1: Knockdown: Chance 3%; Knockdown: Duration 2s",
      "r2: Knockdown: Chance 6%; Knockdown: Duration 4s",
      "r3: Knockdown: Chance 9%; Knockdown: Duration 6s",
      "r4: Knockdown: Chance 12%; Knockdown: Duration 8s",
@@ -4988,6 +5099,7 @@
      "While below 20% Max Health, attacks from enemies within 3 blocks have a 5% chance to trigger Cleave."
     ],
     "ranks": [
+     "r1: Cleave: Chance 5%; Cleave: Health threshold 20%",
      "r2: Cleave: Chance 10%; Cleave: Health threshold 22.5%",
      "r3: Cleave: Chance 15%; Cleave: Health threshold 25%",
      "r4: Cleave: Chance 20%; Cleave: Health threshold 27.5%",
@@ -5025,6 +5137,7 @@
      "Rams deal 25% of weapon damage. Sprint progress pauses for 1s when sprinting stops."
     ],
     "ranks": [
+     "r1: Stack interval 4s; Maximum stacks 2",
      "r2: Stack interval 3.5s; Maximum stacks 4",
      "r3: Stack interval 3s; Maximum stacks 6",
      "r4: Stack interval 2.5s; Maximum stacks 8",
@@ -5066,6 +5179,7 @@
      "Each enemy hit by Hammerfall's Geo Wave has a 2% chance to trigger Earthquake 1."
     ],
     "ranks": [
+     "r1: Earthquake: Chance 2%; Earthquake: Level 1",
      "r2: Earthquake: Chance 4%; Earthquake: Level 2",
      "r3: Earthquake: Chance 6%; Earthquake: Level 3",
      "r4: Earthquake: Chance 8%; Earthquake: Level 4",
@@ -5098,6 +5212,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Taunt radius 3 blocks; Last Stand duration 3s; Cooldown 60s",
      "r2: Taunt radius 6 blocks; Last Stand duration 6s; Cooldown 56s",
      "r3: Taunt radius 9 blocks; Last Stand duration 9s; Cooldown 52s",
      "r4: Taunt radius 12 blocks; Last Stand duration 12s; Cooldown 48s",
@@ -5134,6 +5249,7 @@
      "Your Bleeding damage against enemies heals you for 5% of the damage dealt."
     ],
     "ranks": [
+     "r1: Healing 5% of Bleeding damage",
      "r2: Healing 10% of Bleeding damage",
      "r3: Healing 15% of Bleeding damage",
      "r4: Healing 20% of Bleeding damage",
@@ -5166,6 +5282,7 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
+     "r1: Hammerfall damage per stack 10% more; Prime duration 5s; Cooldown 120s",
      "r2: Hammerfall damage per stack 15% more; Prime duration 6.25s; Cooldown 120s",
      "r3: Hammerfall damage per stack 20% more; Prime duration 7.5s; Cooldown 120s",
      "r4: Hammerfall damage per stack 25% more; Prime duration 8.75s; Cooldown 120s",
@@ -5326,6 +5443,7 @@
      "A Perfect Flowing Edge cut against an enemy without Venom always applies 1 stack for 6s. Other critical hits have a 10% chance to apply the same stack."
     ],
     "ranks": [
+     "r1: Chance on critical hit 10%",
      "r2: Chance on critical hit 20%",
      "r3: Chance on critical hit 30%",
      "r4: Chance on critical hit 40%",
@@ -5357,6 +5475,7 @@
      "Hits against enemies with Venom have a 2% chance to copy those stacks to 1 enemy within 3 blocks for 50% of the remaining duration."
     ],
     "ranks": [
+     "r1: Activation chance 2%; Range 3 blocks; Targets 1; Copied duration 50% of remaining duration",
      "r2: Activation chance 4%; Range 6 blocks; Targets 2; Copied duration 55% of remaining duration",
      "r3: Activation chance 6%; Range 9 blocks; Targets 3; Copied duration 60% of remaining duration",
      "r4: Activation chance 8%; Range 12 blocks; Targets 4; Copied duration 65% of remaining duration",
@@ -5389,10 +5508,11 @@
      "▸ Splitting Shuriken level: 1"
     ],
     "ranks": [
-     "r2: Charge chance 25%; Splitting Shuriken level 1",
-     "r3: Charge chance 30%; Splitting Shuriken level 2",
-     "r4: Charge chance 35%; Splitting Shuriken level 3",
-     "r5: Charge chance 40%; Splitting Shuriken level 4"
+     "r1: Charge chance 20%; Splitting Shuriken level 1",
+     "r2: Charge chance 25%; Splitting Shuriken level 2",
+     "r3: Charge chance 30%; Splitting Shuriken level 3",
+     "r4: Charge chance 35%; Splitting Shuriken level 4",
+     "r5: Charge chance 40%; Splitting Shuriken level 5"
     ],
     "choices": [],
     "options": [],
@@ -5420,6 +5540,7 @@
      "Flowing Edge hits consume 1 Venom stack from the enemy for a 10% chance to become critical hits."
     ],
     "ranks": [
+     "r1: Critical conversion chance 10%",
      "r2: Critical conversion chance 20%",
      "r3: Critical conversion chance 30%",
      "r4: Critical conversion chance 40%",
@@ -5451,10 +5572,11 @@
      "Critical hits have a 5% chance to trigger 3 level-1 Splitting Shuriken projectiles."
     ],
     "ranks": [
-     "r2: Splitting Shuriken: Chance 10%; Splitting Shuriken: Level 1",
-     "r3: Splitting Shuriken: Chance 15%; Splitting Shuriken: Level 2",
-     "r4: Splitting Shuriken: Chance 20%; Splitting Shuriken: Level 3",
-     "r5: Splitting Shuriken: Chance 25%; Splitting Shuriken: Level 4"
+     "r1: Splitting Shuriken: Chance 5%; Splitting Shuriken: Level 1",
+     "r2: Splitting Shuriken: Chance 10%; Splitting Shuriken: Level 2",
+     "r3: Splitting Shuriken: Chance 15%; Splitting Shuriken: Level 3",
+     "r4: Splitting Shuriken: Chance 20%; Splitting Shuriken: Level 4",
+     "r5: Splitting Shuriken: Chance 25%; Splitting Shuriken: Level 5"
     ],
     "choices": [],
     "options": [],
@@ -5482,6 +5604,7 @@
      "Perfect Flowing Edge inputs grant 1 Evasion stack and add 2s to its duration."
     ],
     "ranks": [
+     "r1: Evasion duration added per stack 2s",
      "r2: Evasion duration added per stack 2.5s",
      "r4: Evasion duration added per stack 3s"
     ],
@@ -5511,6 +5634,7 @@
      "Melee hits against enemies with Venom have a 5% chance to add 1 Lesser Slowness stack for 4s."
     ],
     "ranks": [
+     "r1: Activation chance 5%",
      "r2: Activation chance 10%",
      "r3: Activation chance 15%",
      "r4: Activation chance 20%",
@@ -5544,6 +5668,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Spirit Samurai Max Health 60% of yours; Cooldown 60s",
      "r2: Spirit Samurai Max Health 70% of yours; Cooldown 60s",
      "r3: Spirit Samurai Max Health 80% of yours; Cooldown 60s",
      "r4: Spirit Samurai Max Health 90% of yours; Cooldown 60s",
@@ -5578,10 +5703,11 @@
      "▸ Armor: 0"
     ],
     "ranks": [
-     "r2: Jiangshi Invoke: Chance 30%; Jiangshi Invoke: Level 1",
-     "r3: Jiangshi Invoke: Chance 45%; Jiangshi Invoke: Level 2",
-     "r4: Jiangshi Invoke: Chance 60%; Jiangshi Invoke: Level 3",
-     "r5: Jiangshi Invoke: Chance 75%; Jiangshi Invoke: Level 4"
+     "r1: Jiangshi Invoke: Chance 15%; Jiangshi Invoke: Level 1",
+     "r2: Jiangshi Invoke: Chance 30%; Jiangshi Invoke: Level 2",
+     "r3: Jiangshi Invoke: Chance 45%; Jiangshi Invoke: Level 3",
+     "r4: Jiangshi Invoke: Chance 60%; Jiangshi Invoke: Level 4",
+     "r5: Jiangshi Invoke: Chance 75%; Jiangshi Invoke: Level 5"
     ],
     "choices": [],
     "options": [],
@@ -5609,10 +5735,11 @@
      "Failing a Flowing Edge timing challenge has a 15% chance to trigger level-1 Dragon Glide."
     ],
     "ranks": [
-     "r2: Dragon Glide: Chance 30%; Dragon Glide: Level 1",
-     "r3: Dragon Glide: Chance 45%; Dragon Glide: Level 2",
-     "r4: Dragon Glide: Chance 60%; Dragon Glide: Level 3",
-     "r5: Dragon Glide: Chance 75%; Dragon Glide: Level 4"
+     "r1: Dragon Glide: Chance 15%; Dragon Glide: Level 1",
+     "r2: Dragon Glide: Chance 30%; Dragon Glide: Level 2",
+     "r3: Dragon Glide: Chance 45%; Dragon Glide: Level 3",
+     "r4: Dragon Glide: Chance 60%; Dragon Glide: Level 4",
+     "r5: Dragon Glide: Chance 75%; Dragon Glide: Level 5"
     ],
     "choices": [],
     "options": [],
@@ -5640,6 +5767,7 @@
      "Direct Dragon Glide hits reduce the Flowing Edge cooldown by 0.5s."
     ],
     "ranks": [
+     "r1: Flowing Edge cooldown reduction 0.5s",
      "r2: Flowing Edge cooldown reduction 1s",
      "r3: Flowing Edge cooldown reduction 1.5s",
      "r4: Flowing Edge cooldown reduction 2s",
@@ -5806,6 +5934,7 @@
      "Dual wield two-handed crossbows. Wielding two crossbows grants 3% increased Movement Speed."
     ],
     "ranks": [
+     "r1: Increased Movement Speed 3%",
      "r2: Increased Movement Speed 6%",
      "r3: Increased Movement Speed 9%",
      "r4: Increased Movement Speed 12%",
@@ -5838,6 +5967,7 @@
      "▸ Cooldown: 4.75s base per charge"
     ],
     "ranks": [
+     "r1: Charge restored per kill 10%; Cooldown 4.75s base per charge",
      "r2: Charge restored per kill 15%; Cooldown 4.5s base per charge",
      "r3: Charge restored per kill 20%; Cooldown 4.25s base per charge",
      "r4: Charge restored per kill 25%; Cooldown 4s base per charge",
@@ -5871,6 +6001,7 @@
      "▸ Cooldown: 10s"
     ],
     "ranks": [
+     "r1: Bear Trap: Bonus damage from this skill 25% of arrow damage; Bear Trap: Cooldown reduction 0.5s; Bear Trap: Cooldown 10s",
      "r2: Bear Trap: Bonus damage from this skill 50% of arrow damage; Bear Trap: Cooldown reduction 1s; Bear Trap: Cooldown 10s",
      "r3: Bear Trap: Bonus damage from this skill 75% of arrow damage; Bear Trap: Cooldown reduction 1.5s; Bear Trap: Cooldown 10s",
      "r4: Bear Trap: Bonus damage from this skill 100% of arrow damage; Bear Trap: Cooldown reduction 2s; Bear Trap: Cooldown 10s",
@@ -5926,6 +6057,7 @@
      "While sprinting, generate 10% less Heat and cool 10% faster."
     ],
     "ranks": [
+     "r1: Heat while sprinting: Less generated 10%; Heat while sprinting: Faster cooling 10%",
      "r2: Heat while sprinting: Less generated 20%; Heat while sprinting: Faster cooling 20%",
      "r3: Heat while sprinting: Less generated 30%; Heat while sprinting: Faster cooling 30%",
      "r4: Heat while sprinting: Less generated 40%; Heat while sprinting: Faster cooling 40%",
@@ -5957,6 +6089,7 @@
      "While sprinting, direct projectile hits have a 2% chance to Split into 2 projectiles."
     ],
     "ranks": [
+     "r1: Split chance 2%",
      "r2: Split chance 4%",
      "r3: Split chance 6%",
      "r4: Split chance 8%",
@@ -5993,6 +6126,7 @@
      "Repeater Accuracy fades 15% more slowly while sprinting."
     ],
     "ranks": [
+     "r1: Slower Accuracy fade 15%",
      "r2: Slower Accuracy fade 30%",
      "r3: Slower Accuracy fade 45%",
      "r4: Slower Accuracy fade 60%",
@@ -6025,6 +6159,7 @@
      "▸ Cooldown: 45s"
     ],
     "ranks": [
+     "r1: Cooldown 45s",
      "r2: Cooldown 40s",
      "r3: Cooldown 35s",
      "r4: Cooldown 30s",
@@ -6046,37 +6181,41 @@
      {
       "name": "Holy",
       "text": [
-       "r2: Rain of Holy Arrows 1",
-       "r3: Rain of Holy Arrows 2",
-       "r4: Rain of Holy Arrows 3",
-       "r5: Rain of Holy Arrows 4"
+       "r1: Rain of Holy Arrows 1",
+       "r2: Rain of Holy Arrows 2",
+       "r3: Rain of Holy Arrows 3",
+       "r4: Rain of Holy Arrows 4",
+       "r5: Rain of Holy Arrows 5"
       ]
      },
      {
       "name": "Fire",
       "text": [
-       "r2: Rain of Fire Arrows 1",
-       "r3: Rain of Fire Arrows 2",
-       "r4: Rain of Fire Arrows 3",
-       "r5: Rain of Fire Arrows 4"
+       "r1: Rain of Fire Arrows 1",
+       "r2: Rain of Fire Arrows 2",
+       "r3: Rain of Fire Arrows 3",
+       "r4: Rain of Fire Arrows 4",
+       "r5: Rain of Fire Arrows 5"
       ]
      },
      {
       "name": "Frost",
       "text": [
-       "r2: Rain of Ice Arrows 1",
-       "r3: Rain of Ice Arrows 2",
-       "r4: Rain of Ice Arrows 3",
-       "r5: Rain of Ice Arrows 4"
+       "r1: Rain of Ice Arrows 1",
+       "r2: Rain of Ice Arrows 2",
+       "r3: Rain of Ice Arrows 3",
+       "r4: Rain of Ice Arrows 4",
+       "r5: Rain of Ice Arrows 5"
       ]
      },
      {
       "name": "Lightning",
       "text": [
-       "r2: Rain of Lightning Arrows 1",
-       "r3: Rain of Lightning Arrows 2",
-       "r4: Rain of Lightning Arrows 3",
-       "r5: Rain of Lightning Arrows 4"
+       "r1: Rain of Lightning Arrows 1",
+       "r2: Rain of Lightning Arrows 2",
+       "r3: Rain of Lightning Arrows 3",
+       "r4: Rain of Lightning Arrows 4",
+       "r5: Rain of Lightning Arrows 5"
       ]
      }
     ],
@@ -6106,6 +6245,7 @@
      "▸ Cooldown: 10s base"
     ],
     "ranks": [
+     "r1: Bear Trap: Chance on kill 5%; Bear Trap: Bonus damage from this skill 25% of arrow damage; Bear Trap: Cooldown reduction 0.5s; Bear Trap: Cooldown 10s base",
      "r2: Bear Trap: Chance on kill 10%; Bear Trap: Bonus damage from this skill 50% of arrow damage; Bear Trap: Cooldown reduction 1s; Bear Trap: Cooldown 10s base",
      "r3: Bear Trap: Chance on kill 15%; Bear Trap: Bonus damage from this skill 75% of arrow damage; Bear Trap: Cooldown reduction 1.5s; Bear Trap: Cooldown 10s base",
      "r4: Bear Trap: Chance on kill 20%; Bear Trap: Bonus damage from this skill 100% of arrow damage; Bear Trap: Cooldown reduction 2s; Bear Trap: Cooldown 10s base",
@@ -6143,6 +6283,7 @@
      "Gain Overload I while a Guided enemy is within 5 blocks."
     ],
     "ranks": [
+     "r1: Overload: Range 5 blocks; Overload: Level I",
      "r2: Overload: Level II; Overload: Range 10 blocks",
      "r3: Overload: Level III; Overload: Range 15 blocks",
      "r4: Overload: Level IV; Overload: Range 20 blocks",
@@ -6174,6 +6315,7 @@
      "Homing Shot kills end Repeater overheat and remove 10% of current Heat."
     ],
     "ranks": [
+     "r1: Current Heat removed 10%",
      "r2: Current Heat removed 20%",
      "r3: Current Heat removed 30%",
      "r4: Current Heat removed 40%",
@@ -6207,6 +6349,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Clone Max Health 50% of yours; Cooldown 30s",
      "r2: Clone Max Health 62.5% of yours; Cooldown 30s",
      "r3: Clone Max Health 75% of yours; Cooldown 30s",
      "r4: Clone Max Health 87.5% of yours; Cooldown 30s",
@@ -6249,6 +6392,7 @@
      "Physical projectiles deal 1% increased damage per 10 Heat."
     ],
     "ranks": [
+     "r1: Increased projectile damage per 10 Heat 1%",
      "r2: Increased projectile damage per 10 Heat 2%",
      "r3: Increased projectile damage per 10 Heat 3%",
      "r4: Increased projectile damage per 10 Heat 4%",
@@ -6420,6 +6564,7 @@
      "While primed, your next perfect Harmony Strike fires 1 additional Guiding Bolt."
     ],
     "ranks": [
+     "r1: Guiding Bolt volley: Priming chance 3%; Guiding Bolt volley: Prime duration 10s; Guiding Bolt volley: Additional bolts 1",
      "r2: Guiding Bolt volley: Priming chance 6%; Guiding Bolt volley: Prime duration 12.5s; Guiding Bolt volley: Additional bolts 2",
      "r3: Guiding Bolt volley: Priming chance 9%; Guiding Bolt volley: Prime duration 15s; Guiding Bolt volley: Additional bolts 3",
      "r4: Guiding Bolt volley: Priming chance 12%; Guiding Bolt volley: Prime duration 17.5s; Guiding Bolt volley: Additional bolts 4",
@@ -6451,6 +6596,7 @@
      "Perfect Harmony Strike timing has a 50% chance to grant 1 stack of Touch of Divinity for 10s, up to 5 stacks."
     ],
     "ranks": [
+     "r1: Touch of Divinity chance 50%",
      "r2: Touch of Divinity chance 62.5%",
      "r3: Touch of Divinity chance 75%",
      "r4: Touch of Divinity chance 87.5%",
@@ -6483,10 +6629,9 @@
      "Jump to consume a charge and trigger Wind Jump at level I. Gain Steel Feet until you land."
     ],
     "ranks": [
+     "r1: Wind Jump level I",
      "r2: Wind Jump level II",
-     "r3: Wind Jump level III",
-     "r4: Wind Jump level IV",
-     "r5: Wind Jump level V"
+     "r3: Wind Jump level III"
     ],
     "choices": [],
     "options": [],
@@ -6525,6 +6670,7 @@
      "▸ Cooldown: 20s"
     ],
     "ranks": [
+     "r1: Cooldown 20s",
      "r2: Cooldown 17.5s",
      "r3: Cooldown 15s",
      "r4: Cooldown 12.5s",
@@ -6557,6 +6703,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Holy Wave: Knockback +50%; Holy Wave: Cooldown 30s; Holy Wave: Spell level I",
      "r2: Holy Wave: Spell level II; Holy Wave: Knockback +100%; Holy Wave: Cooldown 26.25s",
      "r3: Holy Wave: Spell level III; Holy Wave: Knockback +150%; Holy Wave: Cooldown 22.5s",
      "r4: Holy Wave: Spell level IV; Holy Wave: Knockback +200%; Holy Wave: Cooldown 18.75s",
@@ -6588,6 +6735,7 @@
      "Strike kills have a 3% chance to grant 1 Wind Charge for 10s, up to 10 stacks."
     ],
     "ranks": [
+     "r1: Wind Charge chance 3%",
      "r2: Wind Charge chance 6%",
      "r3: Wind Charge chance 9%",
      "r4: Wind Charge chance 12%",
@@ -6619,6 +6767,7 @@
      "Strike hits on enemies have a 3% chance to summon a Holy Hydra."
     ],
     "ranks": [
+     "r1: Holy Hydra chance 3%",
      "r2: Holy Hydra chance 6%",
      "r3: Holy Hydra chance 9%",
      "r4: Holy Hydra chance 12%",
@@ -6667,6 +6816,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Active duration 12s; Cooldown 60s; Spell level I",
      "r2: Active duration 24s; Spell level II; Cooldown 55s",
      "r3: Active duration 36s; Spell level III; Cooldown 50s",
      "r4: Active duration 48s; Spell level IV; Cooldown 45s",
@@ -6698,6 +6848,7 @@
      "Hits from Harmony Strike have a 3% chance to raise a Holy Battle Banner for 5s."
     ],
     "ranks": [
+     "r1: Holy Battle Banner: Summon chance 3%; Holy Battle Banner: Duration 5s",
      "r2: Holy Battle Banner: Summon chance 6%; Holy Battle Banner: Duration 10s",
      "r3: Holy Battle Banner: Summon chance 9%; Holy Battle Banner: Duration 15s",
      "r4: Holy Battle Banner: Summon chance 12%; Holy Battle Banner: Duration 20s",
@@ -6729,6 +6880,7 @@
      "Holy spell projectile hits on enemies have a 3% chance to trigger Holy Shackles at the target."
     ],
     "ranks": [
+     "r1: Holy Shackles chance 3%",
      "r2: Holy Shackles chance 6%",
      "r3: Holy Shackles chance 9%",
      "r4: Holy Shackles chance 12%",
@@ -6761,6 +6913,7 @@
      "While primed, your next melee swing consumes the prime to trigger Holy Despair."
     ],
     "ranks": [
+     "r1: Holy Despair: Priming chance 3%; Holy Despair: Prime duration 5s",
      "r2: Holy Despair: Priming chance 6%; Holy Despair: Prime duration 6.25s",
      "r3: Holy Despair: Priming chance 9%; Holy Despair: Prime duration 7.5s",
      "r4: Holy Despair: Priming chance 12%; Holy Despair: Prime duration 8.75s",
@@ -6802,6 +6955,7 @@
      "When an enemy hits you, roll to trigger Judgement at the attacker. Each stack of Diversion adds 5% to the chance."
     ],
     "ranks": [
+     "r1: Judgement chance per Diversion stack 5%",
      "r2: Judgement chance per Diversion stack 10%",
      "r3: Judgement chance per Diversion stack 15%",
      "r4: Judgement chance per Diversion stack 20%",
@@ -6833,6 +6987,7 @@
      "Quarterstaff Strikes have a 2% chance to trigger Cleave."
     ],
     "ranks": [
+     "r1: Spell chance per roll 2%",
      "r2: Spell chance per roll 4%",
      "r3: Spell chance per roll 6%",
      "r4: Spell chance per roll 8%",
@@ -6865,6 +7020,7 @@
      "▸ Cooldown: 10s"
     ],
     "ranks": [
+     "r1: Cooldown 10s; Holy Wave level I",
      "r2: Holy Wave level II; Cooldown 8.75s",
      "r3: Holy Wave level III; Cooldown 7.5s",
      "r4: Holy Wave level IV; Cooldown 6.25s",
@@ -7011,6 +7167,7 @@
      "▸ Cooldown: 5s, after firing"
     ],
     "ranks": [
+     "r1: Increased Modular Hookshot range 20%; Prime duration 5s; Cooldown 5s, after firing",
      "r2: Increased Modular Hookshot range 40%; Prime duration 7.5s; Cooldown 5s, after firing",
      "r3: Increased Modular Hookshot range 60%; Prime duration 10s; Cooldown 5s, after firing",
      "r4: Increased Modular Hookshot range 80%; Prime duration 12.5s; Cooldown 5s, after firing",
@@ -7037,6 +7194,7 @@
      "Horses gain Bond 50% faster."
     ],
     "ranks": [
+     "r1: Increased Bond gain 50%",
      "r2: Increased Bond gain 100%",
      "r3: Increased Bond gain 150%",
      "r4: Increased Bond gain 200%",
@@ -7069,6 +7227,7 @@
      "▸ Cooldown: 1s"
     ],
     "ranks": [
+     "r1: Bonfire radius 3 blocks; Fortitude stacks 1; Cooldown 1s",
      "r2: Bonfire radius 6 blocks; Fortitude stacks 2; Cooldown 1s",
      "r3: Bonfire radius 9 blocks; Fortitude stacks 3; Cooldown 1s",
      "r4: Bonfire radius 12 blocks; Fortitude stacks 4; Cooldown 1s",
@@ -7101,6 +7260,7 @@
      "▸ Cooldown: 180s"
     ],
     "ranks": [
+     "r1: Health on revival 20% of maximum; Cooldown 180s",
      "r2: Health on revival 35% of maximum; Cooldown 165s",
      "r3: Health on revival 50% of maximum; Cooldown 150s",
      "r4: Health on revival 65% of maximum; Cooldown 135s",
@@ -7133,7 +7293,8 @@
      "After 1.75s without mining, lose 1 Fever every 0.25s."
     ],
     "ranks": [
-     "r2: Maximum Fever 50; At 50 Fever, mining grants Haste I and Speed I for 3s.",
+     "r1: Fever: Maximum 25; Fever: Final bonus at 25",
+     "r2: Fever: Maximum 50; Fever: Final bonus at 50; At 50 Fever, mining grants Haste I and Speed I for 3s.",
      "r3: Fever: Maximum 75; Fever: Final bonus at 75; Haste: Level II; Haste: Duration 4s; Speed: Level II; Speed: Duration 4s",
      "r4: Fever: Maximum 100; Fever: Final bonus at 100; Fever: Haste duration 5s; Fever: Speed duration 5s",
      "r5: Fever: Maximum 125; Fever: Final bonus at 125; Fever: Haste level III; Fever: Speed level III"
@@ -7157,6 +7318,7 @@
      "▸ Recharge: 120s per charge"
     ],
     "ranks": [
+     "r1: Thrall duration 30s; Charges 1",
      "r2: Thrall duration 60s",
      "r3: Thrall duration 90s; Charges 2",
      "r4: Thrall duration 120s",
@@ -7190,6 +7352,7 @@
      "▸ Cooldown: 30s per player"
     ],
     "ranks": [
+     "r1: Phantom Bow damage 20%; Cooldown 30s per player",
      "r2: Phantom Bow damage 25%; Cooldown 30s per player",
      "r3: Phantom Bow damage 30%; Cooldown 30s per player",
      "r4: Phantom Bow damage 40%; Cooldown 30s per player",
@@ -7221,6 +7384,7 @@
      "Mining ore has a 10% chance to grant 1 coin. While Luck is active, gain +10% to the coin chance."
     ],
     "ranks": [
+     "r1: Ore rewards: Chance 10%; Ore rewards: Coins 1",
      "r2: Ore rewards: Chance 20%; Ore rewards: Coins 2",
      "r3: Ore rewards: Chance 30%; Ore rewards: Coins 3",
      "r4: Ore rewards: Chance 40%; Ore rewards: Coins 4",
@@ -7242,6 +7406,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Clone Max Health 20% of yours; Cooldown 60s",
      "r2: Clone Max Health 40% of yours; Cooldown 60s",
      "r3: Clone Max Health 60% of yours; Cooldown 60s",
      "r4: Clone Max Health 80% of yours; Cooldown 60s",
@@ -7281,6 +7446,7 @@
      "▸ Grip and jump strength: ×0.5"
     ],
     "ranks": [
+     "r1: Climbing: Maximum Stamina 50; Climbing: Grip and jump strength ×0.5",
      "r2: Climbing: Maximum Stamina 75; Climbing: Grip and jump strength ×0.75",
      "r3: Climbing: Maximum Stamina 100; Climbing: Grip and jump strength ×1",
      "r4: Climbing: Maximum Stamina 125; Climbing: Grip and jump strength ×1.25",
@@ -7313,6 +7479,7 @@
      "Horses spawn with Upgraded Saddle."
     ],
     "ranks": [
+     "r1: Increased mounted Movement Speed 5%",
      "r2: Increased mounted Movement Speed 10%",
      "r3: Increased mounted Movement Speed 15%",
      "r4: Increased mounted Movement Speed 20%",
@@ -7344,6 +7511,7 @@
      "While mounted, gain 1 stack of Rapid Shot."
     ],
     "ranks": [
+     "r1: Rapid Shot stacks 1",
      "r2: Rapid Shot stacks 2",
      "r3: Rapid Shot stacks 3",
      "r4: Rapid Shot stacks 4",
@@ -7376,6 +7544,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Mining tool: Increased Mining Speed per tier 10%; Mining tool: Duration 10s; Mining tool: Cooldown 60s",
      "r2: Mining tool: Increased Mining Speed per tier 20%; Mining tool: Duration 15s; Mining tool: Cooldown 60s",
      "r3: Mining tool: Increased Mining Speed per tier 30%; Mining tool: Duration 20s; Mining tool: Cooldown 60s",
      "r4: Mining tool: Increased Mining Speed per tier 40%; Mining tool: Duration 25s; Mining tool: Cooldown 60s",
@@ -7407,6 +7576,7 @@
      "With a pickaxe in your offhand, fully charged bow shots break up to 1 block in their path. Shots use the pickaxe's harvest tier, enchantments and durability. Drops land at your feet."
     ],
     "ranks": [
+     "r1: Blocks per projectile 1",
      "r2: Blocks per projectile 2",
      "r3: Blocks per projectile 3",
      "r4: Blocks per projectile 4",
@@ -7438,6 +7608,7 @@
      "While crouching, projectile hits have a 10% chance to apply Guided to the target for 2s. While mounted without crouching, the chance is 5%."
     ],
     "ranks": [
+     "r1: Guided: Chance while crouching 10%; Guided: Chance while mounted 5%; Guided: Duration 2s",
      "r2: Guided: Chance while crouching 20%; Guided: Chance while mounted 10%; Guided: Duration 4s",
      "r3: Guided: Chance while crouching 30%; Guided: Chance while mounted 15%; Guided: Duration 6s",
      "r4: Guided: Chance while crouching 40%; Guided: Chance while mounted 20%; Guided: Duration 8s",
@@ -7584,6 +7755,7 @@
      "Each blade kill grants a stack of Touch of Divinity for 5s."
     ],
     "ranks": [
+     "r1: Holy Blade level I",
      "r2: Holy Blade level II",
      "r3: Holy Blade level III",
      "r4: Holy Blade level IV",
@@ -7615,6 +7787,7 @@
      "Greatsword Whirling Blade checks for hits every 1s. If the spin hit an enemy, recover 20% of the Mana it spent in that interval."
     ],
     "ranks": [
+     "r1: Mana refunded 20%",
      "r2: Mana refunded 25%",
      "r3: Mana refunded 30%",
      "r4: Mana refunded 35%",
@@ -7647,6 +7820,7 @@
      "Press [Attack/Destroy] or release [Use Item/Place Block] to spend a charge and trigger Holy Wave I."
     ],
     "ranks": [
+     "r1: Charges 1; Holy Shield and Holy Wave level I",
      "r2: Holy Shield and Holy Wave level II; Charges 2",
      "r3: Holy Shield and Holy Wave level III; Charges 3",
      "r4: Holy Shield and Holy Wave level IV; Charges 4",
@@ -7680,6 +7854,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Counter damage +20%; Cooldown 3s",
      "r2: Counter damage +30%; Cooldown 3s",
      "r3: Counter damage +40%; Cooldown 3s",
      "r4: Counter damage +50%; Cooldown 3s",
@@ -7711,6 +7886,7 @@
      "Hit the same enemy with both opening Greatsword swings to gain a stack of Touch of Divinity for 3s."
     ],
     "ranks": [
+     "r1: Touch of Divinity duration 3s",
      "r2: Touch of Divinity duration 4s",
      "r3: Touch of Divinity duration 5s",
      "r4: Touch of Divinity duration 6s",
@@ -7742,6 +7918,7 @@
      "Hold [Attack/Destroy] during Greatsword Whirling Blade to launch Holy Blade I on each forward pass for 10% of Max Mana."
     ],
     "ranks": [
+     "r1: Holy Blade: Cost 10% of Max Mana; Holy Blade: Level I",
      "r2: Holy Blade: Level II; Holy Blade: Cost 8.75% of Max Mana",
      "r3: Holy Blade: Level III; Holy Blade: Cost 7.5% of Max Mana",
      "r4: Holy Blade: Level IV; Holy Blade: Cost 6.25% of Max Mana",
@@ -7773,6 +7950,7 @@
      "With a Greatsword in your main hand, take 6% less damage from enemies."
     ],
     "ranks": [
+     "r1: Damage reduction 6%",
      "r2: Damage reduction 8%",
      "r3: Damage reduction 10%",
      "r4: Damage reduction 12%",
@@ -7805,6 +7983,7 @@
      "▸ Cooldown: 20s"
     ],
     "ranks": [
+     "r1: Cooldown 20s; Holy Grapple level I",
      "r2: Holy Grapple level II; Cooldown 17.5s",
      "r3: Holy Grapple level III; Cooldown 15s",
      "r4: Holy Grapple level IV; Cooldown 12.5s",
@@ -7836,6 +8015,7 @@
      "Greatsword Whirling Blade pulls each enemy it hits up to 0.4 blocks toward you."
     ],
     "ranks": [
+     "r1: Pull distance 0.4 blocks",
      "r2: Pull distance 0.6 blocks",
      "r3: Pull distance 0.8 blocks",
      "r4: Pull distance 1 block",
@@ -7869,6 +8049,7 @@
      "▸ Cooldown: 12s"
     ],
     "ranks": [
+     "r1: Planting chance 10%; Holy radius 3 blocks; Cooldown 12s; Holy Chain level I",
      "r2: Planting chance 15%; Holy radius 3.5 blocks; Holy Chain level II; Cooldown 12s",
      "r3: Planting chance 20%; Holy radius 4 blocks; Holy Chain level III; Cooldown 12s",
      "r4: Planting chance 25%; Holy radius 4.5 blocks; Holy Chain level IV; Cooldown 12s",
@@ -7900,6 +8081,7 @@
      "Wield a Greatsword in each hand. Offhand swings deal 10% more damage."
     ],
     "ranks": [
+     "r1: Offhand swing damage +10%",
      "r2: Offhand swing damage +15%",
      "r3: Offhand swing damage +20%",
      "r4: Offhand swing damage +25%",
@@ -7933,6 +8115,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Holy Battle Banner: Duration 10s; Holy Battle Banner: Radius 4 blocks; Holy Battle Banner: Recruit limit 1; Holy Battle Banner: Cooldown 60s; Holy Battle Banner: Level I",
      "r2: Holy Battle Banner: Level II; Holy Battle Banner: Duration 15s; Holy Battle Banner: Radius 5 blocks; Holy Battle Banner: Recruit limit 2; Holy Battle Banner: Cooldown 60s",
      "r3: Holy Battle Banner: Level III; Holy Battle Banner: Duration 20s; Holy Battle Banner: Radius 6 blocks; Holy Battle Banner: Recruit limit 3; Holy Battle Banner: Cooldown 60s",
      "r4: Holy Battle Banner: Level IV; Holy Battle Banner: Duration 25s; Holy Battle Banner: Radius 7 blocks; Holy Battle Banner: Recruit limit 4; Holy Battle Banner: Cooldown 60s",
@@ -7965,6 +8148,7 @@
      "▸ Cooldown: 18s"
     ],
     "ranks": [
+     "r1: Taunt and Strong Armor duration 2s; Cooldown 18s",
      "r2: Taunt and Strong Armor duration 2.5s; Cooldown 18s",
      "r3: Taunt and Strong Armor duration 3s; Cooldown 18s",
      "r4: Taunt and Strong Armor duration 3.5s; Cooldown 18s",
@@ -7996,6 +8180,7 @@
      "Each Holy spell kill restores 1% of your Max Health and shortens the cooldown of Oriflamme by 1s."
     ],
     "ranks": [
+     "r1: Max Health restored 1%; Cooldown reduction 1s",
      "r2: Max Health restored 2%; Cooldown reduction 1.25s",
      "r3: Max Health restored 3%; Cooldown reduction 1.5s",
      "r4: Max Health restored 4%; Cooldown reduction 1.75s",
@@ -8027,6 +8212,7 @@
      "While Touch of Divinity is active, Greatsword Whirling Blade hits have a 5% chance to trigger Holy Blade Eruption I beneath the enemy."
     ],
     "ranks": [
+     "r1: Holy Blade Eruption: Chance 5%; Holy Blade Eruption: Level I",
      "r2: Holy Blade Eruption: Chance 10%; Holy Blade Eruption: Level II",
      "r3: Holy Blade Eruption: Chance 15%; Holy Blade Eruption: Level III",
      "r4: Holy Blade Eruption: Chance 20%; Holy Blade Eruption: Level IV",
@@ -8172,6 +8358,7 @@
      "▸ Cooldown: 12s"
     ],
     "ranks": [
+     "r1: Doused: Duration 6s; Doused: Cooldown 12s; Doused: Level I",
      "r2: Doused: Level II; Doused: Duration 7s; Doused: Cooldown 11s",
      "r3: Doused: Level III; Doused: Cooldown 11s",
      "r4: Doused: Level IV; Doused: Duration 9s; Doused: Cooldown 9s",
@@ -8213,6 +8400,7 @@
      "After reloading a Short Barrel muzzleloader, keep holding [Reload Modular Firearm] to Overchamber up to 2 rounds in Burst mode."
     ],
     "ranks": [
+     "r1: Overchamber capacity 2 rounds",
      "r2: Overchamber capacity 3 rounds",
      "r3: Overchamber capacity 5 rounds",
      "r4: Overchamber capacity 6 rounds",
@@ -8254,6 +8442,7 @@
      "Your Rum Cask cloud also grants you Jolly Roger I for 5s."
     ],
     "ranks": [
+     "r1: Jolly Roger: Duration 5s; Jolly Roger: Level I",
      "r2: Jolly Roger: Level II; Jolly Roger: Duration 10s",
      "r3: Jolly Roger: Level III; Jolly Roger: Duration 15s",
      "r4: Jolly Roger: Level IV; Jolly Roger: Duration 20s",
@@ -8285,6 +8474,7 @@
      "Cutlass swings have a 5% chance to trigger Aqua Blade 1."
     ],
     "ranks": [
+     "r1: Aqua Blade: Chance 5%; Aqua Blade: Level 1",
      "r2: Aqua Blade: Chance 10%; Aqua Blade: Level 2",
      "r3: Aqua Blade: Chance 15%; Aqua Blade: Level 3",
      "r4: Aqua Blade: Chance 20%; Aqua Blade: Level 4",
@@ -8327,6 +8517,7 @@
      "▸ Cooldown: 1s"
     ],
     "ranks": [
+     "r1: Overchamber chance 5%; Cooldown 1s",
      "r2: Overchamber chance 10%; Cooldown 1s",
      "r3: Overchamber chance 15%; Cooldown 1s",
      "r4: Overchamber chance 20%; Cooldown 1s",
@@ -8368,6 +8559,7 @@
      "With Jolly Roger, each bullet you fire has a 10% chance to be infused with Aqua."
     ],
     "ranks": [
+     "r1: Aqua infusion chance 10%",
      "r2: Aqua infusion chance 20%",
      "r3: Aqua infusion chance 30%",
      "r4: Aqua infusion chance 40%",
@@ -8400,6 +8592,7 @@
      "▸ Cooldown: 1s"
     ],
     "ranks": [
+     "r1: Split chance 10%; Cooldown 1s",
      "r2: Split chance 20%; Cooldown 1s",
      "r3: Split chance 30%; Cooldown 1s",
      "r4: Split chance 40%; Cooldown 1s",
@@ -8435,6 +8628,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Capuchin: Bonus Max Health 3% of yours; Capuchin: HP on charge 10% of its Max Health; Capuchin: Cooldown 60s",
      "r2: Capuchin: Bonus Max Health 6% of yours; Capuchin: HP on charge 20% of its Max Health; Capuchin: Cooldown 60s",
      "r3: Capuchin: Bonus Max Health 9% of yours; Capuchin: HP on charge 30% of its Max Health; Capuchin: Cooldown 60s",
      "r4: Capuchin: Bonus Max Health 12% of yours; Capuchin: HP on charge 40% of its Max Health; Capuchin: Cooldown 60s",
@@ -8471,6 +8665,7 @@
      "Gain 1 reroll per untouched Lootr chest and 2 free rerolls per lootbox."
     ],
     "ranks": [
+     "r1: Lootr chests: Luck per reroll +0; Lootr chests: Rerolls 1",
      "r2: Lootr chests: Luck per reroll +0.5",
      "r3: Lootr chests: Rerolls 2",
      "r4: Lootr chests: Luck per reroll +1",
@@ -8507,6 +8702,7 @@
      "Shop sales outside the Player Market have 10% increased value."
     ],
     "ranks": [
+     "r1: Increased sale value 10%",
      "r2: Increased sale value 15%",
      "r3: Increased sale value 20%",
      "r4: Increased sale value 25%",
@@ -8540,6 +8736,7 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
+     "r1: HP on revival 5% of your Max Health; Cooldown 120s",
      "r2: HP on revival 10% of your Max Health; Cooldown 105s",
      "r3: HP on revival 15% of your Max Health; Cooldown 90s",
      "r4: HP on revival 20% of your Max Health; Cooldown 75s",
@@ -8573,6 +8770,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: First Mate: Max Health 50% of yours; First Mate: Cooldown 60s",
      "r2: First Mate: Equipment Pirate Helmet; First Mate: Max Health 70% of yours; First Mate: Cooldown 60s",
      "r3: First Mate: Equipment Pirate Boots; First Mate: Max Health 90% of yours; First Mate: Cooldown 60s",
      "r4: First Mate: Equipment Pirate Leggings; First Mate: Max Health 110% of yours; First Mate: Cooldown 60s",
@@ -8609,6 +8807,7 @@
      "The First Mate from Deckhands And Deadeyes carries a banner that grants Jolly Roger I to you and allies within 3 blocks."
     ],
     "ranks": [
+     "r1: Jolly Roger: Radius 3 blocks; Jolly Roger: Level I",
      "r2: Jolly Roger: Level II; Jolly Roger: Radius 4 blocks",
      "r3: Jolly Roger: Level III; Jolly Roger: Radius 5 blocks",
      "r4: Jolly Roger: Level IV; Jolly Roger: Radius 6 blocks",
@@ -8638,6 +8837,7 @@
      "▸ Cooldown: 600s"
     ],
     "ranks": [
+     "r1: Cooldown 600s; Crew Lesser Resistance level I",
      "r2: Crew Lesser Resistance level II; Cooldown 600s",
      "r3: Crew Lesser Resistance level III; Cooldown 600s",
      "r4: Crew Lesser Resistance level IV; Cooldown 600s",
@@ -8801,6 +9001,7 @@
      "▸ Cooldown: 2s"
     ],
     "ranks": [
+     "r1: Plague Charge chance 10%; Cooldown 2s",
      "r2: Plague Charge chance 20%; Cooldown 2s",
      "r3: Plague Charge chance 30%; Cooldown 2s",
      "r4: Plague Charge chance 40%; Cooldown 2s",
@@ -8832,6 +9033,7 @@
      "Killing an enemy with a harmful effect has a 5% chance to trigger the selected Cask where the enemy died."
     ],
     "ranks": [
+     "r1: Cask chance 5%",
      "r2: Cask chance 10%",
      "r3: Cask chance 15%",
      "r4: Cask chance 20%",
@@ -8883,6 +9085,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Max Rat followers 2; Rat Leader Max Health 50% of yours; Cooldown 60s",
      "r2: Max Rat followers 4; Rat Leader Max Health 62.5% of yours; Cooldown 60s",
      "r3: Max Rat followers 6; Rat Leader Max Health 75% of yours; Cooldown 60s",
      "r4: Max Rat followers 8; Rat Leader Max Health 87.5% of yours; Cooldown 60s",
@@ -8945,6 +9148,7 @@
      "When one of your Summoned Rats dies, the selected Cask has a 10% chance to trigger there."
     ],
     "ranks": [
+     "r1: Cask chance 10%",
      "r2: Cask chance 20%",
      "r3: Cask chance 30%",
      "r4: Cask chance 40%",
@@ -8987,6 +9191,7 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
+     "r1: Disguise duration 5s; Cooldown 120s",
      "r2: Disguise duration 10s; Cooldown 120s",
      "r3: Disguise duration 15s; Cooldown 120s",
      "r4: Disguise duration 20s; Cooldown 120s",
@@ -9032,6 +9237,7 @@
      "Bullets gain 2% increased damage against enemies with a harmful effect."
     ],
     "ranks": [
+     "r1: Increased bullet damage 2%",
      "r2: Increased bullet damage 4%",
      "r3: Increased bullet damage 6%",
      "r4: Increased bullet damage 8%",
@@ -9063,6 +9269,7 @@
      "Headshots add 1s to effects the target already has from the selected group."
     ],
     "ranks": [
+     "r1: Duration added on headshot 1s",
      "r2: Duration added on headshot 2s",
      "r3: Duration added on headshot 3s",
      "r4: Duration added on headshot 4s",
@@ -9104,6 +9311,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Free round chance 5%; Cooldown 3s",
      "r2: Free round chance 10%; Cooldown 3s",
      "r3: Free round chance 15%; Cooldown 3s",
      "r4: Free round chance 20%; Cooldown 3s",
@@ -9172,6 +9380,7 @@
      "Headshots against enemies with a harmful effect have a 5% chance to throw the selected Cask at the target."
     ],
     "ranks": [
+     "r1: Cask chance on headshot 5%",
      "r2: Cask chance on headshot 10%",
      "r3: Cask chance on headshot 15%",
      "r4: Cask chance on headshot 20%",
@@ -9201,6 +9410,7 @@
      "A physical projectile that hits an enemy with an effect from the selected group has a 5% chance to pierce."
     ],
     "ranks": [
+     "r1: Pierce chance 5%",
      "r2: Pierce chance 10%",
      "r3: Pierce chance 15%",
      "r4: Pierce chance 20%",
@@ -9243,10 +9453,11 @@
      "▸ Cooldown: 15s"
     ],
     "ranks": [
-     "r2: Nature Sunbeam: Priming chance 6%; Nature Sunbeam: Level 1; Nature Sunbeam: Cooldown 13.75s",
-     "r3: Nature Sunbeam: Priming chance 9%; Nature Sunbeam: Level 2; Nature Sunbeam: Cooldown 12.5s",
-     "r4: Nature Sunbeam: Priming chance 12%; Nature Sunbeam: Level 3; Nature Sunbeam: Cooldown 11.25s",
-     "r5: Nature Sunbeam: Priming chance 15%; Nature Sunbeam: Level 4; Nature Sunbeam: Cooldown 10s"
+     "r1: Nature Sunbeam: Priming chance 3%; Nature Sunbeam: Level 1; Nature Sunbeam: Cooldown 15s",
+     "r2: Nature Sunbeam: Priming chance 6%; Nature Sunbeam: Level 2; Nature Sunbeam: Cooldown 13.75s",
+     "r3: Nature Sunbeam: Priming chance 9%; Nature Sunbeam: Level 3; Nature Sunbeam: Cooldown 12.5s",
+     "r4: Nature Sunbeam: Priming chance 12%; Nature Sunbeam: Level 4; Nature Sunbeam: Cooldown 11.25s",
+     "r5: Nature Sunbeam: Priming chance 15%; Nature Sunbeam: Level 5; Nature Sunbeam: Cooldown 10s"
     ],
     "choices": [],
     "options": [],
@@ -9275,6 +9486,7 @@
      "The primed hit fires 4 additional Nature-infused bullets."
     ],
     "ranks": [
+     "r1: Bullet Burst: Priming chance 5%; Bullet Burst: Additional Nature-infused bullets 4",
      "r2: Bullet Burst: Priming chance 10%; Bullet Burst: Additional Nature-infused bullets 5",
      "r3: Bullet Burst: Priming chance 15%; Bullet Burst: Additional Nature-infused bullets 6",
      "r4: Bullet Burst: Priming chance 20%; Bullet Burst: Additional Nature-infused bullets 7",
@@ -9427,6 +9639,7 @@
      "Chain Blade hits have a 2% chance to apply Smoldering I for 2s."
     ],
     "ranks": [
+     "r1: Smoldering: Trigger chance 2%; Smoldering: Duration 2s",
      "r2: Smoldering: Trigger chance 4%; Smoldering: Duration 3s",
      "r3: Smoldering: Trigger chance 6%; Smoldering: Duration 4s",
      "r4: Smoldering: Trigger chance 8%; Smoldering: Duration 5s",
@@ -9464,6 +9677,7 @@
      "▸ Cooldown: 20s"
     ],
     "ranks": [
+     "r1: Explosion radius 3 blocks; Cooldown 20s",
      "r2: Explosion radius 3.5 blocks; Cooldown 20s",
      "r3: Explosion radius 4 blocks; Cooldown 20s",
      "r4: Explosion radius 4.5 blocks; Cooldown 20s",
@@ -9496,6 +9710,7 @@
      "Applying Smoldering adds 10% of its duration to the other linked enemies at the same level."
     ],
     "ranks": [
+     "r1: Link range 5 blocks; Transferred duration 10%",
      "r2: Link range 10 blocks; Transferred duration 20%",
      "r3: Link range 15 blocks; Transferred duration 30%",
      "r4: Link range 20 blocks; Transferred duration 40%",
@@ -9527,6 +9742,7 @@
      "Chain Blade hits have a 2% chance to add an Immolation stack."
     ],
     "ranks": [
+     "r1: Trigger chance 2%",
      "r2: Trigger chance 4%",
      "r3: Trigger chance 6%",
      "r4: Trigger chance 8%",
@@ -9563,10 +9779,11 @@
      "Killing an enemy with Smoldering linked by Cinderchain has a 5% chance to trigger Scorch 1 at the enemy."
     ],
     "ranks": [
-     "r2: Scorch: Trigger chance 10%; Scorch: Level 1",
-     "r3: Scorch: Trigger chance 15%; Scorch: Level 2",
-     "r4: Scorch: Trigger chance 20%; Scorch: Level 3",
-     "r5: Scorch: Trigger chance 25%; Scorch: Level 4"
+     "r1: Scorch: Trigger chance 5%; Scorch: Level 1",
+     "r2: Scorch: Trigger chance 10%; Scorch: Level 2",
+     "r3: Scorch: Trigger chance 15%; Scorch: Level 3",
+     "r4: Scorch: Trigger chance 20%; Scorch: Level 4",
+     "r5: Scorch: Trigger chance 25%; Scorch: Level 5"
     ],
     "choices": [],
     "options": [],
@@ -9599,6 +9816,7 @@
      "Triggering Flashover grants Pyromaniac I for 4s."
     ],
     "ranks": [
+     "r1: Pyromaniac: Duration 4s; Pyromaniac: Level I",
      "r2: Pyromaniac: Level II; Pyromaniac: Duration 5s",
      "r3: Pyromaniac: Level III; Pyromaniac: Duration 6s",
      "r4: Pyromaniac: Level IV; Pyromaniac: Duration 7s",
@@ -9630,6 +9848,7 @@
      "Triggering Flashover grants 10% increased Chain Blade attack damage for 4s."
     ],
     "ranks": [
+     "r1: Increased Chain Blade attack damage 10%",
      "r2: Increased Chain Blade attack damage 15%",
      "r3: Increased Chain Blade attack damage 20%",
      "r4: Increased Chain Blade attack damage 25%",
@@ -9662,6 +9881,7 @@
      "▸ Cooldown: 24s"
     ],
     "ranks": [
+     "r1: Decoy: Lure radius 5 blocks; Decoy: Trigger radius 2 blocks; Decoy: Scorch power 100%; Decoy: Smoldering duration 4s; Decoy: Cooldown 24s",
      "r2: Decoy: Lure radius 10 blocks; Decoy: Trigger radius 4 blocks; Decoy: Scorch power 125%; Decoy: Smoldering duration 5s; Decoy: Cooldown 23s",
      "r3: Decoy: Lure radius 15 blocks; Decoy: Trigger radius 6 blocks; Decoy: Scorch power 150%; Decoy: Smoldering duration 6s; Decoy: Cooldown 22s",
      "r4: Decoy: Lure radius 20 blocks; Decoy: Trigger radius 8 blocks; Decoy: Scorch power 175%; Decoy: Smoldering duration 7s; Decoy: Cooldown 21s",
@@ -9695,6 +9915,7 @@
      "▸ Cooldown: 45s"
     ],
     "ranks": [
+     "r1: Firebolt: Count 10; Firebolt: Damage 20% of weapon damage; Firebolt: Radius 4 blocks; Firebolt: Cooldown 45s",
      "r2: Firebolt: Count 20; Firebolt: Damage 40% of weapon damage; Firebolt: Radius 5 blocks; Firebolt: Cooldown 42s",
      "r3: Firebolt: Count 30; Firebolt: Damage 60% of weapon damage; Firebolt: Radius 6 blocks; Firebolt: Cooldown 39s",
      "r4: Firebolt: Count 40; Firebolt: Damage 80% of weapon damage; Firebolt: Radius 7 blocks; Firebolt: Cooldown 36s",
@@ -9729,10 +9950,11 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
-     "r2: Maximum dashes 10; Kill cooldown reduction 2s; Raise Hell level 1; Cooldown 60s",
-     "r3: Maximum dashes 15; Kill cooldown reduction 3s; Raise Hell level 2; Cooldown 60s",
-     "r4: Maximum dashes 20; Kill cooldown reduction 4s; Raise Hell level 3; Cooldown 60s",
-     "r5: Maximum dashes 25; Kill cooldown reduction 5s; Raise Hell level 4; Cooldown 60s"
+     "r1: Maximum dashes 5; Kill cooldown reduction 1s; Raise Hell level 1; Cooldown 60s",
+     "r2: Maximum dashes 10; Kill cooldown reduction 2s; Raise Hell level 2; Cooldown 60s",
+     "r3: Maximum dashes 15; Kill cooldown reduction 3s; Raise Hell level 3; Cooldown 60s",
+     "r4: Maximum dashes 20; Kill cooldown reduction 4s; Raise Hell level 4; Cooldown 60s",
+     "r5: Maximum dashes 25; Kill cooldown reduction 5s; Raise Hell level 5; Cooldown 60s"
     ],
     "choices": [],
     "options": [],
@@ -9762,10 +9984,11 @@
      "▸ Cooldown: 180s"
     ],
     "ranks": [
-     "r2: Duration 45s; Flaming Strike level 1; Cooldown 165s",
-     "r3: Duration 60s; Flaming Strike level 2; Cooldown 150s",
-     "r4: Duration 75s; Flaming Strike level 3; Cooldown 135s",
-     "r5: Duration 90s; Flaming Strike level 4; Cooldown 120s"
+     "r1: Duration 30s; Flaming Strike level 1; Cooldown 180s",
+     "r2: Duration 45s; Flaming Strike level 2; Cooldown 165s",
+     "r3: Duration 60s; Flaming Strike level 3; Cooldown 150s",
+     "r4: Duration 75s; Flaming Strike level 4; Cooldown 135s",
+     "r5: Duration 90s; Flaming Strike level 5; Cooldown 120s"
     ],
     "choices": [],
     "options": [],
@@ -9793,10 +10016,11 @@
      "Flashover hits against enemies with Immolation trigger Raise Hell 1."
     ],
     "ranks": [
-     "r2: Raise Hell level 1",
-     "r3: Raise Hell level 2",
-     "r4: Raise Hell level 3",
-     "r5: Raise Hell level 4"
+     "r1: Raise Hell level 1",
+     "r2: Raise Hell level 2",
+     "r3: Raise Hell level 3",
+     "r4: Raise Hell level 4",
+     "r5: Raise Hell level 5"
     ],
     "choices": [],
     "options": [],
@@ -9960,6 +10184,7 @@
      "▸ Cooldown: 24s"
     ],
     "ranks": [
+     "r1: Arcane Font duration 6s; Cooldown 24s",
      "r2: Arcane Font duration 8s; Cooldown 24s",
      "r3: Arcane Font duration 10s; Cooldown 24s",
      "r4: Arcane Font duration 12s; Cooldown 24s",
@@ -9992,6 +10217,7 @@
      "Collect the Rune to gain 1 stack of matching School Affinity for 10s."
     ],
     "ranks": [
+     "r1: Runes: Drop chance 5%; Runes: Duration 10s; Runes: School Affinity stacks per Rune 1; Runes: Maximum 1",
      "r2: Runes: Drop chance 10%; Runes: Duration 15s; Runes: School Affinity stacks per Rune 2",
      "r3: Runes: Drop chance 15%; Runes: Duration 20s; Runes: Maximum 2; Runes: School Affinity stacks per Rune 3",
      "r4: Runes: Drop chance 20%; Runes: Duration 25s; Runes: School Affinity stacks per Rune 4",
@@ -10023,6 +10249,7 @@
      "Spell hits have a 2% chance to create a matching-school Arcane Font around you for 10s. The Font has a radius of 5 blocks."
     ],
     "ranks": [
+     "r1: Arcane Font chance 2%",
      "r2: Arcane Font chance 4%",
      "r3: Arcane Font chance 6%",
      "r4: Arcane Font chance 8%",
@@ -10058,6 +10285,7 @@
      "When Supercharged, these Tomes can Ricochet up to 2 times with Needles and 4 times with Rays."
     ],
     "ranks": [
+     "r1: Tomes: Summon chance 1%; Tomes: Duration 25s; Tomes: Maximum active 1; Tomes: Level I",
      "r2: Tomes: Summon chance 2%; Tomes: Level II; Tomes: Duration 30s",
      "r3: Tomes: Summon chance 3%; Tomes: Level III; Tomes: Duration 35s; Tomes: Maximum active 2",
      "r4: Tomes: Summon chance 4%; Tomes: Level IV; Tomes: Duration 40s",
@@ -10089,6 +10317,7 @@
      "Spell hits have a 2% chance to apply matching-school Shackles I."
     ],
     "ranks": [
+     "r1: Shackles: Apply chance 2%; Shackles: Level I",
      "r2: Shackles: Apply chance 4%; Shackles: Level II",
      "r3: Shackles: Apply chance 6%; Shackles: Level III",
      "r4: Shackles: Apply chance 8%; Shackles: Level IV",
@@ -10126,6 +10355,7 @@
      "▸ Cooldown: 14s"
     ],
     "ranks": [
+     "r1: Range 8 blocks; Cooldown 14s",
      "r2: Range 10 blocks; Cooldown 14s",
      "r3: Range 12 blocks; Cooldown 14s",
      "r4: Range 14 blocks; Cooldown 14s",
@@ -10169,6 +10399,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Pull: Radius 5 blocks; Pull: Max enemies 3; Pull: Cooldown 60s",
      "r2: Pull: Radius 10 blocks; Pull: Max enemies 6; Pull: Cooldown 55s",
      "r3: Pull: Radius 15 blocks; Pull: Max enemies 9; Pull: Cooldown 50s",
      "r4: Pull: Radius 20 blocks; Pull: Max enemies 12; Pull: Cooldown 45s",
@@ -10201,6 +10432,7 @@
      "Activate at full charge to consume it and summon a level I Pillar matching your last spell's school."
     ],
     "ranks": [
+     "r1: Max Mana spent per 5% charge 5%; Pillar level I",
      "r2: Max Mana spent per 5% charge 4.5%; Pillar level II",
      "r3: Max Mana spent per 5% charge 4%; Pillar level III",
      "r4: Max Mana spent per 5% charge 3.5%; Pillar level IV",
@@ -10233,6 +10465,7 @@
      "The Rune’s Arcane Font has a radius of 3 blocks."
     ],
     "ranks": [
+     "r1: Mana to Supercharge 100; Rune Font radius 3 blocks",
      "r2: Mana to Supercharge 90; Rune Font radius 3.5 blocks",
      "r3: Mana to Supercharge 80; Rune Font radius 4 blocks",
      "r4: Mana to Supercharge 70; Rune Font radius 4.5 blocks",
@@ -10275,6 +10508,7 @@
      "▸ Cooldown: 1s"
     ],
     "ranks": [
+     "r1: Elemental Magic Resistance: Gain chance 10%; Elemental Magic Resistance: Duration 5s; Elemental Magic Resistance: Max stacks 10",
      "r2: Elemental Magic Resistance: Gain chance 20%; Elemental Magic Resistance: Duration 10s; Elemental Magic Resistance: Max stacks 20",
      "r3: Elemental Magic Resistance: Gain chance 30%; Elemental Magic Resistance: Duration 15s; Elemental Magic Resistance: Max stacks 30",
      "r4: Elemental Magic Resistance: Gain chance 40%; Elemental Magic Resistance: Duration 20s; Elemental Magic Resistance: Max stacks 40",
@@ -10306,6 +10540,7 @@
      "Spell hits have a 2% chance to grant Elemental Conduit for 5s, up to 1 stack."
     ],
     "ranks": [
+     "r1: Elemental Conduit: Gain chance 2%; Elemental Conduit: Duration 5s; Elemental Conduit: Max stacks 1",
      "r2: Elemental Conduit: Gain chance 4%; Elemental Conduit: Duration 10s; Elemental Conduit: Max stacks 2",
      "r3: Elemental Conduit: Gain chance 6%; Elemental Conduit: Duration 15s; Elemental Conduit: Max stacks 3",
      "r4: Elemental Conduit: Gain chance 8%; Elemental Conduit: Duration 20s; Elemental Conduit: Max stacks 4",
@@ -10338,6 +10573,7 @@
      "▸ Cooldown: 1s"
     ],
     "ranks": [
+     "r1: Split chance 2%",
      "r2: Split chance 4%",
      "r3: Split chance 6%",
      "r4: Split chance 8%",
@@ -10374,6 +10610,7 @@
      "Activate to consume all stacks of Elemental Magic Resistance and heal 0.5% of your Max Health per stack."
     ],
     "ranks": [
+     "r1: Healing per stack consumed 0.5% of Max Health",
      "r2: Healing per stack consumed 1% of Max Health",
      "r3: Healing per stack consumed 1.5% of Max Health",
      "r4: Healing per stack consumed 2% of Max Health",
@@ -10417,6 +10654,7 @@
      "▸ Cooldown: 1s"
     ],
     "ranks": [
+     "r1: Arcane Essence gain chance 1%",
      "r2: Arcane Essence gain chance 2%",
      "r3: Arcane Essence gain chance 3%",
      "r4: Arcane Essence gain chance 4%",
@@ -10459,6 +10697,7 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
+     "r1: Elemental Prime: Duration 10s; Elemental Prime: Cooldown 120s; Elemental Prime: Level I",
      "r2: Elemental Prime: Level II; Elemental Prime: Duration 20s; Elemental Prime: Cooldown 105s",
      "r3: Elemental Prime: Level III; Elemental Prime: Duration 30s; Elemental Prime: Cooldown 90s",
      "r4: Elemental Prime: Level IV; Elemental Prime: Duration 40s; Elemental Prime: Cooldown 75s",
@@ -10637,6 +10876,7 @@
      "While primed, Disembowel lunges 20% farther and deals 20% more damage."
     ],
     "ranks": [
+     "r1: Disembowel: Lunge distance 20% farther; Disembowel: Damage 20% more",
      "r2: Disembowel: Lunge distance 40% farther; Disembowel: Damage 40% more",
      "r3: Disembowel: Lunge distance 60% farther; Disembowel: Damage 60% more",
      "r4: Disembowel: Lunge distance 80% farther; Disembowel: Damage 80% more",
@@ -10668,6 +10908,7 @@
      "Gain True Invisibility for 2s when a Combat Roll or Combat Dash ends, or when you use another movement ability."
     ],
     "ranks": [
+     "r1: True Invisibility duration 2s",
      "r2: True Invisibility duration 2.5s",
      "r3: True Invisibility duration 3s",
      "r4: True Invisibility duration 3.5s",
@@ -10701,6 +10942,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Mark duration 5s; Swap range 12 blocks; Cooldown 30s",
      "r2: Mark duration 10s; Swap range 16 blocks; Cooldown 27s",
      "r3: Mark duration 15s; Swap range 20 blocks; Cooldown 24s",
      "r4: Mark duration 20s; Swap range 24 blocks; Cooldown 21s",
@@ -10734,6 +10976,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Rewind history 5s; Cooldown 30s",
      "r2: Rewind history 10s; Cooldown 28s",
      "r3: Rewind history 15s; Cooldown 26s",
      "r4: Rewind history 20s; Cooldown 24s",
@@ -10767,6 +11010,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Disguise duration 10s; Cooldown 30s; Spirit Sunbeam level I; Spirit Wave level I",
      "r2: Disguise duration 20s; Spirit Sunbeam level II; Spirit Wave level II; Cooldown 28s",
      "r3: Disguise duration 30s; Spirit Sunbeam level III; Spirit Wave level III; Cooldown 26s",
      "r4: Disguise duration 40s; Spirit Sunbeam level IV; Spirit Wave level IV; Cooldown 24s",
@@ -10810,6 +11054,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Leader: Max Health 50% of yours; Leader: Attack Damage 6; Leader: Armor 4; Followers: Max followers 1; Followers: Max Health 50% of yours; Followers: Cooldown 30s",
      "r2: Leader: Max Health 70% of yours; Leader: Attack Damage 8; Leader: Armor 7; Followers: Max followers 2; Followers: Max Health 60% of yours; Followers: Cooldown 30s",
      "r3: Leader: Max Health 90% of yours; Leader: Attack Damage 10; Leader: Armor 10; Followers: Max followers 3; Followers: Max Health 70% of yours; Followers: Cooldown 30s",
      "r4: Leader: Max Health 110% of yours; Leader: Attack Damage 12; Leader: Armor 13; Followers: Max followers 4; Followers: Max Health 80% of yours; Followers: Cooldown 30s",
@@ -10847,6 +11092,7 @@
      "Enemies within 4 blocks gain a 3s stack of Gravity Well every 2s."
     ],
     "ranks": [
+     "r1: Aura: Range 4 blocks; Aura: Duration 10s",
      "r2: Aura: Range 4.5 blocks; Aura: Duration 15s",
      "r3: Aura: Range 5 blocks; Aura: Duration 20s",
      "r4: Aura: Range 5.5 blocks; Aura: Duration 25s",
@@ -10880,6 +11126,7 @@
      "▸ Cooldown: 45s"
     ],
     "ranks": [
+     "r1: Cooldown 45s; Spirit Pillar level I; Gravity Well max level III",
      "r2: Spirit Pillar level II; Gravity Well max level V; Cooldown 42s",
      "r3: Spirit Pillar level III; Gravity Well max level VII; Cooldown 39s",
      "r4: Spirit Pillar level IV; Gravity Well max level VIII; Cooldown 36s",
@@ -10912,6 +11159,7 @@
      "These wolves trigger Spirit Sunbeam at level I when they die."
     ],
     "ranks": [
+     "r1: Spirit Wolf Max Health 40% of yours; Spirit Sunbeam level I",
      "r2: Spirit Wolf Max Health 50% of yours; Spirit Sunbeam level II",
      "r3: Spirit Wolf Max Health 60% of yours; Spirit Sunbeam level III",
      "r4: Spirit Wolf Max Health 70% of yours; Spirit Sunbeam level IV",
@@ -10943,6 +11191,7 @@
      "If a Backstab leaves a non-boss enemy alive at or below 20% of its Max Health, you have a 20% chance to Execute it."
     ],
     "ranks": [
+     "r1: Execute chance 20%",
      "r2: Execute chance 27.5%",
      "r3: Execute chance 35%",
      "r4: Execute chance 42.5%",
@@ -10976,6 +11225,7 @@
      "While primed, swing a melee weapon to trigger Splitting Shuriken at level I and consume one use."
     ],
     "ranks": [
+     "r1: Splitting Shuriken: Prime duration 3s; Splitting Shuriken: Cooldown 6s for nonlethal hits; Splitting Shuriken: Level I",
      "r2: Splitting Shuriken: Prime duration 6s; Splitting Shuriken: Level II; Splitting Shuriken: Cooldown 6s for nonlethal hits",
      "r3: Splitting Shuriken: Prime duration 9s; Splitting Shuriken: Level III; Splitting Shuriken: Cooldown 6s for nonlethal hits",
      "r4: Splitting Shuriken: Prime duration 12s; Splitting Shuriken: Level IV; Splitting Shuriken: Cooldown 6s for nonlethal hits",
@@ -11019,6 +11269,7 @@
      "▸ Cooldown: 4.75s base per charge"
     ],
     "ranks": [
+     "r1: Gravity Well radius 2 blocks; Cooldown 4.75s base per charge",
      "r2: Gravity Well radius 2.5 blocks; Cooldown 4.5s base per charge",
      "r3: Gravity Well radius 3 blocks; Cooldown 4.25s base per charge",
      "r4: Gravity Well radius 4 blocks; Cooldown 4s base per charge",
@@ -11050,6 +11301,7 @@
      "Each Backstab takes 5% of the full Combat Dash recharge off the current timer."
     ],
     "ranks": [
+     "r1: Combat Dash recharge removed per Backstab 5% of full recharge",
      "r2: Combat Dash recharge removed per Backstab 6.25% of full recharge",
      "r3: Combat Dash recharge removed per Backstab 7.5% of full recharge",
      "r4: Combat Dash recharge removed per Backstab 8.75% of full recharge",
@@ -11081,6 +11333,7 @@
      "A Backstab kill on an enemy with Gravity Well pulls other enemies within 3 blocks toward the kill for up to 1s."
     ],
     "ranks": [
+     "r1: Pull range 3 blocks",
      "r2: Pull range 6 blocks",
      "r3: Pull range 9 blocks",
      "r4: Pull range 12 blocks",
@@ -11244,6 +11497,7 @@
      "Shuriken hits apply a missing Ailment for 4s. If your Ailments are all active, refresh the one with the least time remaining."
     ],
     "ranks": [
+     "r1: Ailment duration 4s",
      "r2: Ailment duration 5s",
      "r3: Ailment duration 6s",
      "r4: Ailment duration 7s",
@@ -11275,6 +11529,7 @@
      "Shurikens have a 20% chance to Ricochet up to 1 time within 8 blocks, retaining 25% of their damage."
     ],
     "ranks": [
+     "r1: Ricochet: Chance 20%; Ricochet: Damage 25% of the throw's damage; Ricochet: Maximum count 1",
      "r2: Ricochet: Chance 30%; Ricochet: Damage 31.25% of the throw's damage",
      "r3: Ricochet: Chance 40%; Ricochet: Maximum count 2; Ricochet: Damage 37.5% of the throw's damage",
      "r4: Ricochet: Chance 50%; Ricochet: Damage 43.75% of the throw's damage",
@@ -11308,6 +11563,7 @@
      "▸ Cooldown: 4.75s base per charge"
     ],
     "ranks": [
+     "r1: Shuriken damage 100%; Cooldown 4.75s base per charge",
      "r2: Shuriken damage 110%; Cooldown 4.5s base per charge",
      "r3: Shuriken damage 120%; Cooldown 4.25s base per charge",
      "r4: Shuriken damage 130%; Cooldown 4s base per charge",
@@ -11349,6 +11605,7 @@
      "Leap forward and gain Steel Feet until landing, for up to 6s."
     ],
     "ranks": [
+     "r1: Forward launch speed 1.2 blocks/tick; Upward launch speed 0.55 blocks/tick",
      "r2: Forward launch speed 1.3 blocks/tick; Upward launch speed 0.6 blocks/tick",
      "r3: Forward launch speed 1.4 blocks/tick; Upward launch speed 0.65 blocks/tick",
      "r4: Forward launch speed 1.5 blocks/tick; Upward launch speed 0.7 blocks/tick",
@@ -11389,6 +11646,7 @@
      "While invisible, thrown projectiles deal 5% more damage."
     ],
     "ranks": [
+     "r1: Thrown projectile damage while invisible 5% more",
      "r2: Thrown projectile damage while invisible 10% more",
      "r3: Thrown projectile damage while invisible 15% more",
      "r4: Thrown projectile damage while invisible 20% more",
@@ -11426,6 +11684,7 @@
      "▸ Cooldown: 10s"
     ],
     "ranks": [
+     "r1: Rend: Duration 2s; Rend: Cooldown 10s; Rend: Level I",
      "r2: Rend: Level II; Rend: Duration 4s; Rend: Cooldown 8.5s",
      "r3: Rend: Level III; Rend: Duration 6s; Rend: Cooldown 7s",
      "r4: Rend: Level IV; Rend: Duration 8s; Rend: Cooldown 5.5s",
@@ -11462,6 +11721,7 @@
      "Killing an enemy with Threefold Throw has a 10% chance to prime your next Combat Dash within 10s to trigger Scapegoat."
     ],
     "ranks": [
+     "r1: Chance to prime the next Combat Dash 10%",
      "r2: Chance to prime the next Combat Dash 20%",
      "r3: Chance to prime the next Combat Dash 30%",
      "r4: Chance to prime the next Combat Dash 40%",
@@ -11493,6 +11753,7 @@
      "Released shurikens have a 5% chance to Repeat after 0.2s, dealing 25% of the projectile's damage."
     ],
     "ranks": [
+     "r1: Repeat chance 5%",
      "r2: Repeat chance 10%",
      "r3: Repeat chance 15%",
      "r4: Repeat chance 20%",
@@ -11529,6 +11790,7 @@
      "Modular Shuriken hits have a 3% chance to refund the throwing weapon's cooldown."
     ],
     "ranks": [
+     "r1: Cooldown refund chance 3%",
      "r2: Cooldown refund chance 6%",
      "r3: Cooldown refund chance 9%",
      "r4: Cooldown refund chance 12%",
@@ -11560,6 +11822,7 @@
      "Shurikens that do not Ricochet have a 10% chance to pierce 1 additional enemy."
     ],
     "ranks": [
+     "r1: Pierce: Chance 10%; Pierce: Additional enemies 1",
      "r2: Pierce: Chance 20%; Pierce: Additional enemies 2",
      "r3: Pierce: Chance 30%; Pierce: Additional enemies 3",
      "r4: Pierce: Chance 40%; Pierce: Additional enemies 4",
@@ -11591,6 +11854,7 @@
      "Killing an enemy with a shuriken or Dashing Strike grants 1 Deflection stack for 6s, up to 2 stacks. An incoming hit consumes a stack to absorb up to 4 HP."
     ],
     "ranks": [
+     "r1: Deflection: Maximum stacks 2; Deflection: Duration 6s",
      "r2: Deflection: Maximum stacks 3; Deflection: Duration 8s",
      "r4: Deflection: Maximum stacks 4; Deflection: Duration 10s",
      "r5: Deflection: Maximum stacks 5; Deflection: Duration 12s"
@@ -11622,6 +11886,7 @@
      "▸ Cooldown: 20s, starting when the dash ends"
     ],
     "ranks": [
+     "r1: Shuriken burst: Shurikens per hit 3; Shuriken burst: Damage 25% of the held Shuriken's damage; Shuriken burst: Cooldown 20s",
      "r2: Shuriken burst: Shurikens per hit 4; Shuriken burst: Damage 35% of the held Shuriken's damage; Shuriken burst: Cooldown 17.5s",
      "r3: Shuriken burst: Shurikens per hit 5; Shuriken burst: Damage 45% of the held Shuriken's damage; Shuriken burst: Cooldown 15s",
      "r4: Shuriken burst: Shurikens per hit 6; Shuriken burst: Damage 55% of the held Shuriken's damage; Shuriken burst: Cooldown 12.5s",
@@ -11654,6 +11919,7 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
+     "r1: Cooldown 120s",
      "r2: Cooldown 105s",
      "r3: Cooldown 90s",
      "r4: Cooldown 75s",
@@ -11818,6 +12084,7 @@
      "Your Dominated enemies carry Spirit Battle Banner with a radius of 4 blocks."
     ],
     "ranks": [
+     "r1: Spirit Battle Banner radius 4 blocks",
      "r2: Spirit Battle Banner radius 5 blocks",
      "r3: Spirit Battle Banner radius 6 blocks",
      "r4: Spirit Battle Banner radius 7 blocks",
@@ -11856,6 +12123,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Command range 8 blocks; Cooldown 30s; Spirit Blackout level I",
      "r2: Spirit Blackout level II; Command range 10 blocks; Cooldown 27.5s",
      "r3: Spirit Blackout level III; Command range 12 blocks; Cooldown 25s",
      "r4: Spirit Blackout level IV; Command range 14 blocks; Cooldown 22.5s",
@@ -11892,6 +12160,7 @@
      "Your War Cry triggers Spirit Latch 1 on each enemy it hits."
     ],
     "ranks": [
+     "r1: Spirit Latch level I",
      "r2: Spirit Latch level II",
      "r3: Spirit Latch level III",
      "r4: Spirit Latch level IV",
@@ -11926,6 +12195,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Cooldown 30s",
      "r2: Cooldown 27.5s",
      "r3: Cooldown 25s",
      "r4: Cooldown 22.5s",
@@ -11962,6 +12232,7 @@
      "When Domination expires or you release the enemy, inflict Knockdown for 2s."
     ],
     "ranks": [
+     "r1: Knockdown duration 2s",
      "r2: Knockdown duration 2.5s",
      "r3: Knockdown duration 3s",
      "r4: Knockdown duration 3.5s",
@@ -11994,6 +12265,7 @@
      "▸ +10% to Chained Damage"
     ],
     "ranks": [
+     "r1: +10% to Chained Damage",
      "r2: +20% to Chained Damage",
      "r3: +30% to Chained Damage",
      "r4: +40% to Chained Damage",
@@ -12026,6 +12298,7 @@
      "▸ Cooldown: 20s"
     ],
     "ranks": [
+     "r1: Cooldown 20s",
      "r2: Cooldown 20s",
      "r3: Cooldown 20s",
      "r4: Cooldown 20s",
@@ -12065,6 +12338,7 @@
      "▸ Cooldown: 10s"
     ],
     "ranks": [
+     "r1: Minions: Max Health 16.67% of the Leader's; Minions: Cooldown 10s; Minions: Count 2",
      "r2: Minions: Max Health 20% of the Leader's; Minions: Cooldown 10s",
      "r3: Minions: Count 3; Minions: Max Health 23.33% of the Leader's; Minions: Cooldown 10s",
      "r4: Minions: Max Health 26.67% of the Leader's; Minions: Cooldown 10s",
@@ -12101,6 +12375,7 @@
      "When a Condemned enemy dies, Spiritstorm Vortex has a 5% chance to trigger where it fell."
     ],
     "ranks": [
+     "r1: Spiritstorm Vortex chance on death 5%",
      "r2: Spiritstorm Vortex chance on death 10%",
      "r3: Spiritstorm Vortex chance on death 15%",
      "r4: Spiritstorm Vortex chance on death 20%",
@@ -12132,6 +12407,7 @@
      "When an enemy hits your Totem Pet, there is a 2% chance to Dominate the attacker for 5s."
     ],
     "ranks": [
+     "r1: Domination: Chance 2%; Domination: Duration 5s",
      "r2: Domination: Chance 4%; Domination: Duration 10s",
      "r3: Domination: Chance 6%; Domination: Duration 15s",
      "r4: Domination: Chance 8%; Domination: Duration 20s",
@@ -12168,6 +12444,7 @@
      "Whip hits have a 3% chance to trigger Spirit Chain on the enemy hit."
     ],
     "ranks": [
+     "r1: Spirit Chain chance on hit 3%",
      "r2: Spirit Chain chance on hit 6%",
      "r3: Spirit Chain chance on hit 9%",
      "r4: Spirit Chain chance on hit 12%",
@@ -12199,6 +12476,7 @@
      "Each enemy hit with your Whip has a 2% chance to become Dominated for 4s."
     ],
     "ranks": [
+     "r1: Domination: Chance 2%; Domination: Duration 4s",
      "r2: Domination: Chance 4%; Domination: Duration 8s",
      "r3: Domination: Chance 6%; Domination: Duration 12s",
      "r4: Domination: Chance 8%; Domination: Duration 16s",
@@ -12235,6 +12513,7 @@
      "When your Totem Pet dies, it has a 20% chance to summon a firearm that empties its magazine at the killer."
     ],
     "ranks": [
+     "r1: Chance to conjure a firearm 20%",
      "r2: Chance to conjure a firearm 40%",
      "r3: Chance to conjure a firearm 60%",
      "r4: Chance to conjure a firearm 80%",
@@ -12268,6 +12547,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Radius 5 blocks; Prime duration 5s; Cooldown 60s; Spirit Eruption level I",
      "r2: Radius 10 blocks; Prime duration 7.5s; Spirit Eruption level II; Cooldown 52.5s",
      "r3: Radius 15 blocks; Prime duration 10s; Spirit Eruption level III; Cooldown 45s",
      "r4: Radius 20 blocks; Prime duration 12.5s; Spirit Eruption level IV; Cooldown 37.5s",
@@ -12299,6 +12579,7 @@
      "Gain a stack of Spirit Affinity for 12.5s when a Dominated enemy dies, up to 2 stacks."
     ],
     "ranks": [
+     "r1: Spirit Affinity: Duration 12.5s; Spirit Affinity: Maximum stacks 2",
      "r2: Spirit Affinity: Duration 15s; Spirit Affinity: Maximum stacks 4",
      "r3: Spirit Affinity: Duration 17.5s; Spirit Affinity: Maximum stacks 6",
      "r4: Spirit Affinity: Duration 20s; Spirit Affinity: Maximum stacks 8",
@@ -12338,6 +12619,7 @@
      "▸ Cooldown: 300s"
     ],
     "ranks": [
+     "r1: Activation effect duration 10s; Domination duration 30s; Copies per Soul Sight 3; Cooldown 300s",
      "r2: Activation effect duration 12.5s; Domination duration 37.5s; Copies per Soul Sight 6; Cooldown 300s",
      "r3: Activation effect duration 15s; Domination duration 45s; Copies per Soul Sight 9; Cooldown 300s",
      "r4: Activation effect duration 17.5s; Domination duration 52.5s; Copies per Soul Sight 12; Cooldown 300s",
@@ -12485,6 +12767,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Melee chance 3%; Cooldown 3s",
      "r2: Melee chance 6%; Cooldown 3s",
      "r3: Melee chance 9%; Cooldown 3s",
      "r4: Melee chance 12%; Cooldown 3s",
@@ -12526,6 +12809,7 @@
      "r5 (any option): Spell level V"
     ],
     "ranks": [
+     "r1: Cooldown 3s; Spell level I",
      "r2: Spell level II; Cooldown 2.5s",
      "r3: Spell level III; Cooldown 2s",
      "r4: Spell level IV; Cooldown 1.5s",
@@ -12573,6 +12857,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Cooldown 3s; Spell level I",
      "r2: Spell level II; Cooldown 2.5s",
      "r3: Spell level III; Cooldown 2s",
      "r4: Spell level IV; Cooldown 1.5s",
@@ -12610,6 +12895,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Cooldown 3s; Spell level I",
      "r2: Spell level II; Cooldown 2.5s",
      "r3: Spell level III; Cooldown 2s",
      "r4: Spell level IV; Cooldown 1.5s",
@@ -12641,6 +12927,7 @@
      "Melee hits have a 1% chance to apply one stack of Elemental Conduit for 2s."
     ],
     "ranks": [
+     "r1: Chance 1%; Duration 2s",
      "r2: Chance 2%; Duration 4s",
      "r3: Chance 3%; Duration 6s",
      "r4: Chance 4%; Duration 8s",
@@ -12672,6 +12959,7 @@
      "Blocking a hit with Kinetic Conversion has a 5% chance to trigger level I Shackles on the attacker, matching your last spell’s school. If you have not cast a spell, Fire Shackles are used."
     ],
     "ranks": [
+     "r1: Trigger chance 5%; Shackle level I",
      "r2: Trigger chance 10%; Shackle level II",
      "r3: Trigger chance 15%; Shackle level III",
      "r4: Trigger chance 20%; Shackle level IV",
@@ -12709,6 +12997,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Cooldown 3s; Stomp level I",
      "r2: Stomp level II; Cooldown 2.5s",
      "r3: Stomp level III; Cooldown 2s",
      "r4: Stomp level IV; Cooldown 1.5s",
@@ -12756,6 +13045,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Cooldown 3s; Spell level I",
      "r2: Spell level II; Cooldown 2.5s",
      "r3: Spell level III; Cooldown 2s",
      "r4: Spell level IV; Cooldown 1.5s",
@@ -12804,6 +13094,7 @@
      "▸ Cooldown: 20s"
     ],
     "ranks": [
+     "r1: Cooldown 20s; Spell level I",
      "r2: Spell level II; Cooldown 17.5s",
      "r3: Spell level III; Cooldown 15s",
      "r4: Spell level IV; Cooldown 12.5s",
@@ -12841,6 +13132,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Cooldown 3s; Spell level I",
      "r2: Spell level II; Cooldown 2.5s",
      "r3: Spell level III; Cooldown 2s",
      "r4: Spell level IV; Cooldown 1.5s",
@@ -12878,6 +13170,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Cooldown 3s; Spell level I",
      "r2: Spell level II; Cooldown 2.5s",
      "r3: Spell level III; Cooldown 2s",
      "r4: Spell level IV; Cooldown 1.5s",
@@ -12914,6 +13207,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Cooldown 30s; Spell level I",
      "r2: Spell level II; Cooldown 27.5s",
      "r3: Spell level III; Cooldown 25s",
      "r4: Spell level IV; Cooldown 22.5s",
@@ -12951,6 +13245,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Cooldown 3s; Spell level I",
      "r2: Spell level II; Cooldown 2.5s",
      "r3: Spell level III; Cooldown 2s",
      "r4: Spell level IV; Cooldown 1.5s",
@@ -12989,6 +13284,7 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
+     "r1: Cooldown 120s; Vortex Of The Deep level I",
      "r2: Vortex Of The Deep level II; Cooldown 115s",
      "r3: Vortex Of The Deep level III; Cooldown 110s",
      "r4: Vortex Of The Deep level IV; Cooldown 105s",
@@ -13185,19 +13481,21 @@
      {
       "name": "Frost",
       "text": [
-       "r2: Frostwave Spell level 1",
-       "r3: Frostwave Spell level 2",
-       "r4: Frostwave Spell level 3",
-       "r5: Frostwave Spell level 4"
+       "r1: Frostwave Spell level 1",
+       "r2: Frostwave Spell level 2",
+       "r3: Frostwave Spell level 3",
+       "r4: Frostwave Spell level 4",
+       "r5: Frostwave Spell level 5"
       ]
      },
      {
       "name": "Lightning",
       "text": [
-       "r2: Shockwave Spell level 1; Static Shock Duration 6s",
-       "r3: Shockwave Spell level 2; Static Shock Duration 9s",
-       "r4: Shockwave Spell level 3; Static Shock Duration 12s",
-       "r5: Shockwave Spell level 4; Static Shock Duration 15s"
+       "r1: Shockwave Spell level 1; Static Shock Duration 3s",
+       "r2: Shockwave Spell level 2; Static Shock Duration 6s",
+       "r3: Shockwave Spell level 3; Static Shock Duration 9s",
+       "r4: Shockwave Spell level 4; Static Shock Duration 12s",
+       "r5: Shockwave Spell level 5; Static Shock Duration 15s"
       ]
      }
     ],
@@ -13249,6 +13547,7 @@
      {
       "name": "Frost",
       "text": [
+       "r1: Chilled Duration 3s",
        "r2: Chilled Duration 6s",
        "r3: Chilled Duration 9s",
        "r4: Chilled Duration 12s",
@@ -13258,6 +13557,7 @@
      {
       "name": "Lightning",
       "text": [
+       "r1: Static Shock Duration 3s",
        "r2: Static Shock Duration 6s",
        "r3: Static Shock Duration 9s",
        "r4: Static Shock Duration 12s",
@@ -13321,6 +13621,7 @@
      {
       "name": "Frost",
       "text": [
+       "r1: Frozen Trigger chance 3%",
        "r2: Frozen Trigger chance 6%",
        "r3: Frozen Trigger chance 9%",
        "r4: Frozen Trigger chance 12%",
@@ -13330,10 +13631,11 @@
      {
       "name": "Lightning",
       "text": [
-       "r2: Chain Lightning: Trigger chance 6%; Chain Lightning: Spell level 1",
-       "r3: Chain Lightning: Trigger chance 9%; Chain Lightning: Spell level 2",
-       "r4: Chain Lightning: Trigger chance 12%; Chain Lightning: Spell level 3",
-       "r5: Chain Lightning: Trigger chance 15%; Chain Lightning: Spell level 4"
+       "r1: Chain Lightning: Trigger chance 3%; Chain Lightning: Spell level 1",
+       "r2: Chain Lightning: Trigger chance 6%; Chain Lightning: Spell level 2",
+       "r3: Chain Lightning: Trigger chance 9%; Chain Lightning: Spell level 3",
+       "r4: Chain Lightning: Trigger chance 12%; Chain Lightning: Spell level 4",
+       "r5: Chain Lightning: Trigger chance 15%; Chain Lightning: Spell level 5"
       ]
      }
     ],
@@ -13366,6 +13668,7 @@
      "Physical projectile hits deal 2% increased damage against Frozen or Shocked enemies."
     ],
     "ranks": [
+     "r1: Damage bonus 2%",
      "r2: Damage bonus 4%",
      "r3: Damage bonus 6%",
      "r4: Damage bonus 8%",
@@ -13398,10 +13701,11 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
-     "r2: Prime Duration 7.5s; Shockwave Spell level 1; Cooldown 55s",
-     "r3: Prime Duration 10s; Shockwave Spell level 2; Cooldown 50s",
-     "r4: Prime Duration 12.5s; Shockwave Spell level 3; Cooldown 45s",
-     "r5: Prime Duration 15s; Shockwave Spell level 4; Cooldown 40s"
+     "r1: Prime Duration 5s; Shockwave Spell level 1; Cooldown 60s",
+     "r2: Prime Duration 7.5s; Shockwave Spell level 2; Cooldown 55s",
+     "r3: Prime Duration 10s; Shockwave Spell level 3; Cooldown 50s",
+     "r4: Prime Duration 12.5s; Shockwave Spell level 4; Cooldown 45s",
+     "r5: Prime Duration 15s; Shockwave Spell level 5; Cooldown 40s"
     ],
     "choices": [
      {
@@ -13417,6 +13721,7 @@
      {
       "name": "Frost",
       "text": [
+       "r1: Frozen Duration 3s",
        "r2: Frozen Duration 6s",
        "r3: Frozen Duration 9s",
        "r4: Frozen Duration 12s",
@@ -13426,10 +13731,11 @@
      {
       "name": "Lightning",
       "text": [
-       "r2: Shocked Duration 6s; Chain Lightning Spell level 1",
-       "r3: Shocked Duration 9s; Chain Lightning Spell level 2",
-       "r4: Shocked Duration 12s; Chain Lightning Spell level 3",
-       "r5: Shocked Duration 15s; Chain Lightning Spell level 4"
+       "r1: Shocked Duration 3s; Chain Lightning Spell level 1",
+       "r2: Shocked Duration 6s; Chain Lightning Spell level 2",
+       "r3: Shocked Duration 9s; Chain Lightning Spell level 3",
+       "r4: Shocked Duration 12s; Chain Lightning Spell level 4",
+       "r5: Shocked Duration 15s; Chain Lightning Spell level 5"
       ]
      }
     ],
@@ -13457,6 +13763,7 @@
      "Physical projectile hits against Frozen or Shocked enemies have a 5% chance to grant 1 Rapid Shot stack for 4s."
     ],
     "ranks": [
+     "r1: Rapid Shot Trigger chance 5%",
      "r2: Rapid Shot Trigger chance 10%",
      "r3: Rapid Shot Trigger chance 15%",
      "r4: Rapid Shot Trigger chance 20%",
@@ -13488,6 +13795,7 @@
      "Physical projectile hits have a 3% chance to apply 1 Wet stack for 4s."
     ],
     "ranks": [
+     "r1: Wet: Trigger chance 3%; Wet: Duration 4s",
      "r2: Wet: Trigger chance 6%; Wet: Duration 6s",
      "r3: Wet: Trigger chance 9%; Wet: Duration 8s",
      "r4: Wet: Trigger chance 12%; Wet: Duration 10s",
@@ -13519,10 +13827,11 @@
      "Enemy attacks have a 2% chance to trigger level 1 Shock at the attacker."
     ],
     "ranks": [
-     "r2: Shock: Trigger chance 4%; Shock: Spell level 1",
-     "r3: Shock: Trigger chance 6%; Shock: Spell level 2",
-     "r4: Shock: Trigger chance 8%; Shock: Spell level 3",
-     "r5: Shock: Trigger chance 10%; Shock: Spell level 4"
+     "r1: Shock: Trigger chance 2%; Shock: Spell level 1",
+     "r2: Shock: Trigger chance 4%; Shock: Spell level 2",
+     "r3: Shock: Trigger chance 6%; Shock: Spell level 3",
+     "r4: Shock: Trigger chance 8%; Shock: Spell level 4",
+     "r5: Shock: Trigger chance 10%; Shock: Spell level 5"
     ],
     "choices": [],
     "options": [],
@@ -13551,10 +13860,11 @@
      "When Wind Charge prevents an enemy attack, trigger level 1 Almighty Push."
     ],
     "ranks": [
-     "r2: Wind Charge Trigger chance 6%; Almighty Push Spell level 1",
-     "r3: Wind Charge Trigger chance 9%; Almighty Push Spell level 2",
-     "r4: Wind Charge Trigger chance 12%; Almighty Push Spell level 3",
-     "r5: Wind Charge Trigger chance 15%; Almighty Push Spell level 4"
+     "r1: Wind Charge Trigger chance 3%; Almighty Push Spell level 1",
+     "r2: Wind Charge Trigger chance 6%; Almighty Push Spell level 2",
+     "r3: Wind Charge Trigger chance 9%; Almighty Push Spell level 3",
+     "r4: Wind Charge Trigger chance 12%; Almighty Push Spell level 4",
+     "r5: Wind Charge Trigger chance 15%; Almighty Push Spell level 5"
     ],
     "choices": [
      {
@@ -13660,6 +13970,7 @@
      "Physical projectile hits deal 5% increased damage against Guided enemies."
     ],
     "ranks": [
+     "r1: Damage bonus 5%",
      "r2: Damage bonus 10%",
      "r3: Damage bonus 15%",
      "r4: Damage bonus 20%",
@@ -13707,6 +14018,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Mark Duration 3s; Cooldown 30s",
      "r2: Mark Duration 6s; Cooldown 30s",
      "r3: Mark Duration 9s; Cooldown 30s",
      "r4: Mark Duration 12s; Cooldown 30s",
@@ -13726,19 +14038,21 @@
      {
       "name": "Frost",
       "text": [
-       "r2: Frostwave Spell level 1; Frozen Duration 6s",
-       "r3: Frostwave Spell level 2; Frozen Duration 9s",
-       "r4: Frostwave Spell level 3; Frozen Duration 12s",
-       "r5: Frostwave Spell level 4; Frozen Duration 15s"
+       "r1: Frostwave Spell level 1; Frozen Duration 3s",
+       "r2: Frostwave Spell level 2; Frozen Duration 6s",
+       "r3: Frostwave Spell level 3; Frozen Duration 9s",
+       "r4: Frostwave Spell level 4; Frozen Duration 12s",
+       "r5: Frostwave Spell level 5; Frozen Duration 15s"
       ]
      },
      {
       "name": "Lightning",
       "text": [
-       "r2: Shockwave Spell level 1; Static Shock Duration 6s",
-       "r3: Shockwave Spell level 2; Static Shock Duration 9s",
-       "r4: Shockwave Spell level 3; Static Shock Duration 12s",
-       "r5: Shockwave Spell level 4; Static Shock Duration 15s"
+       "r1: Shockwave Spell level 1; Static Shock Duration 3s",
+       "r2: Shockwave Spell level 2; Static Shock Duration 6s",
+       "r3: Shockwave Spell level 3; Static Shock Duration 9s",
+       "r4: Shockwave Spell level 4; Static Shock Duration 12s",
+       "r5: Shockwave Spell level 5; Static Shock Duration 15s"
       ]
      }
     ],
@@ -13766,6 +14080,7 @@
      "Physical projectile hits reduce Cyclone's remaining cooldown by 0.5s."
     ],
     "ranks": [
+     "r1: Cooldown reduction 0.5s",
      "r2: Cooldown reduction 1s",
      "r3: Cooldown reduction 1.5s",
      "r4: Cooldown reduction 2s",
@@ -13798,10 +14113,11 @@
      "While Storm Charge is active, melee swings trigger level 1 Lightning Despair. Hits apply 1 Chilled stack for 3s."
     ],
     "ranks": [
-     "r2: Storm Charge: Trigger chance 10%; Storm Charge: Duration 6s; Storm Charge: Lightning Despair Spell level 1; Storm Charge: Chilled Duration 6s",
-     "r3: Storm Charge: Trigger chance 15%; Storm Charge: Duration 9s; Storm Charge: Lightning Despair Spell level 2; Storm Charge: Chilled Duration 9s",
-     "r4: Storm Charge: Trigger chance 20%; Storm Charge: Duration 12s; Storm Charge: Lightning Despair Spell level 3; Storm Charge: Chilled Duration 12s",
-     "r5: Storm Charge: Trigger chance 25%; Storm Charge: Duration 15s; Storm Charge: Lightning Despair Spell level 4; Storm Charge: Chilled Duration 15s"
+     "r1: Storm Charge: Trigger chance 5%; Storm Charge: Duration 3s; Storm Charge: Lightning Despair Spell level 1; Storm Charge: Chilled Duration 3s",
+     "r2: Storm Charge: Trigger chance 10%; Storm Charge: Duration 6s; Storm Charge: Lightning Despair Spell level 2; Storm Charge: Chilled Duration 6s",
+     "r3: Storm Charge: Trigger chance 15%; Storm Charge: Duration 9s; Storm Charge: Lightning Despair Spell level 3; Storm Charge: Chilled Duration 9s",
+     "r4: Storm Charge: Trigger chance 20%; Storm Charge: Duration 12s; Storm Charge: Lightning Despair Spell level 4; Storm Charge: Chilled Duration 12s",
+     "r5: Storm Charge: Trigger chance 25%; Storm Charge: Duration 15s; Storm Charge: Lightning Despair Spell level 5; Storm Charge: Chilled Duration 15s"
     ],
     "choices": [],
     "options": [],
@@ -13843,19 +14159,21 @@
      {
       "name": "Frost",
       "text": [
-       "r2: Icicle hits from Ice Pillar apply Chilled for 6s.; Ice Pillar Spell level 1",
-       "r3: Ice Pillar Spell level 2; Chilled Duration 9s",
-       "r4: Ice Pillar Spell level 3; Chilled Duration 12s",
-       "r5: Ice Pillar Spell level 4; Chilled Duration 15s"
+       "r1: Ice Pillar Spell level 1",
+       "r2: Ice Pillar Spell level 2; Icicle hits from Ice Pillar apply Chilled; Chilled Duration 6s",
+       "r3: Ice Pillar Spell level 3; Chilled Duration 9s",
+       "r4: Ice Pillar Spell level 4; Chilled Duration 12s",
+       "r5: Ice Pillar Spell level 5; Chilled Duration 15s"
       ]
      },
      {
       "name": "Lightning",
       "text": [
-       "r2: Ball Lightning hits from Lightning Pillar apply Static Shock for 6s.; Lightning Pillar Spell level 1",
-       "r3: Lightning Pillar Spell level 2; Static Shock Duration 9s",
-       "r4: Lightning Pillar Spell level 3; Static Shock Duration 12s",
-       "r5: Lightning Pillar Spell level 4; Static Shock Duration 15s"
+       "r1: Lightning Pillar Spell level 1",
+       "r2: Lightning Pillar Spell level 2; Ball Lightning hits from Lightning Pillar apply Static Shock; Static Shock Duration 6s",
+       "r3: Lightning Pillar Spell level 3; Static Shock Duration 9s",
+       "r4: Lightning Pillar Spell level 4; Static Shock Duration 12s",
+       "r5: Lightning Pillar Spell level 5; Static Shock Duration 15s"
       ]
      }
     ],
@@ -13883,6 +14201,7 @@
      "Killing an enemy with an ice or lightning spell has a 10% chance to grant 1 Rapid Shot stack for 2s."
     ],
     "ranks": [
+     "r1: Rapid Shot: Trigger chance 10%; Rapid Shot: Duration 2s",
      "r2: Rapid Shot: Trigger chance 20%; Rapid Shot: Duration 4s",
      "r3: Rapid Shot: Trigger chance 30%; Rapid Shot: Duration 6s",
      "r4: Rapid Shot: Trigger chance 40%; Rapid Shot: Duration 8s",
@@ -14073,10 +14392,11 @@
      "▸ Cooldown: 1.5s"
     ],
     "ranks": [
-     "r2: Ender Throw level 1; Cooldown 1.25s",
-     "r3: Ender Throw level 2; Cooldown 1s",
-     "r4: Ender Throw level 3; Cooldown 0.75s",
-     "r5: Ender Throw level 4; Cooldown 0.5s"
+     "r1: Ender Throw level 1; Cooldown 1.5s",
+     "r2: Ender Throw level 2; Cooldown 1.25s",
+     "r3: Ender Throw level 3; Cooldown 1s",
+     "r4: Ender Throw level 4; Cooldown 0.75s",
+     "r5: Ender Throw level 5; Cooldown 0.5s"
     ],
     "choices": [],
     "options": [],
@@ -14107,6 +14427,7 @@
      "▸ Repeat: 0.3s apart at 20% of the first shot’s damage"
     ],
     "ranks": [
+     "r1: Spread angle 12 degrees; Repeat: Interval 0.3s; Additional projectiles 2",
      "r2: Spread angle 10 degrees; Repeat: Interval 0.25s",
      "r3: Additional projectiles 3; Spread angle 8 degrees; Repeat: Interval 0.2s",
      "r4: Spread angle 7 degrees; Repeat: Interval 0.15s",
@@ -14139,10 +14460,11 @@
      "Each projectile fires at enemies within 5 blocks of you for up to 10s."
     ],
     "ranks": [
-     "r2: Magic Missile: Level 1; Magic Missile: Range 10 blocks",
-     "r3: Magic Missile: Level 2; Magic Missile: Range 15 blocks",
-     "r4: Magic Missile: Level 3; Magic Missile: Range 20 blocks",
-     "r5: Magic Missile: Level 4; Magic Missile: Range 25 blocks"
+     "r1: Magic Missile: Level 1; Magic Missile: Range 5 blocks",
+     "r2: Magic Missile: Level 2; Magic Missile: Range 10 blocks",
+     "r3: Magic Missile: Level 3; Magic Missile: Range 15 blocks",
+     "r4: Magic Missile: Level 4; Magic Missile: Range 20 blocks",
+     "r5: Magic Missile: Level 5; Magic Missile: Range 25 blocks"
     ],
     "choices": [],
     "options": [],
@@ -14173,6 +14495,7 @@
      "▸ Cooldown: 10s"
     ],
     "ranks": [
+     "r1: Catalytic Cask: Trigger chance 10%; Catalytic Cask: Cloud radius 2 blocks; Breakneck Brew Buffs: Duration added per pulse 1s; Breakneck Brew Buffs: Maximum duration 3s; Breakneck Brew Buffs: Maximum stacks 3; Breakneck Brew Buffs: Cooldown 10s",
      "r2: Catalytic Cask: Trigger chance 20%; Catalytic Cask: Cloud radius 4 blocks; Breakneck Brew Buffs: Duration added per pulse 2s; Breakneck Brew Buffs: Maximum duration 6s; Breakneck Brew Buffs: Maximum stacks 6; Breakneck Brew Buffs: Cooldown 8.75s",
      "r3: Catalytic Cask: Trigger chance 30%; Catalytic Cask: Cloud radius 6 blocks; Breakneck Brew Buffs: Duration added per pulse 3s; Breakneck Brew Buffs: Maximum duration 9s; Breakneck Brew Buffs: Maximum stacks 9; Breakneck Brew Buffs: Cooldown 7.5s",
      "r4: Catalytic Cask: Trigger chance 40%; Catalytic Cask: Cloud radius 8 blocks; Breakneck Brew Buffs: Duration added per pulse 4s; Breakneck Brew Buffs: Maximum duration 12s; Breakneck Brew Buffs: Maximum stacks 12; Breakneck Brew Buffs: Cooldown 6.25s",
@@ -14209,6 +14532,7 @@
      "Hits from Thousand Knives or Dancing Daggers have a 15% chance to reset the cooldown of Thousand Knives."
     ],
     "ranks": [
+     "r1: Reset chance 15%",
      "r2: Reset chance 30%",
      "r3: Reset chance 45%",
      "r4: Reset chance 60%",
@@ -14246,6 +14570,7 @@
      "▸ Cooldown: 10s"
     ],
     "ranks": [
+     "r1: Shatter Cask: Trigger chance 10%; Shatter Cask: Cloud radius 2 blocks; Shatterflask Debuffs: Duration added per pulse 1s; Shatterflask Debuffs: Maximum duration 3s; Shatterflask Debuffs: Maximum stacks 1; Added to the pool: Cooldown 10s",
      "r2: Shatter Cask: Trigger chance 20%; Shatter Cask: Cloud radius 4 blocks; Shatterflask Debuffs: Duration added per pulse 2s; Shatterflask Debuffs: Maximum duration 6s; Shatterflask Debuffs: Maximum stacks 2; Added to the pool: Weakness; Added to the pool: Abyssal Curse; Added to the pool: Cooldown 8.75s",
      "r3: Shatter Cask: Trigger chance 30%; Shatter Cask: Cloud radius 6 blocks; Shatterflask Debuffs: Duration added per pulse 3s; Shatterflask Debuffs: Maximum duration 9s; Shatterflask Debuffs: Maximum stacks 3; Added to the pool: Bleeding; Added to the pool: Cooldown 7.5s",
      "r4: Shatter Cask: Trigger chance 40%; Shatter Cask: Cloud radius 8 blocks; Shatterflask Debuffs: Duration added per pulse 4s; Shatterflask Debuffs: Maximum duration 12s; Shatterflask Debuffs: Maximum stacks 4; Added to the pool: Gravity Well; Added to the pool: Cooldown 6.25s",
@@ -14282,6 +14607,7 @@
      "▸ Cooldown: 3s"
     ],
     "ranks": [
+     "r1: Invisibility chance 5%; Death Sentence damage 10% more; Added to the pool: Cooldown 3s",
      "r2: Invisibility chance 10%; Death Sentence damage 15% more; Added to the pool: Weakness; Added to the pool: Abyssal Curse; Added to the pool: Cooldown 3s",
      "r3: Invisibility chance 15%; Death Sentence damage 20% more; Added to the pool: Bleeding; Added to the pool: Cooldown 3s",
      "r4: Invisibility chance 20%; Death Sentence damage 25% more; Added to the pool: Gravity Well; Added to the pool: Cooldown 3s",
@@ -14318,10 +14644,11 @@
      "While you have Diversion, dagger swings trigger level 1 Magic Missile."
     ],
     "ranks": [
-     "r2: Magic Missile level 1",
-     "r3: Magic Missile level 2",
-     "r4: Magic Missile level 3",
-     "r5: Magic Missile level 4"
+     "r1: Magic Missile level 1",
+     "r2: Magic Missile level 2",
+     "r3: Magic Missile level 3",
+     "r4: Magic Missile level 4",
+     "r5: Magic Missile level 5"
     ],
     "choices": [],
     "options": [],
@@ -14360,6 +14687,7 @@
      "▸ Cooldown: 20s"
     ],
     "ranks": [
+     "r1: Cooldown 20s",
      "r2: Cooldown 17.5s",
      "r3: Cooldown 15s",
      "r4: Cooldown 12.5s",
@@ -14397,6 +14725,7 @@
      "▸ Cooldown: 10s"
     ],
     "ranks": [
+     "r1: Shatter Cask radius 2 blocks; Shatterflask Debuffs: Stacks per pulse 1; Shatterflask Debuffs: Duration added per pulse 1s; Shatterflask Debuffs: Maximum duration 3s; Shatterflask Debuffs: Maximum stacks 1; Added to the pool: Cooldown 10s",
      "r2: Shatter Cask radius 4 blocks; Shatterflask Debuffs: Stacks per pulse 2; Shatterflask Debuffs: Duration added per pulse 2s; Shatterflask Debuffs: Maximum duration 6s; Shatterflask Debuffs: Maximum stacks 2; Added to the pool: Weakness; Added to the pool: Abyssal Curse; Added to the pool: Cooldown 8.75s",
      "r3: Shatter Cask radius 6 blocks; Shatterflask Debuffs: Stacks per pulse 3; Shatterflask Debuffs: Duration added per pulse 3s; Shatterflask Debuffs: Maximum duration 9s; Shatterflask Debuffs: Maximum stacks 3; Added to the pool: Bleeding; Added to the pool: Cooldown 7.5s",
      "r4: Shatter Cask radius 8 blocks; Shatterflask Debuffs: Stacks per pulse 4; Shatterflask Debuffs: Duration added per pulse 4s; Shatterflask Debuffs: Maximum duration 12s; Shatterflask Debuffs: Maximum stacks 4; Added to the pool: Gravity Well; Added to the pool: Cooldown 6.25s",
@@ -14429,6 +14758,7 @@
      "Each kill adds 1 stack and 1s, up to 2 stacks and 5s."
     ],
     "ranks": [
+     "r1: Radius 2 blocks; Regeneration: Duration added per kill 1s; Regeneration: Maximum duration 5s; Regeneration: Maximum stacks 2",
      "r2: Radius 4 blocks; Regeneration: Duration added per kill 2s; Regeneration: Maximum duration 10s; Regeneration: Maximum stacks 4",
      "r3: Radius 6 blocks; Regeneration: Duration added per kill 3s; Regeneration: Maximum duration 15s; Regeneration: Maximum stacks 6",
      "r4: Radius 8 blocks; Regeneration: Duration added per kill 4s; Regeneration: Maximum duration 20s; Regeneration: Maximum stacks 8",
@@ -14463,6 +14793,7 @@
      "▸ Cooldown: 30s, starts when Inverted Gravity ends"
     ],
     "ranks": [
+     "r1: Inverted Gravity duration 8s; Cooldown 30s",
      "r2: Inverted Gravity duration 10s; Cooldown 25s",
      "r3: Inverted Gravity duration 12s; Cooldown 20s",
      "r4: Inverted Gravity duration 14s; Cooldown 15s",
@@ -14496,6 +14827,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Allied Apothecarist Max Health 20% of yours; Ender Battle Banner radius 4 blocks; Cooldown 30s",
      "r2: Allied Apothecarist Max Health 40% of yours; Ender Battle Banner radius 5 blocks; Cooldown 30s",
      "r3: Allied Apothecarist Max Health 60% of yours; Ender Battle Banner radius 6 blocks; Cooldown 30s",
      "r4: Allied Apothecarist Max Health 80% of yours; Ender Battle Banner radius 7 blocks; Cooldown 30s",
@@ -14666,6 +14998,7 @@
      "Claw hits grant 1 Bloodlust. Gain 1% increased Attack Speed per 20 points of Bloodlust."
     ],
     "ranks": [
+     "r1: Bloodlust per Claw hit 1; Increased Attack Speed per 20 points of Bloodlust 1%",
      "r2: Bloodlust per Claw hit 2; Increased Attack Speed per 20 points of Bloodlust 2%",
      "r3: Bloodlust per Claw hit 3; Increased Attack Speed per 20 points of Bloodlust 3%",
      "r4: Bloodlust per Claw hit 4; Increased Attack Speed per 20 points of Bloodlust 4%",
@@ -14702,6 +15035,7 @@
      "Each Claw swing has a 25% chance to trigger Blood Needles I. Blood Needles deals 1% increased damage per 5 points of Bloodlust."
     ],
     "ranks": [
+     "r1: Increased Blood Needles damage per 5 points of Bloodlust 1%",
      "r2: Increased Blood Needles damage per 5 points of Bloodlust 2%",
      "r3: Increased Blood Needles damage per 5 points of Bloodlust 3%",
      "r4: Increased Blood Needles damage per 5 points of Bloodlust 4%",
@@ -14738,6 +15072,7 @@
      "Each Claw hit has a 5% chance to apply Bleeding for 4s."
     ],
     "ranks": [
+     "r1: Bleeding chance 5%",
      "r2: Bleeding chance 10%",
      "r3: Bleeding chance 15%",
      "r4: Bleeding chance 20%",
@@ -14780,6 +15115,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Bloodlust cost 50; Invisibility duration 10s; Cooldown 60s",
      "r2: Bloodlust cost 40; Invisibility duration 12.5s; Cooldown 60s",
      "r3: Bloodlust cost 30; Invisibility duration 15s; Cooldown 60s",
      "r4: Bloodlust cost 20; Invisibility duration 17.5s; Cooldown 60s",
@@ -14822,6 +15158,7 @@
      "▸ Stack limit: 1"
     ],
     "ranks": [
+     "r1: Lesser Speed stack limit 1",
      "r2: Lesser Speed stack limit 2",
      "r3: Lesser Speed stack limit 3",
      "r4: Lesser Speed stack limit 4",
@@ -14859,6 +15196,7 @@
      "▸ Stack limit: 1"
     ],
     "ranks": [
+     "r1: Lesser Haste stack limit 1",
      "r2: Lesser Haste stack limit 2",
      "r3: Lesser Haste stack limit 3",
      "r4: Lesser Haste stack limit 4",
@@ -14895,6 +15233,7 @@
      "If your Eviscerate target has Bleeding, Claw hits against them heal you for 2% of the damage dealt."
     ],
     "ranks": [
+     "r1: Healing 2% of damage dealt",
      "r2: Healing 4% of damage dealt",
      "r3: Healing 6% of damage dealt",
      "r4: Healing 8% of damage dealt",
@@ -14939,6 +15278,7 @@
      "▸ Cooldown: 30s"
     ],
     "ranks": [
+     "r1: Bats summoned 2; Bleeding chance per hit 20%; Cooldown 30s",
      "r2: Bats summoned 4; Bleeding chance per hit 40%; Cooldown 30s",
      "r3: Bats summoned 6; Bleeding chance per hit 60%; Cooldown 30s",
      "r4: Bats summoned 8; Bleeding chance per hit 80%; Cooldown 30s",
@@ -14971,6 +15311,7 @@
      "The burst applies Bleeding to other enemies within 1 block for 2s."
     ],
     "ranks": [
+     "r1: Bleeding: Burst chance per second left 1%; Bleeding: Duration on nearby enemies 2s; Bleeding: Burst radius 1 blocks",
      "r2: Bleeding: Burst chance per second left 2%; Bleeding: Duration on nearby enemies 4s; Bleeding: Burst radius 2 blocks",
      "r3: Bleeding: Burst chance per second left 3%; Bleeding: Duration on nearby enemies 6s; Bleeding: Burst radius 3 blocks",
      "r4: Bleeding: Burst chance per second left 4%; Bleeding: Duration on nearby enemies 8s; Bleeding: Burst radius 4 blocks",
@@ -15003,6 +15344,7 @@
      "▸ Cooldown: 120s"
     ],
     "ranks": [
+     "r1: Cooldown 120s; Blood Pillar level I",
      "r2: Blood Pillar level II; Cooldown 105s",
      "r3: Blood Pillar level III; Cooldown 90s",
      "r4: Blood Pillar level IV; Cooldown 75s",
@@ -15041,6 +15383,7 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
+     "r1: Bloodlust per 1s of flight 20; Cooldown 60s",
      "r2: Bloodlust per 1s of flight 17.5; Cooldown 60s",
      "r3: Bloodlust per 1s of flight 15; Cooldown 60s",
      "r4: Bloodlust per 1s of flight 12.5; Cooldown 60s",
@@ -15074,6 +15417,7 @@
      "▸ Range: 5 blocks"
     ],
     "ranks": [
+     "r1: Range 5 blocks; Blood Needles level I",
      "r2: Range 10 blocks; Blood Needles level II",
      "r3: Range 15 blocks; Blood Needles level III",
      "r4: Range 20 blocks; Blood Needles level IV",
@@ -15115,6 +15459,7 @@
      "Kills with Blood spell projectiles reduce Obelisk Of Flesh’s cooldown by 1s."
     ],
     "ranks": [
+     "r1: Obelisk Of Flesh cooldown reduction 1s",
      "r2: Obelisk Of Flesh cooldown reduction 2s",
      "r3: Obelisk Of Flesh cooldown reduction 3s",
      "r4: Obelisk Of Flesh cooldown reduction 4s",
@@ -15300,6 +15645,7 @@
      "Gain 1% Thunder Clap Charge on melee hits with Modular Knuckles and on Spinebreakers."
     ],
     "ranks": [
+     "r1: Thunder Clap Charge per hit 1%",
      "r2: Thunder Clap Charge per hit 2%",
      "r3: Thunder Clap Charge per hit 3%",
      "r4: Thunder Clap Charge per hit 4%",
@@ -15336,6 +15682,7 @@
      "Melee hits have a 10% chance to add 1 stack of Static Shock for 5s, up to 2 stacks."
     ],
     "ranks": [
+     "r1: Static Shock: Chance per melee hit 10%; Static Shock: Duration 5s; Static Shock: Maximum stacks 2",
      "r2: Static Shock: Chance per melee hit 20%; Static Shock: Duration 6.25s; Static Shock: Maximum stacks 4",
      "r3: Static Shock: Chance per melee hit 30%; Static Shock: Duration 7.5s; Static Shock: Maximum stacks 6",
      "r4: Static Shock: Chance per melee hit 40%; Static Shock: Duration 8.75s; Static Shock: Maximum stacks 8",
@@ -15367,6 +15714,7 @@
      "Leg Sweep hits apply Stunned for 2s."
     ],
     "ranks": [
+     "r1: Stunned duration 2s",
      "r2: Stunned duration 4s",
      "r3: Stunned duration 6s",
      "r4: Stunned duration 8s",
@@ -15408,6 +15756,7 @@
      "Spinebreakers have a 20% chance to apply Knockdown for 5s."
     ],
     "ranks": [
+     "r1: Knockdown: Chance per Spinebreaker 20%; Knockdown: Duration 5s",
      "r2: Knockdown: Chance per Spinebreaker 40%; Knockdown: Duration 6.25s",
      "r3: Knockdown: Chance per Spinebreaker 60%; Knockdown: Duration 7.5s",
      "r4: Knockdown: Chance per Spinebreaker 80%; Knockdown: Duration 8.75s",
@@ -15444,8 +15793,9 @@
      "Hold [Jump] when Flash Kick hits. When the kick ends, trigger Wind Jump 1."
     ],
     "ranks": [
-     "r2: Wind Jump level 1",
-     "r3: Wind Jump level 2"
+     "r1: Wind Jump level 1",
+     "r2: Wind Jump level 2",
+     "r3: Wind Jump level 3"
     ],
     "choices": [],
     "options": [],
@@ -15474,10 +15824,11 @@
      "Spend 100% Thunder Clap Charge to teleport to the enemy and trigger Lightning Slash 1."
     ],
     "ranks": [
-     "r2: Lightning Slash level 1; Thunder Clap Charge cost 87.5%",
-     "r3: Lightning Slash level 2; Thunder Clap Charge cost 75%",
-     "r4: Lightning Slash level 3; Thunder Clap Charge cost 62.5%",
-     "r5: Lightning Slash level 4; Thunder Clap Charge cost 50%"
+     "r1: Lightning Slash level 1; Thunder Clap Charge cost 100%",
+     "r2: Lightning Slash level 2; Thunder Clap Charge cost 87.5%",
+     "r3: Lightning Slash level 3; Thunder Clap Charge cost 75%",
+     "r4: Lightning Slash level 4; Thunder Clap Charge cost 62.5%",
+     "r5: Lightning Slash level 5; Thunder Clap Charge cost 50%"
     ],
     "choices": [],
     "options": [],
@@ -15505,6 +15856,7 @@
      "The Elbow Drop wave has a 10% chance to execute enemies with Stunned or Knockdown, consuming the effect."
     ],
     "ranks": [
+     "r1: Execute chance 10%",
      "r2: Execute chance 20%",
      "r3: Execute chance 30%",
      "r4: Execute chance 40%",
@@ -15536,10 +15888,11 @@
      "Once per Drop Kick, hitting an enemy with Static Shock or Stunned has a 35% chance to trigger Shockwave 1 at the enemy."
     ],
     "ranks": [
-     "r2: Shockwave: Chance 45%; Shockwave: Level 1",
-     "r3: Shockwave: Chance 55%; Shockwave: Level 2",
-     "r4: Shockwave: Chance 65%; Shockwave: Level 3",
-     "r5: Shockwave: Chance 75%; Shockwave: Level 4"
+     "r1: Shockwave: Chance 35%; Shockwave: Level 1",
+     "r2: Shockwave: Chance 45%; Shockwave: Level 2",
+     "r3: Shockwave: Chance 55%; Shockwave: Level 3",
+     "r4: Shockwave: Chance 65%; Shockwave: Level 4",
+     "r5: Shockwave: Chance 75%; Shockwave: Level 5"
     ],
     "choices": [],
     "options": [],
@@ -15572,6 +15925,7 @@
      "Shockwave kills have a 10% chance to summon a Lightning Ray Hydra."
     ],
     "ranks": [
+     "r1: Lightning Ray Hydra summon chance 10%",
      "r2: Lightning Ray Hydra summon chance 20%",
      "r3: Lightning Ray Hydra summon chance 30%",
      "r4: Lightning Ray Hydra summon chance 40%",
@@ -15609,10 +15963,11 @@
      "▸ Cooldown: 60s"
     ],
     "ranks": [
-     "r2: Lightning Shockwave Cask level 1; Cooldown 50s",
-     "r3: Lightning Shockwave Cask level 2; Cooldown 40s",
-     "r4: Lightning Shockwave Cask level 3; Cooldown 30s",
-     "r5: Lightning Shockwave Cask level 4; Cooldown 20s"
+     "r1: Lightning Shockwave Cask level 1; Cooldown 60s",
+     "r2: Lightning Shockwave Cask level 2; Cooldown 50s",
+     "r3: Lightning Shockwave Cask level 3; Cooldown 40s",
+     "r4: Lightning Shockwave Cask level 4; Cooldown 30s",
+     "r5: Lightning Shockwave Cask level 5; Cooldown 20s"
     ],
     "choices": [],
     "options": [],
@@ -15645,6 +16000,7 @@
      "Elbow Drop hits on shackled enemies trigger a level I Wave Spell of the restraint’s school."
     ],
     "ranks": [
+     "r1: Wave Spell level I",
      "r2: Wave Spell level II",
      "r3: Wave Spell level III",
      "r4: Wave Spell level IV",
@@ -15678,10 +16034,11 @@
      "▸ Cooldown: 20s"
     ],
     "ranks": [
-     "r2: Elbow Drop Prime Duration 6.25s; Lightning Shockwave Cask level 1; Cooldown 18.75s",
-     "r3: Elbow Drop Prime Duration 7.5s; Lightning Shockwave Cask level 2; Cooldown 17.5s",
-     "r4: Elbow Drop Prime Duration 8.75s; Lightning Shockwave Cask level 3; Cooldown 16.25s",
-     "r5: Elbow Drop Prime Duration 10s; Lightning Shockwave Cask level 4; Cooldown 15s"
+     "r1: Elbow Drop Prime Duration 5s; Lightning Shockwave Cask level 1; Cooldown 20s",
+     "r2: Elbow Drop Prime Duration 6.25s; Lightning Shockwave Cask level 2; Cooldown 18.75s",
+     "r3: Elbow Drop Prime Duration 7.5s; Lightning Shockwave Cask level 3; Cooldown 17.5s",
+     "r4: Elbow Drop Prime Duration 8.75s; Lightning Shockwave Cask level 4; Cooldown 16.25s",
+     "r5: Elbow Drop Prime Duration 10s; Lightning Shockwave Cask level 5; Cooldown 15s"
     ],
     "choices": [],
     "options": [],
@@ -15710,6 +16067,7 @@
      "The rebound primes Elbow Drop for 5s. The primed Elbow Drop deals 1.5 times its usual damage and counts as a War Cry."
     ],
     "ranks": [
+     "r1: Elbow Drop: Prime Duration 5s; Elbow Drop: Damage multiplier 1.5",
      "r2: Elbow Drop: Prime Duration 6.25s; Elbow Drop: Damage multiplier 2",
      "r3: Elbow Drop: Prime Duration 7.5s; Elbow Drop: Damage multiplier 2.5",
      "r4: Elbow Drop: Prime Duration 8.75s; Elbow Drop: Damage multiplier 3",
@@ -15747,10 +16105,11 @@
      "A primed hit triggers Lightning Chain Grapple 1 on the surviving enemy after 0.5s."
     ],
     "ranks": [
-     "r2: Drop Kick Prime Duration 6.25s; Lightning Chain Grapple level 1",
-     "r3: Drop Kick Prime Duration 7.5s; Lightning Chain Grapple level 2",
-     "r4: Drop Kick Prime Duration 8.75s; Lightning Chain Grapple level 3",
-     "r5: Drop Kick Prime Duration 10s; Lightning Chain Grapple level 4"
+     "r1: Drop Kick Prime Duration 5s; Lightning Chain Grapple level 1",
+     "r2: Drop Kick Prime Duration 6.25s; Lightning Chain Grapple level 2",
+     "r3: Drop Kick Prime Duration 7.5s; Lightning Chain Grapple level 3",
+     "r4: Drop Kick Prime Duration 8.75s; Lightning Chain Grapple level 4",
+     "r5: Drop Kick Prime Duration 10s; Lightning Chain Grapple level 5"
     ],
     "choices": [],
     "options": [],
@@ -15778,6 +16137,7 @@
      "A War Cry kill raises a Lightning Pillar at the enemy for 3s while no pillar is active."
     ],
     "ranks": [
+     "r1: Lightning Pillar duration 3s",
      "r2: Lightning Pillar duration 6s",
      "r3: Lightning Pillar duration 9s",
      "r4: Lightning Pillar duration 12s",

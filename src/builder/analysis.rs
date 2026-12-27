@@ -87,7 +87,10 @@ fn verb(names: &[String], plural: &str) -> String {
 /// 0 to 5 on a scale where each step is a multiple of the one before.
 fn grade(value: f64, zero: f64, five: f64) -> f64 {
     let v = (value.max(1e-9) / zero).ln() / (five / zero).ln() * 5.0;
-    (v.clamp(0.0, 5.0) * 2.0).round() / 2.0
+    halves(v.clamp(0.0, 5.0))
+}
+fn halves(score: f64) -> f64 {
+    (score * 2.0).round() / 2.0
 }
 
 pub fn analyse(c: &Catalog, b: &Build, r: &Report) -> Analysis {
@@ -146,7 +149,7 @@ pub fn analyse(c: &Catalog, b: &Build, r: &Report) -> Analysis {
     // Moving and reaching.
     let moves = mentions(c, b, &["dash", "leap", "teleport", "combat roll", "movement speed", "lunge"]);
     let speed = s.value("Movement speed") / 0.1;
-    let score = ((speed - 1.0).max(0.0) * 5.0 + moves.len() as f64).min(5.0);
+    let score = halves(((speed - 1.0).max(0.0) * 5.0 + moves.len() as f64).min(5.0));
     let why = if moves.is_empty() { format!("{}% movement speed", (speed * 100.0).round()) } else { some(&moves) };
     a.ratings.push(Rating { name: "Mobility".into(), score, why });
     if moves.len() >= 3 {
