@@ -185,9 +185,9 @@ test.describe('on a phone', () => {
     const sheet = page.getByRole('dialog', {name: 'Results'});
     await expect(sheet.getByTestId('dps')).toHaveText('764');
     await sheet.getByRole('link', {name: /^Weapon/}).tap(long);
-    await expect(page).toHaveURL('/build/gear?slot=weapon');
+    await expect(page).toHaveURL('/build/gear?slot=weapon&make=ready');
     await expect(page.getByRole('dialog', {name: 'Results'})).toHaveCount(0);
-    await page.getByRole('dialog', {name: 'Swaps for Weapon'}).getByRole('button', {name: 'Close'}).tap();
+    await page.getByRole('dialog', {name: 'Weapon', exact: true}).getByRole('button', {name: 'Close'}).tap();
     await main(page).getByRole('button', {name: 'Results'}).tap();
     await sheet.getByRole('button', {name: 'Close'}).tap();
     await expect(page.getByRole('dialog')).toHaveCount(0);

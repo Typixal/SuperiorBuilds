@@ -58,7 +58,7 @@ test('what shows as +2 comes before what shows as +1, however close they are', (
 test('swaps leave out what is worn in this place', () => {
   const ring = (id: string) => item({id, name: id, category: 'Curio', kind: 'Ring', damage: null, speed: null, slots: ['ring']});
   const catalog = {items: [ring('a'), ring('b'), ring('c'), ring('d'), item({id: 'sword'})], weapons: []} as unknown as Catalog, b = build(['ring', 'a'], ['ring', 'b']), slot = slotAt(b, 'ring-1');
-  const all = choicesFor(catalog, b, slot, 'diamond', [{a: 0, b: 9, c: 3, d: 5}]);
+  const all = choicesFor(catalog, b, slot, {a: 0, b: 9, c: 3, d: 5});
   expect(all.map(c => c.id)).toEqual(['a', 'b', 'c', 'd']);
   expect(all.find(c => c.id === 'a')!.worn).toBe(true);
   expect(swapsFor(all).map(c => c.id)).toEqual(['b', 'd', 'c']);

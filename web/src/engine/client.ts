@@ -54,19 +54,26 @@ export const isReplaced = (error: unknown): boolean => error instanceof Replaced
 
 const newest = new Map<string, object>();
 let queue: Promise<unknown> = Promise.resolve();
-/** How much each choice for a place would change the damage per second, by id. A newer request for the same place replaces an older one
- *  from the same `list` of the page. */
-export function rank(build: Build, place: Place, list = ''): Promise<Record<string, number>> {
-  const slot = JSON.stringify([list, place.kind, place.on, place.n, place.path, place.whole, place.rarity, place.material]), me = {};
-  const check = () => { if (newest.get(slot) !== me) throw new Replaced('Ranked again since.'); };
-  newest.set(slot, me);
+/** Runs one ranking after the other. A newer one with the same name replaces an older one. */
+function inTurn(name: string, run: () => Promise<Record<string, number>>): Promise<Record<string, number>> {
+  const me = {}, check = () => { if (newest.get(name) !== me) throw new Replaced('Ranked again since.'); };
+  newest.set(name, me);
   // One at a time, so that a replaced one that has not begun costs nothing.
   const answer = queue.then(async () => {
     check();
-    const {gains} = await ranker.ask('POST', '/api/builder/rank', {build, place});
+    const gains = await run();
     check();
     return gains;
   });
   queue = answer.catch(() => {});
   return answer;
 }
+/** How much each choice for a place would change the damage per second, by id. A newer request for the same place replaces an older one
+ *  from the same `list` of the page. */
+export const rank = (build: Build, place: Place, list = '') => inTurn(JSON.stringify([list, place.kind, place.on, place.n, place.path, place.whole, place.rarity, place.material]),
+  async () => (await ranker.ask('POST', '/api/builder/rank', {build, place})).gains);
+/** The same for changed builds of the page's own making. `name` says what they are. */
+export const rankThese = (build: Build, name: string, changed: Record<string, Build>, list = '') => inTurn(JSON.stringify([list, name]), async () => {
+  const {builds: [now, ...rows]} = await ranker.ask('POST', '/api/builder/summary', {builds: [build, ...Object.values(changed)]}) as {builds: {dps: number}[]};
+  return Object.fromEntries(Object.keys(changed).map((id, n) => [id, rows[n]!.dps - now!.dps]));
+});

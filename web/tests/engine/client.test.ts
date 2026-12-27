@@ -121,3 +121,13 @@ test('a failed ranking does not hold up the next', async () => {
   await expect(bad).rejects.toThrow('Nothing to rank there.');
   expect(Object.keys(await good).length).toBeGreaterThan(0);
 });
+
+test('builds of the page are ranked against the one they came from', async () => {
+  const build = await engine.readyBuild(0), bare = {...build, weapon: {...build.weapon, parts: null}};
+  const gains = await engine.rankThese(build, 'bare', {bare, same: build});
+  expect(Math.round(gains.bare!)).toBe(129 - 764);
+  expect(gains.same).toBe(0);
+  const one = engine.rankThese(build, 'bare', {bare}), two = engine.rankThese(build, 'bare', {bare});
+  await expect(one).rejects.toSatisfy(engine.isReplaced);
+  await two;
+});

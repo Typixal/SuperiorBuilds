@@ -1,12 +1,12 @@
 import {expect, test} from 'vitest';
-import {adds, choicesFor, materialOf, placesOf, swapsFor} from '../src/pages/Builder/choices';
+import {adds, choicesFor, placesOf, swapsFor} from '../src/pages/Builder/choices';
 import {slotsOf} from '../src/pages/Builder/slots';
 import {catalog, rank, readyBuild} from './engine/real';
 
 const chain = readyBuild(0);
 const swaps = (key: string) => {
-  const slot = slotsOf(chain).find(s => s.key === key)!, material = materialOf(chain);
-  return swapsFor(choicesFor(catalog, chain, slot, material, placesOf(chain, slot, material).map(p => rank(chain, p))));
+  const slot = slotsOf(chain).find(s => s.key === key)!;
+  return swapsFor(choicesFor(catalog, chain, slot, rank(chain, placesOf(chain, slot)[0]!)));
 };
 
 test('in every slot of "Execution chain" no shown number is higher than the one before it', () => {
@@ -27,7 +27,7 @@ test('hands has 13 swaps, with what the other hand wears and without what this o
 });
 
 test('places with the same kind and the same item are ranked once', () => {
-  const asked = (key: string) => JSON.stringify(placesOf(chain, slotsOf(chain).find(s => s.key === key)!, 'diamond'));
+  const asked = (key: string) => JSON.stringify(placesOf(chain, slotsOf(chain).find(s => s.key === key)!));
   expect(asked('talent-1')).toBe(asked('talent-2'));
   expect(asked('hands-1')).not.toBe(asked('hands-2'));
   expect(new Set(slotsOf(chain).filter(s => s.on === 'curio').map(s => asked(s.key))).size, 'three kinds are there twice and empty').toBe(22);

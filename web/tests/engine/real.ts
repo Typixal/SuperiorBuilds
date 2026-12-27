@@ -13,3 +13,5 @@ export const catalog: Catalog = ask('GET', 'catalog');
 export const readyBuild = (n: number): Build => ask('GET', `combos/${n}`);
 export const rank = (build: Build, place: Place): Record<string, number> => ask('POST', 'rank', {build, place}).gains;
 export const evaluate = (build: Build): Evaluation => ask('POST', 'evaluate', build);
+/** The damage of each build. */
+export const summaries = (builds: Build[]): number[] => ask('POST', 'summary', {builds}).builds.map((b: {dps: number}) => b.dps);

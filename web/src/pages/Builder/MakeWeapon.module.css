@@ -1,0 +1,78 @@
+.quiet { color: var(--mut); font-size: 14px; line-height: 1.4; }
+.none { display: grid; justify-items: start; gap: 10px; padding: 10px 2px; color: var(--mut); }
+
+.kinds { flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-control); background: var(--well); }
+/* The border is see-through, so the whole height of the strip can be pressed. */
+.kinds button { min-height: 48px; padding: 0 8px; border: 3px solid transparent; border-radius: var(--r-control); background-clip: padding-box; color: var(--mut); font-weight: 600; line-height: 1.2; text-align: center; transition: color 150ms; }
+.kinds button:hover { color: var(--ink); }
+.kinds [aria-pressed='true'] { background-color: var(--sel); color: var(--ink); }
+
+.steps { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.steps button { min-width: 0; min-height: 56px; padding: 7px 12px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--card); line-height: 1.25; text-align: left; transition: border-color 150ms; }
+.steps button:hover:not(:disabled) { border-color: var(--mut); }
+.steps [aria-pressed='true'] { border-color: var(--ac); background: var(--sel); }
+.steps button:disabled { cursor: default; opacity: 0.55; }
+.steps button > span { display: block; color: var(--mut); font-size: 13px; }
+/* One line, so that a long name moves nothing. The box below has it in full. */
+.steps b { display: block; overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+
+.find { flex: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.find > * { flex: 1 1 130px; }
+.about { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.about > :first-child { flex: 1 1 200px; }
+.basic { flex: none; height: 44px; padding: 0 14px; border: 1px solid var(--chip-line); border-radius: var(--r-control); background: var(--chip); font-weight: 600; transition: background-color 150ms; }
+.basic:hover { background: var(--chip-over); }
+.basic[aria-pressed='true'] { border-color: transparent; background: var(--fill); color: var(--on); }
+
+/* As high as fits beside the equipped gear. */
+.list { flex: none; position: relative; max-height: max(262px, 100dvh - 778px); overflow-y: auto; scrollbar-width: thin; }
+.list[data-old] .change { opacity: 0.45; }
+.list h4 { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 8px 10px 4px; font-size: 16px; font-weight: 700; line-height: 1.25; }
+.list h4 span { color: var(--mut); font-size: 14px; font-weight: 500; }
+.pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px; }
+.line { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 48px; padding: 4px 9px; border: 1px solid transparent; border-radius: 9px; text-align: left; outline-offset: -2px; }
+.line:hover, .line[data-shown] { background: var(--up); }
+.line > :first-child { flex: 1; min-width: 0; line-height: 1.22; overflow-wrap: break-word; }
+.line > :first-child b { display: block; font-weight: 600; }
+.line > :first-child span { color: var(--mut); font-size: 13px; }
+.change { flex: none; font-size: 14px; line-height: 1.2; white-space: nowrap; transition: opacity 150ms; }
+.change > b { color: var(--ac); font-weight: 700; }
+:is(.line, .tile)[aria-pressed='true'] { border-color: var(--ac); background: var(--sel); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px; padding: 2px; }
+.tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 7px 2px 6px; border: 1px solid transparent; border-radius: 10px; outline-offset: -2px; }
+.tile[data-shown] { background: var(--up); }
+.pic { flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border: 1px solid var(--line); border-radius: var(--r-tile); background: var(--tile); transition: border-color 150ms; }
+.tile:hover .pic, .tile[data-shown] .pic { border-color: var(--mut); }
+.what { max-width: 100%; font-size: 13px; line-height: 1.2; text-align: center; overflow-wrap: break-word; }
+.best { position: absolute; left: 50%; top: 1px; transform: translateX(-50%); padding: 1px 6px; border-radius: 5px; background: var(--fill); color: var(--on); font-size: 13px; font-weight: 700; line-height: 1.25; }
+
+.stuff { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: 0 10px 4px; color: var(--mut); font-size: 14px; }
+.stuff label { flex: 0 1 196px; color: var(--ink); font-size: 15px; }
+
+.box { container: weapon / inline-size; flex: none; min-height: 176px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.top { display: flex; align-items: center; gap: 10px 14px; }
+.shot { flex: none; display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 10px; background: var(--tile); }
+.name { flex: 1 1 110px; min-width: 0; line-height: 1.25; }
+.name h4 { margin: 0; font-size: 18px; line-height: 1.15; overflow-wrap: anywhere; }
+.name span { color: var(--mut); font-size: 14px; }
+.total { flex: none; color: var(--mut); font-size: 13px; font-weight: 600; }
+.total b { color: var(--ink); font-size: 21px; }
+.total b > * { font-weight: 800; }
+.dim { opacity: 0.45; }
+.text { margin-top: 9px; line-height: 1.4; }
+.top + .text { overflow-wrap: anywhere; }
+.rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--mut); line-height: 1.25; }
+.rows dt { font-size: 13px; }
+.rows dd { margin: 0; }
+.rows b { color: var(--ink); font-weight: 700; }
+.rows .up { color: var(--good); }
+.rows .down { color: var(--bad); }
+.box > button { width: 100%; min-height: 44px; margin-top: 12px; border-radius: var(--r-control); background: var(--up); font-weight: 700; text-align: center; transition: background-color 150ms; }
+.box > button:hover { background: var(--line); }
+
+@container weapon (max-width: 430px) { .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 999px) {
+  .list { max-height: max(200px, 100dvh - 644px); }
+  .pairs { grid-template-columns: minmax(0, 1fr); }
+}

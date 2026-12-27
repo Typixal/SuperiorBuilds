@@ -6,16 +6,16 @@ import {useBuild} from '../../state/build';
 import {useGains} from '../../state/useGains';
 import {Gain} from '../../ui/Gain';
 import {Sprite} from '../../ui/Sprite';
-import {adds, choicesFor, materialOf, placesOf, swapsFor, type Choice} from './choices';
+import {adds, choicesFor, placesOf, shapeChoices, shapeRanking, swapsFor, type Choice} from './choices';
 import css from './Improve.module.css';
-import {slotsOf, type Slot} from './slots';
+import {inHand, slotsOf, type Slot} from './slots';
 
 const SHOWN = 3;
 
 /** The swaps for every place of a build, by its key, best first. The places in `first` are worked out before the others.
  *  Those in `old` are for the build before its last change, until the new ones are there. */
 export function useSwaps(build: Build | null, catalog: Catalog | undefined, first?: Slot) {
-  const slots = build ? slotsOf(build) : [], material = build ? materialOf(build) : '', of = (slot: Slot) => placesOf(build!, slot, material);
+  const slots = build ? slotsOf(build) : [], of = (slot: Slot) => [...placesOf(build!, slot), ...(catalog && inHand(slot) ? [shapeRanking(catalog, slot.on)] : [])];
   const order = [...slots.filter(s => s.key === first?.key), ...slots.filter(s => s.key !== first?.key)];
   const gains = useGains(catalog ? build : null, order.flatMap(of));
   const kept = useRef(new Map<string, {from: unknown[]; list: Choice[]}>()), swaps = new Map<string, Choice[]>(), old = new Set<string>(), failed = new Map<string, () => void>();
@@ -26,12 +26,15 @@ export function useSwaps(build: Build | null, catalog: Catalog | undefined, firs
     if (found.old) old.add(slot.key);
     // Sorting a thousand items again for each place would be felt, and most rankings are the same as before.
     const from = [build, catalog, ...found.gains], last = kept.current.get(slot.key);
-    const list = last && from.every((x, n) => x === last.from[n]) ? last.list : swapsFor(choicesFor(catalog, build, slot, material, found.gains));
+    const list = last && from.every((x, n) => x === last.from[n]) ? last.list : swapsFor([...choicesFor(catalog, build, slot, found.gains[0]), ...shapeChoices(catalog, build, slot, found.gains[1])]);
     kept.current.set(slot.key, {from, list});
     swaps.set(slot.key, list);
   }
   return {slots, swaps, old, failed};
 }
+
+/** The way to a place, with the side open where the swap is. */
+const wayTo = (slot: Slot, best: Choice) => `/build/gear?slot=${slot.key}${inHand(slot) ? `&make=${best.parts ? 'shape' : 'ready'}` : ''}`;
 
 /** The one swap that helps the most in a place, if any does. */
 export const bestOf = (swaps?: Choice[]) => swaps?.[0] && !swaps[0].doubt && adds(swaps[0].gain) ? swaps[0] : undefined;
@@ -47,7 +50,7 @@ export function Improve({onGo}: {/** After a press on one of them. */ onGo?: () 
   return (
     <ul className={css.better}>
       {top.map(({slot, best}) => (
-        <li key={slot.key}><Link to={`/build/gear?slot=${slot.key}`} state={{open: true}} preventScrollReset onClick={onGo}><Sprite icon={best.icon} name={best.name} size={32} bare /><span><span>{slot.label}</span> {best.name}</span><span className={old.has(slot.key) ? css.old : undefined}><Gain value={best.gain!} /></span></Link></li>
+        <li key={slot.key}><Link to={wayTo(slot, best)} state={{open: true}} preventScrollReset onClick={onGo}><Sprite icon={best.icon} name={best.name} size={32} bare /><span><span>{slot.label}</span> {best.name}</span><span className={old.has(slot.key) ? css.old : undefined}><Gain value={best.gain!} /></span></Link></li>
       ))}
     </ul>
   );

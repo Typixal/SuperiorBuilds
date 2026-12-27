@@ -1,9 +1,11 @@
 // Everything that fits a place for gear, with what it would do to the damage. Spells and passives are choices too: see picks.ts.
-import {doubtOf, itemNote, itemText, partsIcon, partsName, statsOf, type Doubt} from '../../data/gear';
+import {doubtOf, itemNote, itemText, statsOf, type Doubt} from '../../data/gear';
+import {partsIcon, partsName, samePart, shapesOf} from '../../data/parts';
 import {passiveDetails, spellStats} from '../../data/picks';
-import {equip, equipParts, withMaterial} from '../../engine/logic.js';
-import type {Build, Catalog, Item, Part, PassiveNode, Place, Spell} from '../../engine/types';
-import {ARMOR, gearIn, placeOf, type Slot} from './slots';
+import {equip, equipParts} from '../../engine/logic.js';
+import type {Build, Catalog, Item, Part, PassiveNode, Place, Spell, Weapon} from '../../engine/types';
+import type {Ranking} from '../../state/useGains';
+import {ARMOR, gearIn, inHand, placeOf, type Slot} from './slots';
 
 export type Gains = Record<string, number>;
 export type Choice = {
@@ -32,9 +34,7 @@ export function factsOf({item, spell, node, note}: Choice): {stats: [value: stri
   return {stats: [], text: node ? passiveDetails(node) : `${note}.`};
 }
 
-export const MADE = 'Made of parts';
-export const GROUPS = [MADE, 'Sword', 'Axe', 'Spear', 'Dagger', 'Hammer', 'Staff', 'Bow', 'Crossbow', 'Scythe', 'Katana', 'Fist', 'Shield', 'Tool', 'Other'];
-const inHand = (slot: Slot): slot is Slot & {on: 'weapon' | 'offhand'} => slot.on === 'weapon' || slot.on === 'offhand';
+export const GROUPS = ['Sword', 'Axe', 'Spear', 'Dagger', 'Hammer', 'Staff', 'Bow', 'Crossbow', 'Scythe', 'Katana', 'Fist', 'Shield', 'Tool', 'Other'];
 const groupOf = (slot: Slot, {kind, category}: Item) => !inHand(slot) ? kind : GROUPS.includes(kind) ? kind : category === 'Tool' || category === 'Shield' ? category : 'Other';
 
 function fits(slot: Slot, {category, kind, slots}: Item): boolean {
@@ -43,35 +43,43 @@ function fits(slot: Slot, {category, kind, slots}: Item): boolean {
   return category === 'Weapon' || category === 'Tool' || (category === 'Shield' && slot.on === 'offhand');
 }
 
-/** What a new weapon made of parts is made of, unless the player says otherwise. */
-export const materialOf = (build: Build) => build.weapon.parts?.slots[0]?.material ?? 'diamond';
-/** What to rank for a place. Weapons made of parts are a list of their own. Curio places of one kind with the same in them share a ranking. */
-export function placesOf(build: Build, slot: Slot, material: string): Place[] {
-  if (inHand(slot)) return [placeOf(slot), {kind: 'modular', on: slot.on, material}];
-  if (slot.on === 'armor') return [placeOf(slot)];
+/** What to rank for a place. Curio places of one kind with the same in them share a ranking. */
+export function placesOf(build: Build, slot: Slot): Place[] {
+  if (slot.on !== 'curio') return [placeOf(slot)];
   const now = JSON.stringify(build.curios[slot.n]);
   return [{kind: 'curio', n: build.curios.findIndex(c => JSON.stringify(c) === now)}];
 }
-
-const same = (a: Part | null, b: Part): boolean => a !== null && a.id === b.id && a.material === b.material
-  && Object.keys({...a.slots, ...b.slots}).every(key => a.slots[key] && b.slots[key] && same(a.slots[key], b.slots[key]));
-
-export function choicesFor(catalog: Catalog, build: Build, slot: Slot, material: string, [gains, made]: (Gains | undefined)[]): Choice[] {
+/** Everything finished that fits a place. */
+export function choicesFor(catalog: Catalog, build: Build, slot: Slot, gains?: Gains): Choice[] {
   const now = gearIn(build, slot);
-  const items = catalog.items.filter(i => fits(slot, i)).map((item): Choice => ({
+  return catalog.items.filter(i => fits(slot, i)).map((item): Choice => ({
     id: item.id, name: item.name, icon: item.icon, group: groupOf(slot, item), kind: item.kind === 'Other' ? 'Weapon' : item.kind, mod: item.mod, note: itemNote(item), item,
     gain: gains?.[item.id], doubt: inHand(slot) ? doubtOf(item) : undefined, worn: now.item === item.id, put: b => equip(gearIn(b, slot), item.id),
   }));
-  if (!inHand(slot)) return items;
-  return [...items, ...catalog.weapons.map((weapon): Choice => {
-    const parts = withMaterial(catalog, weapon.part, material) as Part;
-    return {
-      id: weapon.id, name: partsName(catalog, parts), icon: partsIcon(catalog, parts), group: MADE, kind: weapon.name, mod: MADE, parts,
-      note: weapon.classes.length ? `${MADE}. The weapon of ${weapon.classes.join(' and ')}` : `${MADE}, ${weapon.hands > 1 ? 'two hands' : 'one hand'}`,
-      gain: made?.[weapon.id], worn: same(now.parts, parts), put: b => equipParts(gearIn(b, slot), structuredClone(parts)),
-    };
-  })];
 }
+
+/** What a new modular weapon is made of, unless the player says otherwise. */
+export const DEFAULT_MATERIAL = 'diamond';
+/** Ranks a hand with other weapons in it. `id` says what they are. */
+export const partsRanking = (id: string, on: 'weapon' | 'offhand', wholes: (now: Part | null) => Record<string, Part>): Ranking => ({
+  id: `${on} ${id}`, builds: build => Object.fromEntries(Object.entries(wholes(build[on].parts)).map(([name, parts]) => [name, {...build, [on]: {...build[on], item: '', parts}}])),
+});
+/** Ranks every shape for a hand, with the material and the parts that the weapon has now. */
+export const shapeRanking = (catalog: Catalog, on: 'weapon' | 'offhand', material = DEFAULT_MATERIAL) => partsRanking(`shapes ${material}`, on, now => shapesOf(catalog, now, material));
+/** Every modular weapon that fits a place, with the material and the parts that the one there has. */
+export function shapeChoices(catalog: Catalog, build: Build, slot: Slot, gains?: Gains, material = DEFAULT_MATERIAL): Choice[] {
+  if (!inHand(slot)) return [];
+  const now = gearIn(build, slot).parts, wholes = shapesOf(catalog, now, material);
+  return catalog.weapons.map((weapon): Choice => {
+    const parts = wholes[weapon.id]!;
+    return {
+      id: weapon.id, name: partsName(catalog, parts), icon: partsIcon(catalog, parts), group: weapon.group, kind: weapon.name, mod: 'Modular', parts, note: shapeNote(weapon),
+      gain: gains?.[weapon.id], worn: samePart(now, parts), put: b => equipParts(gearIn(b, slot), structuredClone(parts)),
+    };
+  });
+}
+/** Such as "One hand. Bloodripper". */
+export const shapeNote = ({hands, classes}: Weapon) => [hands > 1 ? 'Two hands' : 'One hand', classes.join(' and ')].filter(Boolean).join('. ');
 
 const tough = ({item}: Choice) => item ? item.armor + item.toughness : 0, bonuses = ({item}: Choice) => item?.stats.length ?? 0;
 const shown = ({gain}: Choice) => gain === undefined ? -Infinity : Math.round(gain);

@@ -3,7 +3,7 @@ import {act, cleanup, renderHook} from '@testing-library/react';
 import {afterEach, beforeEach, expect, test, vi} from 'vitest';
 import type {Build, Place} from '../src/engine/types';
 
-const engine = vi.hoisted(() => ({rank: vi.fn(), isReplaced: () => false}));
+const engine = vi.hoisted(() => ({rank: vi.fn(), rankThese: vi.fn(), isReplaced: () => false}));
 vi.mock('../src/engine/client', () => engine);
 
 const items: Place = {kind: 'weapon', n: 0}, made: Place = {kind: 'modular', on: 'weapon'};
@@ -51,4 +51,15 @@ test('two lists that rank the same place for different builds both get their ans
   one.rerender({build: make('trial')});
   while (answers.length) await next();
   expect([one.result.current, two.result.current]).toEqual([{x: 'trial'}, {x: 'kept'}]);
+});
+
+test('a list of own builds is ranked like a place, once for each build', async () => {
+  const build = make('a'), own = {id: 'shapes', builds: vi.fn((b: Build) => ({katana: {...b, name: 'katana'}}))};
+  engine.rankThese.mockReset().mockResolvedValue({katana: 5});
+  const {result, rerender} = renderHook(() => useGains(build, [own]).of(own));
+  await act(async () => { await Promise.resolve(); });
+  expect(result.current).toEqual({katana: 5});
+  rerender();
+  expect(own.builds).toHaveBeenCalledTimes(1);
+  expect(engine.rankThese).toHaveBeenCalledExactlyOnceWith(build, 'shapes', {katana: {id: 'same', name: 'katana'}}, expect.any(String));
 });

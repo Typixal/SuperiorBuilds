@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {useLocation, useSearchParams} from 'react-router';
 import {itemNote, statsOf, wornIn, type Worn} from '../../data/gear';
 import {removeSlot} from '../../engine/logic.js';
@@ -12,16 +12,21 @@ import {Panel} from '../../ui/Panel';
 import {Sheet} from '../../ui/Sheet';
 import {Sprite} from '../../ui/Sprite';
 import {useNarrow} from '../../ui/useNarrow';
+import {extrasOf} from '../../data/parts';
+import {AddWeapon} from './AddWeapon';
 import {adds, type Choice} from './choices';
 import {AddSlot, MoreExtras, Upgrading} from './GearExtras';
 import css from './GearStep.module.css';
 import {curioGroups, isFilled} from './gearViews';
 import {bestOf, useSwaps} from './Improve';
 import {Layout} from './Layout';
+import {DpsNote, KindSwitch, MakeWeapon} from './MakeWeapon';
 import {ResultBar} from './ResultBar';
+import {handRows} from './results';
 import {useFrame} from './shared';
-import {gearIn, slotAt, slotsOf, slotWarning, type Slot} from './slots';
+import {gearIn, inHand, slotAt, slotsOf, slotWarning, type Slot} from './slots';
 import {Swaps, SwapsNote} from './Swaps';
+import {makeOf, type Make} from './weapon';
 
 const GO = {back: {to: '/build/skills', name: 'Back'}, next: {to: '/build/spells', name: 'spells'}};
 /** A weapon or armor place says what the best swap adds if that is at least this much of the damage. */
@@ -37,19 +42,34 @@ let last: {build: string} & Partial<Record<Side, string>> = {build: ''};
 export function GearStep() {
   const {build: kept, trial, result, change, keep, drop, tryIt} = useBuild(), {build, catalog} = useFrame(), {advanced} = usePrefs();
   const [params, setParams] = useSearchParams(), {state, key} = useLocation(), narrow = useNarrow();
-  const [open, setOpen] = useState(false), [idleOpen, setIdleOpen] = useState<boolean | null>(null), [adding, setAdding] = useState(false);
+  const [open, setOpen] = useState(() => params.has('make')), [idleOpen, setIdleOpen] = useState<boolean | null>(null), [adding, setAdding] = useState(false);
   const slot = slotAt(build, params.get('slot')), side = sideOf(slot), keyOf = (id: string) => `${slot.key} item ${id}`;
   const tried = trial?.key?.startsWith(keyOf('')) ? trial.key.slice(keyOf('').length) : undefined;
   // An item on trial in this place is compared with what it replaces. Anything else on trial counts as part of the build.
-  const base = tried === undefined ? build : kept!, {swaps, old, failed} = useSwaps(base, catalog, slot), list = swaps.get(slot.key);
+  const base = tried === undefined ? build : kept!, {swaps, old, failed} = useSwaps(base, catalog, slot), fitting = swaps.get(slot.key), list = useMemo(() => fitting?.filter(c => !c.parts), [fitting]);
+  const make = makeOf(slot, gearIn(build, slot), params.get('make'));
   if (last.build !== build.id) last = {build: build.id};
   last[side] = slot.key;
   // "What to improve next" leads to a place, which on phones is a sheet.
   useEffect(() => { if (state?.open) setOpen(true); }, [state, key]);
   useEffect(() => setIdleOpen(null), [advanced]);
+  // A press on "Next" or on a way to a weapon takes its button away, so the focus goes to the side or the step that opens.
+  const moving = useRef(false);
+  useEffect(() => {
+    if (moving.current) document.querySelector<HTMLElement>('[data-open]')?.focus();
+    moving.current = false;
+  }, [make]);
   if (!catalog) return <Layout {...GO} main={<Panel><p role="status" className={css.quiet}>Loading the items</p></Panel>} />;
 
   const goTo = (to: string) => setParams({slot: to}, {replace: true, preventScrollReset: true});
+  function turnTo(to: Make, move = false) {
+    moving.current = move;
+    setParams({slot: slot.key, make: to}, {replace: true, preventScrollReset: true});
+  }
+  function shut() {
+    setOpen(false);
+    if (params.has('make')) goTo(slot.key);
+  }
   function pick(to: Slot) {
     // Whoever goes on to another place keeps what is on trial.
     if (to.key !== slot.key) keep();
@@ -82,7 +102,7 @@ export function GearStep() {
   }
 
   const place = (s: Slot, look: Look) => {
-    const gain = best(s) ?? 0, here = tried !== undefined && s.key === slot.key, shows = !here && (look === 'curio' ? gain >= (isFilled(build, s) ? WORTH_DPS : 0) && adds(gain) : gain >= damage * WORTH && gain > 0);
+    const gain = best(s) ?? 0, here = trial?.key?.startsWith(`${s.key} `) && s.key === slot.key, shows = !here && (look === 'curio' ? gain >= (isFilled(build, s) ? WORTH_DPS : 0) && adds(gain) : gain >= damage * WORTH && gain > 0);
     return <Place key={s.key} slot={s} gear={gearIn(build, s)} catalog={catalog} look={look} small={narrow} selected={s.key === slot.key} old={old.has(s.key)} onClick={() => pick(s)}
       gain={shows ? gain : undefined} warning={look === 'curio' ? slotWarning(build, s, catalog.default_slots) : undefined} />;
   };
@@ -111,8 +131,20 @@ export function GearStep() {
     </>
   );
 
-  const note = <SwapsNote list={list} browse={`/build/gear/browse?slot=${slot.key}`} />;
-  const swapsHere = <Swaps key={slot.key} list={list} old={old.has(slot.key)} retry={failed.get(slot.key)} base={base} place={slot.key} tried={tried} onTry={attempt} small={narrow} />;
+  const parts = gearIn(build, slot).parts, extra = parts && extrasOf(catalog, parts).join(', ');
+  const made = parts && inHand(slot) && <>
+    {slot.on === 'weapon' && result && <ul className={css.stats}>{handRows('weapon', result).slice(1, 3).map(({name, now}) => <li key={name}><b>{now}</b> {name.toLowerCase()}</li>)}</ul>}
+    {extra && <p>{extra}</p>}
+  </>;
+
+  const title = make === 'ask' ? 'Add a weapon' : make ? slot.label : `Swaps for ${slot.label}`;
+  const browse = <SwapsNote list={list} browse={`/build/gear/browse?slot=${slot.key}`} />;
+  const note = make === 'ask' ? null : make && make !== 'ready' ? <DpsNote /> : browse;
+  const finished = <Swaps key={slot.key} list={list} old={old.has(slot.key)} retry={failed.get(slot.key)} base={base} place={slot.key} tried={tried} onTry={attempt} small={narrow} low={inHand(slot)} />;
+  const swapsHere = !make || !inHand(slot) ? finished : make === 'ask' ? <AddWeapon {...{slot, build, catalog}} swaps={fitting} onMake={to => turnTo(to, true)} /> : <>
+    <KindSwitch slot={slot} make={make} onMake={turnTo} />
+    {make === 'ready' ? finished : <MakeWeapon key={`${slot.key} made`} {...{slot, build, catalog, make, advanced}} onMake={turnTo} />}
+  </>;
   return (
     <>
       <Layout {...GO} split="even"
@@ -129,7 +161,7 @@ export function GearStep() {
             {side === 'gear' ? <>
               <div className={css.body}>
                 <div className={css.armor}>{gearSlots.slice(2).map(s => place(s, 'row'))}</div>
-                <Hero slot={slot} worn={worn} />
+                <Hero slot={slot} worn={worn}>{made}</Hero>
               </div>
               <div className={css.hands}>{gearSlots.slice(0, 2).map(s => place(s, 'hand'))}</div>
             </> : <>
@@ -142,13 +174,13 @@ export function GearStep() {
           </section>
         )}
         side={narrow ? open && (
-          <Sheet title={`Swaps for ${slot.label}`} sub={note} onClose={() => setOpen(false)} foot={<ResultBar />}>
+          <Sheet title={title} sub={note} onClose={shut} foot={<ResultBar />}>
             {swapsHere}
             {advanced && <><Upgrading key={slot.key} {...extras} /><MoreExtras key={`${slot.key} more`} {...extras} /></>}
             {advanced && side === 'curio' && <Button onClick={remove}>Remove this slot</Button>}
           </Sheet>
         ) : <>
-          <div className={css.title}><h3>Swaps for {slot.label}</h3>{note}</div>
+          <div className={css.title}><h3>{title}</h3>{note}</div>
           {swapsHere}
           {advanced && <Upgrading key={`${slot.key} upgrades`} {...extras} />}
         </>}
@@ -196,7 +228,7 @@ const Stats = ({worn}: {worn: Worn}) => {
 };
 
 /** What lies in the chosen place, large. */
-function Hero({slot, worn}: {slot: Slot; worn: Worn | null}) {
+function Hero({slot, worn, children}: {slot: Slot; worn: Worn | null; children?: ReactNode}) {
   const fresh = useNew(worn && `${slot.key} ${worn.name}` || undefined);
   return (
     <div className={css.hero}>
@@ -204,6 +236,7 @@ function Hero({slot, worn}: {slot: Slot; worn: Worn | null}) {
       <span className={css.label}>{slot.label}</span>
       <h3 className="wide">{worn?.name ?? 'Empty'}</h3>
       {worn && <Stats worn={worn} />}
+      {children}
     </div>
   );
 }

@@ -39,6 +39,15 @@ export function weaponRows({report: {weapon: now}}: Evaluation, was?: Evaluation
   return rows.map(([name, of, write]) => row(name, write(of(now)), before && write(of(before)), before && of(now) > of(before)));
 }
 
+/** What a weapon does, for the box about it and the large picture. The engine tells the damage per hit only for the main hand. */
+export function handRows(on: 'weapon' | 'offhand', now?: Evaluation | null, was?: Evaluation | null): Row[] {
+  if (!now) return [];
+  const dps = row('DPS', damage(now.report.dps), was ? damage(was.report.dps) : undefined, now.report.dps > (was?.report.dps ?? 0)), life = lifeRows(now, was).slice(0, 3);
+  if (on === 'offhand') return [dps, ...life];
+  const hit = (r: Evaluation) => round(r.report.weapon.hit, 1), rate = (r: Evaluation) => round(r.report.weapon.rate, 2), before = was?.report.weapon;
+  return [dps, row('Damage per hit', hit(now), was ? hit(was) : undefined, now.report.weapon.hit > (before?.hit ?? 0)), row('Hits per second', rate(now), was ? rate(was) : undefined, now.report.weapon.rate > (before?.rate ?? 0)), ...life.filter(r => r.name === 'Armor')];
+}
+
 const healing = (result?: Evaluation | null) => result?.analysis.ratings.find(r => r.name === 'Healing');
 export function lifeRows(now: Evaluation, was?: Evaluation | null): Row[] {
   const before = lifeOf(was), heal = healing(now), healed = healing(was), size = (text?: string) => parseFloat(text?.replaceAll(',', '') ?? '');

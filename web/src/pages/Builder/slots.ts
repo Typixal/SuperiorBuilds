@@ -5,6 +5,7 @@ import type {Build, Gear, Place} from '../../engine/types';
 /** `key` is how the address names it, such as `helmet` or `ring-2`. */
 export type Slot = {key: string; label: string; on: 'weapon' | 'offhand' | 'armor' | 'curio'; n: number; /** The kind of a curio. */ kind?: string};
 
+export const inHand = (slot: Slot): slot is Slot & {on: 'weapon' | 'offhand'} => slot.on === 'weapon' || slot.on === 'offhand';
 export const ARMOR = ['Helmet', 'Chestplate', 'Leggings', 'Boots'];
 /** "familiar_trinket" as "Familiar trinket". */
 export const plain = (id: string) => id.replaceAll('_', ' ').replace(/^./, c => c.toUpperCase());

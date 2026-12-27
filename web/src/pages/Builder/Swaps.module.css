@@ -47,6 +47,9 @@
 .rows .up { color: var(--good); }
 .rows .down { color: var(--bad); }
 
+/* Below the switch of a weapon slot. */
+.low { max-height: max(336px, 100dvh - 704px); }
+
 /* In a sheet. */
 .small { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); max-height: 240px; }
 .small .pic { width: 54px; height: 54px; }

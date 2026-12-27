@@ -1,9 +1,9 @@
 // What the item browser shows: everything for one place for gear, or all spells, or all passives.
 import {manaAt, passiveText} from '../../data/picks';
 import type {Build, Catalog, Place} from '../../engine/types';
-import {choicesFor, GROUPS, materialOf, placesOf, type Choice, type Gains} from './choices';
+import {choicesFor, GROUPS, placesOf, type Choice, type Gains} from './choices';
 import {pickChoices, PICKS, takeOut, type PickKind} from './picks';
-import {browseTitle, gearIn, slotAt} from './slots';
+import {browseTitle, gearIn, inHand, slotAt} from './slots';
 
 export type Column = {name: string; /** Words, which stand at the left. `long` are whole sentences. */ look?: 'left' | 'long'; of: (choice: Choice) => string | number | null | undefined};
 export type Shelf = {
@@ -33,11 +33,11 @@ export type Shelf = {
 
 const NAMED = {name: 'Name or mod', of: ({name, mod, kind}: Choice) => `${name} ${mod} ${kind}`}, MODS = {name: 'Mod', any: 'Any mod'}, BEST = {best: 'Best for this build'}, NAME = {name: 'Name'};
 
-function gearShelf(build: Build, at: string | null, material: string): Shelf {
-  const slot = slotAt(build, at), hand = slot.on === 'weapon' || slot.on === 'offhand', armor = slot.on === 'armor', gear = gearIn(build, slot);
+function gearShelf(build: Build, at: string | null): Shelf {
+  const slot = slotAt(build, at), hand = inHand(slot), armor = slot.on === 'armor', gear = gearIn(build, slot);
   return {
     key: `${slot.key} item`, ...browseTitle(slot), back: {to: `/build/gear?slot=${slot.key}`, name: 'gear'}, over: slot.label, one: slot.on === 'weapon' ? 'weapon' : 'item',
-    places: placesOf(build, slot, material), choices: (catalog, gains) => choicesFor(catalog, build, slot, material, gains),
+    places: placesOf(build, slot), choices: (catalog, [gains]) => choicesFor(catalog, build, slot, gains),
     groups: {name: 'Kind', order: GROUPS}, mods: MODS, sorts: {...BEST, ...(hand && {damage: 'Base damage'}), ...(armor && {armor: 'Armor'}), ...NAME}, search: NAMED,
     columns: hand ? [{name: 'Kind', look: 'left', of: c => c.kind}, {name: 'Damage', of: c => c.item?.damage}, {name: 'Speed', of: c => c.item?.speed}]
       : armor ? [{name: 'Armor', of: c => c.item?.armor}, {name: 'Toughness', of: c => c.item?.toughness}] : [{name: 'What it does', look: 'long', of: c => c.note}],
@@ -59,5 +59,5 @@ function pickShelf(build: Build, of: PickKind): Shelf {
     columns: [{name: 'What it does', look: 'long', of: c => c.note}, {name: 'Points', of: c => c.node?.points}],
   };
 }
-/** `at` names the place for gear, and `material` is what weapons made of parts are made of. */
-export const shelfOf = (build: Build, of: 'gear' | PickKind, at: string | null, material = materialOf(build)): Shelf => of === 'gear' ? gearShelf(build, at, material) : pickShelf(build, of);
+/** `at` names the place for gear. */
+export const shelfOf = (build: Build, of: 'gear' | PickKind, at: string | null): Shelf => of === 'gear' ? gearShelf(build, at) : pickShelf(build, of);

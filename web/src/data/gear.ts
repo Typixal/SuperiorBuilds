@@ -1,7 +1,7 @@
 // What the pages say about a piece of gear.
-import {isMainPart, partRows} from '../engine/logic.js';
-import type {Catalog, Gear, Item, Part} from '../engine/types';
+import type {Catalog, Gear, Item} from '../engine/types';
 import {firstSentence} from './names';
+import {partsIcon, partsName} from './parts';
 
 const items = new WeakMap<Catalog, Map<string, Item>>();
 export function itemOf(catalog: Catalog, id: string): Item | undefined {
@@ -44,17 +44,6 @@ export function itemNote(item: Item): string {
   // The title of an effect says little on its own.
   return firstSentence(text.replace(/^[^.!?:]{3,40}: (?=\p{Lu})/u, ''));
 }
-
-const mainPart = (catalog: Catalog, whole: Part): Part => partRows(catalog, whole).map(r => r.part as Part | undefined).find(p => p && isMainPart(p.id)) ?? whole;
-const idsOf = (part: Part): string => [part.id, ...Object.keys(part.slots).sort().map(key => idsOf(part.slots[key]!))].join();
-/** Such as "Diamond War Sickle", for a weapon made of parts. */
-export function partsName(catalog: Catalog, whole: Part): string {
-  const part = mainPart(catalog, whole), material = catalog.materials.find(m => m.id === part.material)?.name.trim() ?? '', ids = idsOf(whole);
-  // A changed weapon keeps the name of the kind that has the same main part.
-  const kind = catalog.weapons.find(w => idsOf(w.part) === ids) ?? catalog.weapons.find(w => mainPart(catalog, w.part).id === part.id);
-  return `${material} ${kind?.name ?? catalog.parts[part.id]?.name ?? part.id}`.trim();
-}
-export const partsIcon = (catalog: Catalog, whole: Part) => catalog.materials.find(m => m.id === mainPart(catalog, whole).material)?.icon ?? null;
 
 export type Worn = {name: string; icon: number | null; item?: Item};
 /** What lies in a place of the build, or null for an empty one. */

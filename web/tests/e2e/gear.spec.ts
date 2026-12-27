@@ -11,7 +11,7 @@ test.slow();
 const long = {timeout: 30000};
 
 test('picking a slot lists swaps by DPS, and trying one changes the results without saving', async ({page}) => {
-  await open(page, 'gear');
+  await open(page, 'gear?slot=weapon&make=ready');
   await expect(tiles(page).first()).toHaveText(/Ghost Pirat Cutlass\s*\+1,507 DPS\s*Best/, long);
   await main(page).getByRole('button', {name: /^Helmet/}).click();
   await expect(page).toHaveURL('/build/gear?slot=helmet');
@@ -150,7 +150,7 @@ test('the browser filters by kind and mod, shows a table, and leads back to the 
   await expect(page).toHaveURL('/build/gear/browse?slot=offhand');
   await expect(main(page).getByRole('heading', {name: 'Offhand', level: 2})).toBeVisible();
   const count = main(page).getByText(/raises? your DPS/);
-  await expect(count).toContainText('766 items', long);
+  await expect(count).toContainText('703 items', long);
   await main(page).getByRole('group', {name: 'Kind'}).getByRole('button', {name: /^Axe/}).click();
   await expect(count).toContainText('58 items');
   await advanced(page);
@@ -165,7 +165,7 @@ test('the browser filters by kind and mod, shows a table, and leads back to the 
   await main(page).getByRole('searchbox', {name: 'Name or mod'}).fill('no such thing');
   await expect(main(page).getByText('No item fits all of that.')).toBeVisible();
   await main(page).getByRole('button', {name: 'Clear the filters'}).click();
-  await expect(count).toContainText('766 items');
+  await expect(count).toContainText('703 items');
   await details(page).getByRole('link', {name: 'Back to gear'}).click();
   await expect(page).toHaveURL('/build/gear?slot=offhand');
   await expect(main(page).getByRole('button', {name: /^Offhand/})).toHaveAttribute('aria-pressed', 'true');
@@ -214,7 +214,7 @@ test('what is worn can be taken off in the browser', async ({page}) => {
 
 for (const width of [1280, 1440, 1920]) test(`Advanced moves nothing that Simple shows at ${width}`, async ({page}) => {
   await page.setViewportSize({width, height: 960});
-  await open(page, 'gear');
+  await open(page, 'gear?slot=weapon&make=ready');
   await expect(tiles(page).first()).toBeVisible(long);
   const at = async () => [(await gear(page).boundingBox())!, (await details(page).boundingBox())!] as const, before = await at();
   await advanced(page);
@@ -227,7 +227,7 @@ for (const width of [1280, 1440, 1920]) test(`Advanced moves nothing that Simple
   await details(page).getByRole('region', {name: 'Gems'}).getByRole('button', {name: /^Ballast Gem/}).click();
   expect(Math.abs((await gear(page).boundingBox())!.height - before[0].height), 'with a gem open').toBeLessThan(80);
   const go = (await main(page).getByRole('link', {name: 'Next: spells'}).boundingBox())!;
-  expect((await main(page).getByRole('region', {name: 'Weapon parts'}).boundingBox())!.y).toBeGreaterThan(go.y + go.height);
+  expect((await main(page).getByRole('region', {name: 'Enchantments'}).boundingBox())!.y).toBeGreaterThan(go.y + go.height);
 });
 
 test('"What to improve next" names the best places and leads to them', async ({page}) => {
@@ -269,31 +269,6 @@ test('Advanced sets affixes, gems with their rarity, and enchantments', async ({
   await window.getByRole('button', {name: /^Unbreaking/}).first().click();
   await enchants.getByRole('button', {name: 'Unbreaking: less'}).click();
   await expect.poll(async () => (await hands())?.enchants[0]).toMatchObject({id: 'minecraft:unbreaking', level: 7});
-});
-
-test('Advanced edits the parts of a weapon and their material', async ({page}) => {
-  await open(page, 'gear');
-  await advanced(page);
-  const parts = main(page).getByRole('region', {name: 'Weapon parts'}), window = page.getByRole('dialog');
-  await parts.getByRole('button', {name: 'One material for all'}).click();
-  await window.getByRole('searchbox').fill('iron ingot');
-  if (!await window.getByRole('button', {name: /^Iron/}).count()) await window.getByRole('searchbox').fill('iron');
-  await window.getByRole('button', {name: /^Iron/}).first().click(long);
-  await expect(main(page).getByRole('button', {name: /^Weapon /})).toContainText('Iron War Sickle');
-  await parts.getByRole('button', {name: /^Base/}).click();
-  await expect(window.getByRole('heading', {name: 'Choose: Base'})).toBeVisible();
-  await window.getByRole('button', {name: 'Close'}).click();
-  await expect.poll(async () => JSON.stringify((await saved(page))?.weapon.parts)).not.toContain('diamond');
-});
-
-test('weapons made of parts are in the browser, in any material', async ({page}) => {
-  await open(page, 'gear/browse?slot=weapon&kind=Made%20of%20parts');
-  await expect(main(page).getByText('63 weapons')).toContainText('raise', long);
-  await main(page).getByRole('combobox', {name: 'Made of'}).selectOption('iron');
-  await main(page).getByRole('searchbox', {name: 'Name or mod'}).fill('iron katana');
-  await details(page).getByRole('button', {name: 'Add to build'}).click(long);
-  await details(page).getByRole('link', {name: 'Back to gear'}).click();
-  await expect(main(page).getByRole('button', {name: /^Weapon /})).toContainText('Iron Katana');
 });
 
 test('Advanced adds and removes curio slots', async ({page}) => {

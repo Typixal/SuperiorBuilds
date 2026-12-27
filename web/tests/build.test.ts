@@ -378,3 +378,36 @@ test('how the damage is counted can change under a trial, which stays one', asyn
   act(() => now.current.adjust(b => { b.exploits = true; }));
   expect(now.current.build!.exploits, 'also without a trial').toBe(true);
 });
+
+test('choices that follow each other go back one at a time, and each is on trial again', async () => {
+  const now = await reload();
+  act(() => now.current.open(make('A', 'a')));
+  act(() => now.current.tryNext(note('a'), 'one'));
+  act(() => now.current.tryNext(note('ab'), 'two'));
+  act(() => now.current.tryNext(note('abc'), 'three'));
+  await settle(1000);
+  expect(now.current).toMatchObject({trial: {label: 'three', build: {notes: 'abc'}}, build: {notes: 'ab'}, result: {before: 20, report: {dps: 30}}});
+  act(() => now.current.drop());
+  await settle(1000);
+  expect(now.current).toMatchObject({trial: {label: 'two', build: {notes: 'ab'}}, build: {notes: 'a'}, result: {before: 10, report: {dps: 20}}});
+  expect(stored('a').notes, 'the last one is on trial, so it is not saved').toBe('a');
+  act(() => now.current.undo());
+  expect(now.current).toMatchObject({trial: {label: 'one'}, build: {notes: ''}});
+  act(() => now.current.undo());
+  expect(now.current).toMatchObject({trial: null, build: {notes: ''}, canUndo: false});
+});
+
+test('after another change the choices before it are kept', async () => {
+  const now = await reload();
+  act(() => now.current.open(make('A', 'a')));
+  act(() => now.current.tryNext(note('a'), 'one'));
+  act(() => now.current.tryNext(note('ab'), 'two'));
+  act(() => now.current.keep());
+  act(() => now.current.tryIt(note('abc'), 'an item'));
+  act(() => now.current.drop());
+  expect(now.current).toMatchObject({trial: null, build: {notes: 'ab'}});
+  act(() => now.current.undo());
+  expect(now.current.build!.notes).toBe('a');
+  act(() => now.current.undo());
+  expect(now.current.build!.notes).toBe('');
+});

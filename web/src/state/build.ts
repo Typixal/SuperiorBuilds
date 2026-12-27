@@ -161,6 +161,8 @@ async function workOut() {
 // Changes
 
 let steps = history();
+/** The choices that `tryNext` made before the one on trial, each with the build it was tried on. */
+let earlier: {build: Build; trial: Trial}[] = [];
 function show(build: Build) {
   const [canUndo, canRedo] = steps.can();
   set({build, trial: null, canUndo, canRedo});
@@ -201,6 +203,7 @@ function adjust(edit: Edit) {
   const next = edited(build, edit);
   if (same(next, build)) return;
   steps.add(next);
+  earlier = [];
   set({build: next, trial: {...trial, build: edited(trial.build, edit)}});
   saveSoon();
   void workOut();
@@ -213,11 +216,21 @@ function goOn() {
 function tryIt(edit: Edit, label: string, more: Pick<Trial, 'key' | 'added'> = {}) {
   const {build} = state;
   if (!build) return;
+  earlier = [];
   set({trial: {...more, label, build: edited(build, edit)}, canUndo: true, canRedo: false});
   void workOut();
 }
+/** The same for one of several choices that follow each other, such as the material of a weapon after its shape. The one before it is
+ *  kept, and is on trial again when this one is dropped. */
+function tryNext(edit: Edit, label: string, more: Pick<Trial, 'key'> = {}) {
+  const {build, trial} = state, before = build && trial ? [...earlier, {build, trial}] : [];
+  keep();
+  tryIt(edit, label, more);
+  earlier = before;
+}
 function keep() {
   const {build, trial} = state;
+  earlier = [];
   if (!build || !trial) return;
   if (same(trial.build, build)) return drop();
   steps.add(trial.build);
@@ -226,6 +239,14 @@ function keep() {
 function drop() {
   const {build, trial} = state;
   if (!build || !trial) return;
+  const last = earlier.at(-1);
+  if (last) {
+    earlier = earlier.slice(0, -1);
+    steps.undo();
+    set({...last, canUndo: true, canRedo: false});
+    saveSoon();
+    return void workOut();
+  }
   show(build);
   void workOut();
 }
@@ -250,6 +271,7 @@ function begin(build: Build, saved = false) {
   save();
   steps = history();
   steps.add(build);
+  earlier = [];
   state = {...NOTHING, saved, notSaved: state.notSaved};
   show(build);
   void workOut();
@@ -281,7 +303,7 @@ function subscribe(tell: () => void) {
   if (!looked) void reopen();
   return () => { listeners.delete(tell); };
 }
-const actions = {change, adjust, tryIt, keep, goOn, drop, undo, redo, saveNow, open, close, retry};
+const actions = {change, adjust, tryIt, tryNext, keep, goOn, drop, undo, redo, saveNow, open, close, retry};
 
 /** The open build, the same in every part of the page. */
 export function useBuild() {

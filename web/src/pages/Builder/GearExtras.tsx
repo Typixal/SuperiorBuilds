@@ -1,12 +1,11 @@
-// What Advanced adds to the gear step: affixes, gems, enchantments, the parts of a weapon, and more curio slots.
+// What Advanced adds to the gear step: affixes, gems, enchantments, and more curio slots.
 import {useState} from 'react';
 import {ItemFacts} from './ItemFacts';
 import type {Worn} from '../../data/gear';
-import {addSlot, freshPart, materialsFor, partAt, partRows, setPart, withMaterial} from '../../engine/logic.js';
-import type {Affix, Build, Catalog, Gear, Gem, Part, PartKind} from '../../engine/types';
+import {addSlot} from '../../engine/logic.js';
+import type {Affix, Build, Catalog, Gear, Gem} from '../../engine/types';
 import {useBuild} from '../../state/build';
 import {useGains} from '../../state/useGains';
-import {Button} from '../../ui/Button';
 import {Counter} from '../../ui/Counter';
 import {Dialog} from '../../ui/Dialog';
 import {Gain} from '../../ui/Gain';
@@ -14,7 +13,6 @@ import {Icon} from '../../ui/Icon';
 import {Panel} from '../../ui/Panel';
 import {Row} from '../../ui/Row';
 import {Select} from '../../ui/Select';
-import {MADE} from './choices';
 import {Choose, type Option} from './Choose';
 import css from './GearExtras.module.css';
 import {byKind, gearIn, plain, type Slot} from './slots';
@@ -26,8 +24,8 @@ type Props = {build: Build; catalog: Catalog; slot: Slot; worn: Worn | null};
 
 function useItem({build, catalog, slot}: Props) {
   const {build: kept, trial, change} = useBuild();
-  // An affix on trial is ranked against the item without it, but an item on trial counts as put on.
-  const base = trial?.key?.startsWith(`${slot.key} item `) ? build : kept!;
+  // An affix on trial is ranked against the item without it, but an item or a modular weapon on trial counts as put on.
+  const base = [' item ', ' made '].some(what => trial?.key?.startsWith(slot.key + what)) ? build : kept!;
   const edit = (to: (gear: Gear) => void) => change(b => to(gearIn(b, slot)));
   return {base, catalog, slot, gear: gearIn(base, slot), edit};
 }
@@ -44,19 +42,13 @@ export function Upgrading(all: Props) {
 
 /** What the player changes less often, below. */
 export function MoreExtras(all: Props) {
-  const props = useItem(all), {slot, gear, edit} = props, {worn, catalog} = all, hand = slot.on === 'weapon' || slot.on === 'offhand';
+  const props = useItem(all), {edit} = props, {worn, catalog} = all;
   return (
     <>
-      {gear.parts ? <Parts {...props} whole={gear.parts} /> : hand && (
-        <Panel tight title="Weapon parts">
-          <p className={css.quiet}>You can also build a weapon from parts and choose what each part is made of.</p>
-          <Button wide to={`/build/gear/browse?slot=${slot.key}&kind=${encodeURIComponent(MADE)}`}>Choose a weapon made of parts</Button>
-        </Panel>
-      )}
       {worn && <div className={css.stack}>
         <Enchantments {...props} />
         <Panel tight title={`About ${worn.name}`}>
-          {worn.item ? <ItemFacts item={worn.item} catalog={catalog} /> : <p className={css.quiet}>This weapon is made of parts.</p>}
+          {worn.item ? <ItemFacts item={worn.item} catalog={catalog} /> : <p className={css.quiet}>A modular weapon. You can change its shape, its material and its parts.</p>}
           <button type="button" className={css.add} onClick={() => edit(g => { g.item = ''; g.parts = null; })}>Take off</button>
         </Panel>
       </div>}
@@ -149,47 +141,6 @@ function Enchantments({catalog, gear, edit}: Props2) {
       <button type="button" className={css.add} onClick={() => setChoosing(true)}>Add an enchantment</button>
       {choosing && <Choose title="Add an enchantment" options={catalog.enchants.filter(e => !gear.enchants.some(x => x.id === e.id)).map(e => ({id: e.id, name: e.name, text: `Up to level ${e.max}. ${e.text}`}))}
         onPick={id => { setChoosing(false); edit(g => { g.enchants.push({id, level: catalog.enchants.find(e => e.id === id)!.max}); }); }} onClose={() => setChoosing(false)} />}
-    </Panel>
-  );
-}
-
-type RowOfParts = {name: string; path: string[]; depth: number; part?: Part; fits: string[]};
-const partText = (kind?: PartKind) => kind?.attrs.length ? `Changes ${[...new Set(kind.attrs.map(a => a[0].toLowerCase()))].join(', ')}` : 'No stats of its own';
-
-/** The parts of a weapon, and what each is made of. */
-function Parts({base, catalog, slot, edit, whole}: Props2 & {whole: Part}) {
-  const [asking, setAsking] = useState<{what: 'part' | 'material' | 'all'; row?: RowOfParts} | null>(null), rows: RowOfParts[] = partRows(catalog, whole);
-  const nameOf = (id: string) => catalog.parts[id]?.name ?? id, {what, row} = asking ?? {}, close = () => setAsking(null);
-  const parts = (ids: string[]): Option[] => ids.map(id => ({id, name: nameOf(id), text: partText(catalog.parts[id])}));
-  const stuff = (row?.part && what === 'material' ? materialsFor(catalog, row.part.id) : catalog.materials) as Catalog['materials'];
-  const materials = stuff.map((m): Option => ({id: m.id, name: m.name.trim(), icon: m.icon, text: `Hardness ${m.hardness}, density ${m.density}, flexibility ${m.flexibility}`}));
-  function done(id: string) {
-    close();
-    edit(g => {
-      if (what === 'all') g.parts = withMaterial(catalog, g.parts, id);
-      else if (what === 'material') partAt(g.parts, row!.path).material = id;
-      else if (row!.path.length) setPart(catalog, g.parts, row!.path, id);
-      else g.parts = freshPart(catalog, id, g.parts!.material);
-    });
-  }
-  return (
-    <Panel tight title="Weapon parts">
-      <ol className={css.parts}>
-        {rows.map(r => (
-          <li key={r.path.join('.')} style={{paddingLeft: r.depth * 10}}>
-            <span className={css.quiet}>{r.name}</span>
-            <button type="button" aria-label={`${r.name}: ${r.part ? nameOf(r.part.id) : 'empty'}`} onClick={() => setAsking({what: 'part', row: r})}>{r.part ? nameOf(r.part.id) : 'Empty'}</button>
-            {r.part && <button type="button" aria-label={`Material of ${nameOf(r.part.id)}: ${catalog.materials.find(m => m.id === r.part!.material)?.name.trim()}`} onClick={() => setAsking({what: 'material', row: r})}>{catalog.materials.find(m => m.id === r.part!.material)?.name.trim() ?? 'Material'}</button>}
-          </li>
-        ))}
-      </ol>
-      <Button wide onClick={() => setAsking({what: 'all'})}>One material for all</Button>
-      <p className={css.quiet}>A new part keeps the material if it fits. Changing the base starts the weapon over.</p>
-      {asking && (
-        <Choose title={what === 'all' ? 'One material for all parts' : what === 'material' ? `Material: ${nameOf(row!.part!.id)}` : `Choose: ${row!.name}`}
-          options={what === 'part' ? [...(row!.part && row!.path.length ? [{id: '', name: 'Nothing', text: 'Leaves this place empty.'}] : []), ...parts(row!.path.length ? row!.fits : catalog.roots)] : materials}
-          {...(what !== 'part' && {rank: {build: base, place: {kind: 'material', on: slot.on, ...(what === 'all' ? {whole: true} : {path: row!.path})}}})} onPick={done} onClose={close} />
-      )}
     </Panel>
   );
 }

@@ -6,7 +6,7 @@ import {answer, edited} from './build';
 const WAIT = 60;
 const known = new WeakMap<Build, Map<string, Evaluation>>();
 
-/** What the engine says about a build, and about the same build with one change, which `id` names. Undefined until it is worked out. */
+/** What the engine says about a build, and about the same build with one change, which `id` names. Without an `id` there is no change. Undefined until it is worked out. */
 export function useCompare(build: Build, id: string, change: (build: Build) => void): {was?: Evaluation; now?: Evaluation} {
   const [, tell] = useState({}), all = known.get(build) ?? new Map<string, Evaluation>();
   known.set(build, all);
@@ -21,7 +21,7 @@ export function useCompare(build: Build, id: string, change: (build: Build) => v
       if (wanted) tell({});
     };
     void find('', () => build);
-    const timer = setTimeout(() => void find(id, () => edited(build, change)), WAIT);
+    const timer = setTimeout(() => { if (id) void find(id, () => edited(build, change)); }, WAIT);
     return () => { wanted = false; clearTimeout(timer); };
     // `change` is what `id` names.
   }, [build, id]);

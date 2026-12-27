@@ -1,4 +1,4 @@
-import {useMemo, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react';
+import {useMemo, useRef, useState, type MouseEvent} from 'react';
 import {Link} from 'react-router';
 import type {Build} from '../../engine/types';
 import {useCompare} from '../../state/useCompare';
@@ -8,6 +8,7 @@ import {Field} from '../../ui/Field';
 import {Gain} from '../../ui/Gain';
 import {num} from '../../ui/number';
 import {Sprite} from '../../ui/Sprite';
+import {moveFocus} from './arrows';
 import {adds, factsOf, type Choice} from './choices';
 import {findIn} from './gearViews';
 import {lifeOf} from './shared';
@@ -32,6 +33,8 @@ export type SwapsProps = {
   onTry: (choice: Choice) => void;
   /** In a sheet: smaller tiles, and no search. The item browser has one. */
   small?: boolean;
+  /** Below the switch of a weapon slot, which takes some of the room. */
+  low?: boolean;
   /** What they are. An item takes the place of another; the others are added to a list. */
   one?: 'item' | 'spell' | 'passive';
 };
@@ -44,9 +47,9 @@ export const SwapsNote = ({list, all = list?.length, browse}: {list?: Choice[]; 
 );
 
 /** What fits a place as tiles with the change in DPS, and a box below that tells all about one of them. */
-export function Swaps({list, old, retry, base, place, tried, onTry, small = false, one = 'item'}: SwapsProps) {
+export function Swaps({list, old, retry, base, place, tried, onTry, small = false, low = false, one = 'item'}: SwapsProps) {
   const [text, setText] = useState(''), [gaining, setGaining] = useState(false), [picked, setPicked] = useState<string | null>(null);
-  const grid = useRef<HTMLDivElement>(null), before = useRef<string | null>(null);
+  const before = useRef<string | null>(null);
   const found = useMemo(() => list && findIn(list, text, gaining), [list, text, gaining]), tiles = found?.slice(0, MOST) ?? [];
   const best = list?.[0] && adds(list[0].gain) && !list[0].doubt ? list[0].id : null;
   const find = (id?: string | null) => id ? list?.find(c => c.id === id) : undefined, shown = find(picked) ?? find(tried) ?? tiles[0] ?? list?.[0];
@@ -57,13 +60,6 @@ export function Swaps({list, old, retry, base, place, tried, onTry, small = fals
     const looks = event.detail > 0 && matchMedia('(hover: none)').matches && before.current !== choice.id;
     setPicked(choice.id);
     if (!looks) onTry(choice);
-  }
-  function move(event: KeyboardEvent) {
-    const all = [...grid.current!.children] as HTMLElement[], at = all.indexOf(document.activeElement as HTMLElement), wide = all.filter(e => e.offsetTop === all[0]!.offsetTop).length;
-    const to = {ArrowRight: at + 1, ArrowLeft: at - 1, ArrowDown: at + wide, ArrowUp: at - wide, Home: 0, End: all.length - 1}[event.key];
-    if (to === undefined || at < 0) return;
-    event.preventDefault();
-    all[to]?.focus();
   }
   const clear = () => { setText(''); setGaining(false); };
 
@@ -80,9 +76,9 @@ export function Swaps({list, old, retry, base, place, tried, onTry, small = fals
       {(text.trim() || gaining) && <p role="status" className="sr">{num(found!.length)} found</p>}
       {retry && <Failed error={`The engine could not rank these ${one}s again. The numbers are from before your last change.`} retry={retry} />}
       {tiles.length > 0 ? (
-        <div ref={grid} role="group" aria-label={one === 'item' ? 'Swaps' : `${one === 'spell' ? 'Spells' : 'Passives'} to add`} className={small ? `${css.grid} ${css.small}` : css.grid} data-old={old || undefined} onKeyDown={move}>
+        <div role="group" aria-label={one === 'item' ? 'Swaps' : `${one === 'spell' ? 'Spells' : 'Passives'} to add`} className={[css.grid, small ? css.small : low && css.low].filter(Boolean).join(' ')} data-old={old || undefined} onKeyDown={moveFocus}>
           {tiles.map(c => (
-            <button key={c.id} type="button" className={css.tile} aria-pressed={c.id === tried} data-shown={c === shown || undefined} tabIndex={c === stop ? 0 : -1}
+            <button key={c.id} type="button" data-choice="" className={css.tile} aria-pressed={c.id === tried} data-shown={c === shown || undefined} tabIndex={c === stop ? 0 : -1}
               onPointerDown={() => { before.current = picked; }} onPointerEnter={event => { if (event.pointerType !== 'touch') setPicked(c.id); }} onFocus={() => setPicked(c.id)} onClick={event => press(c, event)}>
               <span className={css.pic}><Sprite icon={c.icon} name={c.name} size={small ? 40 : 44} bare /></span>
               <span className="sr">{c.name}</span>

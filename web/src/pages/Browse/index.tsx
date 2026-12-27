@@ -16,7 +16,7 @@ import {Select} from '../../ui/Select';
 import {Sheet} from '../../ui/Sheet';
 import {Sprite} from '../../ui/Sprite';
 import {useNarrow} from '../../ui/useNarrow';
-import {adds, byGain, factsOf, MADE, materialOf, type Choice} from '../Builder/choices';
+import {adds, byGain, factsOf, type Choice} from '../Builder/choices';
 import {ItemFacts} from '../Builder/ItemFacts';
 import type {PickKind} from '../Builder/picks';
 import {ResultBar} from '../Builder/ResultBar';
@@ -28,10 +28,9 @@ const STEP = 24, ANY_CAST = 'Any cast';
 
 /** Everything that fits one place of the open build, or that can be added to a list of it, ranked for it. */
 export function Browse({of}: {of: 'gear' | PickKind}) {
-  const {build: kept, trial, result, tryIt, drop, keep, change} = useBuild(), {build, catalog} = useFrame(), {advanced} = usePrefs(), narrow = useNarrow();
+  const {build: kept, trial, result, tryIt, drop, keep, change} = useBuild(), {catalog} = useFrame(), {advanced} = usePrefs(), narrow = useNarrow();
   const [params, setParams] = useSearchParams(), [text, setText] = useState(''), [shown, setShown] = useState(STEP), [picked, setPicked] = useState(''), [open, setOpen] = useState(false);
-  const [material, setMaterial] = useState(() => materialOf(build));
-  const shelf = shelfOf(kept!, of, params.get('slot'), material), {one, places} = shelf, gains = useGains(catalog ? kept : null, places), ranked = gains.all(`${shelf.key} ${material}`, places), old = ranked?.old || undefined;
+  const shelf = shelfOf(kept!, of, params.get('slot')), {one, places} = shelf, gains = useGains(catalog ? kept : null, places), ranked = gains.all(shelf.key, places), old = ranked?.old || undefined;
   // Whoever comes here or leaves goes on, so what is on trial stays. Before the first paint, so that the list is ranked only once.
   useLayoutEffect(() => {
     keep();
@@ -69,7 +68,7 @@ export function Browse({of}: {of: 'gear' | PickKind}) {
     setOpen(false);
   }
   const details = chosen && <Details choice={chosen} now={now} added={trial?.key === keyOf(chosen)} onAdd={() => add(chosen)} off={shelf.remove.name} onOff={() => { change(b => shelf.remove.run(b, chosen)); setOpen(false); }}
-    facts={chosen.item ? <ItemFacts item={chosen.item} catalog={catalog} /> : chosen.parts ? <p>{chosen.note}. You can change its parts and what they are made of in the gear step, in Advanced.</p> : <Facts of={chosen} />} />;
+    facts={chosen.item ? <ItemFacts item={chosen.item} catalog={catalog} /> : <Facts of={chosen} />} />;
 
   return (
     <div className={css.columns}>
@@ -79,7 +78,6 @@ export function Browse({of}: {of: 'gear' | PickKind}) {
           <Select label="Sort by" value={sort} onChange={value => set('sort', value === 'best' ? '' : value)} options={Object.entries(shelf.sorts).map(([value, name]) => ({value, name}))} />
           {(advanced || mod) && <Select label={shelf.mods.name} value={mod} onChange={value => set('mod', value)} options={[{value: '', name: shelf.mods.any}, ...values(c => c.mod).map(m => ({value: m, name: m}))]} />}
           {of === 'spells' && (advanced || cast) && <Select label="Cast" value={cast} onChange={value => set('cast', value)} options={[{value: '', name: ANY_CAST}, ...values(c => c.cast).map(c => ({value: c, name: c}))]} />}
-          {kind === MADE && <Select label="Made of" value={material} onChange={setMaterial} options={catalog.materials.map(m => ({value: m.id, name: m.name.trim()})).sort((a, b) => a.name.localeCompare(b.name))} />}
           {!narrow && <Segmented label="Layout" value={table ? 'table' : 'cards'} onChange={value => set('view', value === 'table' ? value : '')} options={[{value: 'cards', name: 'Cards'}, {value: 'table', name: 'Table'}]} />}
         </div>
         {groups.length > 1 && (
@@ -100,7 +98,7 @@ export function Browse({of}: {of: 'gear' | PickKind}) {
                   {list.slice(0, shown).map(c => (
                     <button key={c.id} type="button" className={css.card} aria-pressed={c === chosen} onClick={() => look(c)}>
                       <span className={css.shot}><Sprite icon={c.icon} name={c.name} size={48} bare /></span>
-                      <span className={css.text}><b>{c.name}</b><span>{c.parts ? c.note : `${c.kind}, ${c.mod}`}</span>{c.doubt && <em>{c.doubt.short}</em>}</span>
+                      <span className={css.text}><b>{c.name}</b><span>{c.kind}, {c.mod}</span>{c.doubt && <em>{c.doubt.short}</em>}</span>
                       <Change choice={c} />
                       {!c.doubt && c.gain! > 0 && <span className={css.bar} style={{width: `${c.gain! / most * 100}%`}} />}
                     </button>
@@ -143,7 +141,7 @@ function Details({choice, now, added, onAdd, off, onOff, facts}: {choice: Choice
   const {name, icon, kind, mod, gain, worn, doubt} = choice;
   return (
     <div className={css.details}>
-      <div className={css.top}><Sprite icon={icon} name={name} size={144} bare /><h3 className="wide">{name}</h3><span>{choice.parts ? mod : `${kind}, ${mod}`}</span></div>
+      <div className={css.top}><Sprite icon={icon} name={name} size={144} bare /><h3 className="wide">{name}</h3><span>{kind}, {mod}</span></div>
       <div className={css.body}>
         {worn ? <><p className={css.worn}>This is in your build.</p><Button wide onClick={onOff}>{off}</Button></> : <>
           {gain !== undefined && now !== null && <p className={css.change}><b className="wide"><Gain value={gain} /></b> DPS, from {num(now)} to {num(now + gain)}</p>}
