@@ -10,10 +10,10 @@ export function itemOf(catalog: Catalog, id: string): Item | undefined {
   return known.get(id);
 }
 
-/** Why an item comes after the others in a ranking. `short` is for a list. */
-export type Doubt = {short: string; title: string; text: string};
-const TOO_FAST: Doubt = {short: 'Probably too high', title: 'DPS is probably too high.', text: 'The pack data has no attack speed for this weapon, so the engine assumes a very fast one.'};
-const CREATIVE: Doubt = {short: 'Creative Mode only', title: 'Creative Mode only.', text: 'Its own text in the pack says so.'};
+/** Why an item comes after the others in a ranking. `short` is for a list, and `mark` stands under a tile in place of the number. */
+export type Doubt = {short: string; mark: string; title: string; text: string};
+const TOO_FAST: Doubt = {short: 'Probably too high', mark: 'Unsure', title: 'DPS is probably too high.', text: 'The pack data has no attack speed for this weapon, so the engine assumes a very fast one.'};
+const CREATIVE: Doubt = {short: 'Creative Mode only', mark: 'Creative', title: 'Creative Mode only.', text: 'Its own text in the pack says so.'};
 export const doubtOf = (item: Item): Doubt | undefined => item.damage !== null && item.speed === null ? TOO_FAST : /^creative mode only/i.test(item.text) ? CREATIVE : undefined;
 
 /** Puts "Title Weapon hits do this" as "Title: Weapon hits do this". */
@@ -28,6 +28,12 @@ export function itemText(text: string): string {
   const titled = start === first ? first : named(start), head = titled === start && start !== first && !/[.!?]/.test(start) ? `${start.trim()}:` : titled;
   return [head, ...rest].join(' ').replace(/On Right Click:/g, 'Right click:').replace(/Hold Right Click:/g, 'Hold right click:')
     .replace(/[\u{ab30}-\u{ab6f}\u{2300}-\u{23ff}\u{25a0}-\u{27bf}\u{1f000}-\u{1faff}ℹ]\u{fe0f}?/gu, '').replace(/[ \t]+/g, ' ').trim();
+}
+/** Every number of an item as `[value, name]`: its own, then its bonuses. */
+export function statsOf(item: Item): [value: string, name: string][] {
+  const own = [[item.damage, 'damage'], [item.speed, 'attack speed'], [item.armor || null, 'armor'], [item.toughness || null, 'toughness'], [item.knockback ? `${item.knockback}%` : null, 'knockback resistance']] as const;
+  return [...own.flatMap(([value, name]): [string, string][] => value === null ? [] : [[String(value), name]]),
+    ...item.stats.map(({text}): [string, string] => { const [, value = '', name] = text.match(/^([+-]?[\d.,]+%?) (.*)$/s) ?? [, '', text]; return [value, name!]; })];
 }
 /** One line about an item: its bonuses, or what it does. */
 export function itemNote(item: Item): string {

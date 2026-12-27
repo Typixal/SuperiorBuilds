@@ -18,12 +18,21 @@ export const slotsOf = (build: Build): Slot[] => [
     return {key: all.length > 1 ? `${slot}-${nth}` : slot, label: all.length > 1 ? `${plain(slot)} ${nth}` : plain(slot), on: 'curio', n, kind: slot};
   }),
 ];
-const ORDER = ['necklace', 'ring', 'hands', 'back', 'belt', 'charm', 'feet'];
-/** Curio places as they lie beside the item: jewelry first, and what the player seldom looks for last. */
-export const inOrder = (curios: Slot[]) => {
-  const at = ({kind}: Slot) => (ORDER.indexOf(kind!) + 1) || ORDER.length + 1;
-  return [...curios].sort((a, b) => at(a) - at(b));
-};
+const ORDER = ['necklace', 'head', 'back', 'body', 'ring', 'hands', 'bracelet', 'belt', 'charm', 'feet', 'spellstone', 'spellbook', 'talent', 'familiar_trinket', 'modular_gadget', 'crafting_on_a_stick', 'informational', 'warp_device'];
+/** Kinds of curios always in the same order, and unknown ones last by name. */
+export function byKind(a: string, b: string): number {
+  const at = (kind: string) => (ORDER.indexOf(kind) + 1) || ORDER.length + 1;
+  return at(a) - at(b) || a.localeCompare(b);
+}
+export const inOrder = (curios: Slot[]) => [...curios].sort((a, b) => byKind(a.kind!, b.kind!) || a.n - b.n);
+
+/** Why the pack would not let the player use a place, as `warnings` in the engine says it. `given` is how many it gives of each kind. */
+export function slotWarning(build: Build, {on, n, kind}: Slot, given: Record<string, number>): string | undefined {
+  if (on !== 'curio') return undefined;
+  const all = build.curios.flatMap((c, i) => c.slot === kind ? [i] : []), free = given[kind!] ?? 0;
+  if (!free && all.length === 1 && ['spellstone', 'scroll'].includes(kind!)) return 'Unlock this slot first';
+  return all.indexOf(n) >= free ? 'Extra slot, more than the pack gives' : undefined;
+}
 /** The place an address names. Without one, or if the build has it no longer, the weapon. */
 export function slotAt(build: Build, key: string | null): Slot {
   const slots = slotsOf(build);

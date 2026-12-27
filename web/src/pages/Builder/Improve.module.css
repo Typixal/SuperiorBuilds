@@ -1,0 +1,7 @@
+.wait { min-height: 78px; color: var(--mut); }
+.better { margin: 0 -8px; padding: 0; list-style: none; }
+.better a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 3px 8px; border-radius: 8px; color: var(--ink); line-height: 1.2; transition: background-color 150ms; }
+.better a:hover { background: var(--up); }
+.better a > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.better a > span:nth-child(2) > span { display: block; color: var(--mut); font-size: 14px; }
+.old { opacity: 0.45; }

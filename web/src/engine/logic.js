@@ -61,9 +61,9 @@ export function addSlot(b, slot) {
   const last = b.curios.findLastIndex(c => c.slot === slot);
   b.curios.splice(last < 0 ? b.curios.length : last + 1, 0, {slot, gear: EMPTY()});
 }
-/** Takes an empty slot if there is one, or the last. */
-export function removeSlot(b, slot) {
-  let n = b.curios.findLastIndex(c => c.slot === slot && !c.gear.item);
+/** Takes the one at `at`, otherwise an empty slot if there is one, or the last. */
+export function removeSlot(b, slot, at = -1) {
+  let n = b.curios[at]?.slot === slot ? at : b.curios.findLastIndex(c => c.slot === slot && !c.gear.item);
   if (n < 0) n = b.curios.findLastIndex(c => c.slot === slot);
   if (n >= 0) b.curios.splice(n, 1);
 }

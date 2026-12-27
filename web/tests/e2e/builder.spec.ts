@@ -1,21 +1,9 @@
 import {expect, test, type Page} from '@playwright/test';
+import {dps, main, open, saved} from './open';
 
-/** Opens a ready build, as if the tab had it open before. `change` is code that gets the build as `b`. */
-async function open(page: Page, step: string, n = 0, change = '') {
-  await page.goto('/no/such/page');
-  await page.evaluate(async ([n, change]) => {
-    const engine: typeof import('../../src/engine/client') = await import(/* @vite-ignore */ `${location.origin}/src/engine/client.ts`);
-    const b = {...await engine.readyBuild(n as number), id: 'test'};
-    new Function('b', change as string)(b);
-    sessionStorage.setItem('sb:open', JSON.stringify({build: b}));
-  }, [n, change] as const);
-  await page.goto(`/build/${step}`);
-}
 const results = (page: Page) => page.getByRole('region', {name: 'Results'});
-const dps = (page: Page) => results(page).getByTestId('dps');
-const frame = (page: Page) => page.getByRole('region', {name: 'Build', exact: true});
-const main = (page: Page) => page.getByRole('main');
-const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('build:test') ?? 'null')?.build);
+/** The classes of the build, of which one gives the page its colour. */
+const frame = (page: Page) => page.getByRole('group', {name: 'Class to look at'});
 const accent = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--c').toLowerCase());
 const STEPS = [['class', 'Class'], ['skills', 'Skills'], ['gear', 'Gear'], ['spells', 'Spells'], ['passives', 'Passives'], ['review', 'Review']] as const;
 
@@ -37,6 +25,7 @@ test('without an open build the steps lead to the start', async ({page}) => {
 });
 
 test('the steps say what is in the build and lead on', async ({page}) => {
+  await page.addInitScript(() => localStorage.setItem('sb:menu', '1'));
   await open(page, 'class');
   const steps = page.getByRole('navigation', {name: 'Build steps'});
   await expect(steps.getByRole('link')).toHaveText([/Class/, /Skills\s*22 learned/, /Gear\s*17 equipped/, /Spells\s*5 added/, /Passives\s*3 taken/, /Review/]);
@@ -47,20 +36,12 @@ test('the steps say what is in the build and lead on', async ({page}) => {
   await expect(page).toHaveURL('/build/class');
 });
 
-test('the result bar holds the main numbers, and opens in full', async ({page}) => {
+test('the result bar holds the main numbers', async ({page}) => {
   await open(page, 'class');
   await expect(results(page)).toContainText('Diamond War Sickle');
   await expect(results(page)).toContainText('92% of damage');
   await expect(results(page)).toContainText(/32\.5\s*health\s*13\s*armor\s*33%\s*dodge/);
-  await expect(results(page).getByText('1 Charm slot more than the pack gives.')).toHaveCount(0);
-  await results(page).getByRole('button', {name: '2 to fix'}).click();
-  await expect(results(page).getByText('1 Charm slot more than the pack gives.')).toBeVisible();
-  await results(page).getByRole('button', {name: 'Shrink to bar'}).click();
-  await expect(results(page).getByRole('button', {name: 'Full results'})).toBeVisible();
-  await main(page).getByRole('radio', {name: 'Advanced'}).click();
-  await expect(results(page).getByRole('heading', {name: 'Where the damage comes from'})).toBeVisible();
-  await page.reload();
-  await expect(main(page).getByRole('radio', {name: 'Advanced'})).toBeChecked();
+  await expect(results(page).getByRole('button', {name: '2 to fix'})).toBeVisible();
 });
 
 test('the accent follows the main class, or the class that is looked at', async ({page}) => {
@@ -77,17 +58,17 @@ test('the accent follows the main class, or the class that is looked at', async 
 });
 
 test('a build with four classes shows all of them', async ({page}) => {
-  await open(page, 'class', 14);
+  await open(page, 'class', {n: 14});
   const names = ['Bloodripper', 'Berserker', 'Kensei', 'Vampire'];
-  await expect(frame(page).getByRole('group', {name: 'Classes'}).getByRole('button')).toHaveText(names);
+  await expect(frame(page).getByRole('button')).toHaveText(names);
   await expect(main(page).getByRole('group', {name: 'Classes in this build'}).getByRole('button', {name: /class/})).toHaveText([/Main class\s*Bloodripper/, /Second class\s*Berserker/, /Third class\s*Kensei/, /Fourth class\s*Vampire/, /Add a class\s*Needs 7 Power/]);
   await main(page).getByRole('link', {name: 'Next: skills'}).click();
   await expect(main(page).getByRole('radiogroup', {name: 'Class'}).getByRole('radio')).toHaveText([/Bloodripper\s*14 of 14/, /Berserker\s*8 of 14/, /Kensei\s*5 of 11/, /Vampire\s*0 of 13/]);
 });
 
 test('eight classes and the same class twice all show', async ({page}) => {
-  await open(page, 'class', 14, `for (const id of ['monk', 'pirate', 'bloodripper', 'reaper']) b.classes.push({id, skills: {}, picks: [], mastery: []})`);
-  await expect(frame(page).getByRole('group', {name: 'Classes'}).getByRole('button')).toHaveCount(8);
+  await open(page, 'class', {n: 14, change: `for (const id of ['monk', 'pirate', 'bloodripper', 'reaper']) b.classes.push({id, skills: {}, picks: [], mastery: []})`});
+  await expect(frame(page).getByRole('button')).toHaveCount(8);
   await expect(main(page).getByRole('group', {name: 'Classes in this build'}).getByRole('button', {name: /Bloodripper/})).toHaveCount(2);
   await frame(page).getByRole('button', {name: 'Bloodripper'}).last().click();
   await main(page).getByRole('link', {name: 'Next: skills'}).click();
@@ -96,16 +77,16 @@ test('eight classes and the same class twice all show', async ({page}) => {
 });
 
 test('a class the site does not show stays in the build and can be removed', async ({page}) => {
-  await open(page, 'class', 0, `b.classes.push({id: 'paladin', skills: {}, picks: [], mastery: []})`);
+  await open(page, 'class', {n: 0, change: `b.classes.push({id: 'paladin', skills: {}, picks: [], mastery: []})`});
   await expect(main(page)).not.toContainText('Paladin');
   await main(page).getByRole('button', {name: /Third class/}).click();
   await main(page).getByRole('button', {name: 'Remove this class'}).click();
-  await expect(frame(page).getByRole('group', {name: 'Classes'}).getByRole('button')).toHaveCount(2);
+  await expect(frame(page).getByRole('button')).toHaveCount(2);
 });
 
 test('adding and removing a class changes the cost, and undo brings it back', async ({page}) => {
   await open(page, 'class');
-  const cost = main(page).getByRole('region', {name: 'What it costs'}), classes = frame(page).getByRole('group', {name: 'Classes'}).getByRole('button');
+  const cost = main(page).getByRole('region', {name: 'What it costs'}), classes = frame(page).getByRole('button');
   await expect(cost).toContainText(/131\s*class points/);
   await expect(cost).toContainText(/1\s*Power/);
   const conjurer = main(page).getByRole('button', {name: /^Conjurer Crimson/});
@@ -124,6 +105,10 @@ test('adding and removing a class changes the cost, and undo brings it back', as
   await conjurer.click();
   await main(page).getByRole('link', {name: 'Next: skills'}).click();
   await expect(main(page).getByRole('radio', {name: /Conjurer\s*14 of 14/})).toBeVisible();
+  await expect(results(page), 'still a trial').toContainText('with Conjurer');
+  await main(page).getByRole('radio', {name: /Conjurer/}).click();
+  await main(page).getByRole('button', {name: /^(?!All).*rank 5$/}).click();
+  await expect(results(page), 'a change to it keeps it').not.toContainText('with Conjurer');
   await expect.poll(async () => (await saved(page))?.classes.length).toBe(3);
 
   await main(page).getByRole('link', {name: 'Back'}).click();
@@ -262,7 +247,7 @@ test('when the engine does not load, the page says so and can try again', async 
 for (const width of [320, 390, 1000, 1240, 1440]) test(`nothing scrolls sideways in the Builder at ${width}`, async ({page}) => {
   await page.setViewportSize({width, height: 844});
   for (const step of ['class', 'skills']) {
-    await open(page, step, 14);
+    await open(page, step, {n: 14});
     await expect(dps(page)).toHaveText('781');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     if (width > 999) continue;
@@ -286,12 +271,5 @@ test.describe('on a phone', () => {
     await main(page).getByRole('link', {name: 'Next'}).click();
     await expect(page).toHaveURL('/build/review');
     await expect(main(page).getByRole('link', {name: 'Next'})).toHaveCount(0);
-  });
-  test('the results open above the bar', async ({page}) => {
-    await open(page, 'class');
-    await results(page).getByRole('button', {name: 'Results'}).click();
-    await expect(results(page)).toContainText('health');
-    await results(page).getByRole('button', {name: 'Hide'}).click();
-    await expect(results(page).getByRole('button', {name: 'Results'})).toBeVisible();
   });
 });

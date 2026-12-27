@@ -1,0 +1,60 @@
+.note { color: var(--mut); font-size: 14px; }
+.note a { display: inline-block; margin: -11px 0; padding: 11px 0; font-weight: 600; }
+.quiet { margin-top: 8px; color: var(--mut); }
+.none { display: grid; justify-items: start; gap: 10px; padding: 10px 2px; color: var(--mut); }
+/* About as high as a full list, so that little jumps when it is there. */
+.busy { min-height: 404px; padding: 20px; border: 1px dashed var(--line); border-radius: var(--r-panel); color: var(--mut); }
+
+.find { display: flex; flex-wrap: wrap; gap: 8px; }
+.find > :first-child { flex: 1 1 150px; }
+.gaining { flex: none; height: 44px; padding: 0 14px; border: 1px solid var(--chip-line); border-radius: var(--r-control); background: var(--chip); font-weight: 600; transition: background-color 150ms; }
+.gaining:hover { background: var(--chip-over); }
+.gaining[aria-pressed='true'] { border-color: transparent; background: var(--fill); color: var(--on); }
+
+/* Four rows, then it scrolls. */
+.grid { flex: none; position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 4px; max-height: 402px; padding: 2px; overflow-y: auto; scrollbar-width: thin; }
+.tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 7px 2px 6px; border: 1px solid transparent; border-radius: 10px; font-size: 14px; line-height: 1.2; outline-offset: -2px; }
+.pic { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border: 1px solid var(--line); border-radius: var(--r-tile); background: var(--tile); transition: border-color 150ms; }
+.tile[data-shown] { background: var(--up); }
+.tile:hover .pic, .tile[data-shown] .pic { border-color: var(--mut); }
+.tile[aria-pressed='true'] { border-color: var(--ac); background: var(--sel); }
+.gain, .change { transition: opacity 150ms; }
+.grid[data-old] .gain { opacity: 0.45; }
+.unsure { color: var(--warn); font-size: 13px; font-weight: 600; line-height: 17px; }
+.best { position: absolute; left: 50%; top: 1px; transform: translateX(-50%); padding: 1px 6px; border-radius: 5px; background: var(--fill); color: var(--on); font-size: 13px; font-weight: 700; line-height: 1.25; }
+
+.box { container: about / inline-size; flex: none; min-height: 212px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.shot { flex: none; display: flex; align-items: center; justify-content: center; width: 66px; height: 66px; border-radius: 10px; background: var(--tile); }
+.name { flex: 1 1 110px; min-width: 0; line-height: 1.2; }
+.name h4 { margin: 0; font-size: 18px; overflow-wrap: anywhere; }
+.name span { color: var(--mut); font-size: 14px; }
+.change { flex: none; color: var(--mut); font-size: 13px; font-weight: 600; }
+.change b { font-size: 21px; }
+.change b > * { font-weight: 800; }
+.dim { opacity: 0.45; }
+.try { flex: none; height: 42px; padding: 0 18px; border-radius: var(--r-control); background: var(--fill); color: var(--on); font-weight: 700; transition: filter 150ms; }
+.try:hover { filter: brightness(1.1); }
+.doubt { margin-top: 10px; font-size: 14px; }
+.doubt b { color: var(--warn); font-weight: 700; }
+.stats { display: flex; flex-wrap: wrap; gap: 3px 16px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--mut); }
+.stats b { color: var(--ink); font-weight: 700; }
+.text { margin-top: 7px; line-height: 1.45; overflow-wrap: anywhere; white-space: pre-line; }
+.rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; margin: 11px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--mut); line-height: 1.25; }
+.rows dt { font-size: 13px; }
+.rows dd { margin: 0; white-space: nowrap; }
+.rows b { font-weight: 700; }
+.rows .up { color: var(--good); }
+.rows .down { color: var(--bad); }
+
+/* In a sheet. */
+.small { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); max-height: 240px; }
+.small .pic { width: 54px; height: 54px; }
+
+@media (max-width: 999px) {
+  .try { height: 44px; }
+  .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container about (max-width: 380px) {
+  .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

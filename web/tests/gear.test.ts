@@ -1,8 +1,9 @@
 import {expect, test} from 'vitest';
-import {doubtOf, itemNote, itemText} from '../src/data/gear';
+import {doubtOf, itemNote, itemText, statsOf} from '../src/data/gear';
 import type {Build, Catalog, Item, WrittenBonus} from '../src/engine/types';
 import {byGain, choicesFor, swapsFor, type Choice} from '../src/pages/Builder/choices';
-import {browseTitle, slotAt, slotsOf} from '../src/pages/Builder/slots';
+import {curioGroups, findIn} from '../src/pages/Builder/gearViews';
+import {browseTitle, inOrder, slotAt, slotsOf, slotWarning} from '../src/pages/Builder/slots';
 
 const item = (more: Partial<Item>): Item => ({
   id: 'x', name: 'X', mod: 'Mod', category: 'Weapon', kind: 'Sword', damage: 7, speed: 1.6, armor: 0, toughness: 0, knockback: 0, stats: [], text: '', sources: [], slots: [], icon: null, ...more,
@@ -46,17 +47,52 @@ test('places have a name and an address, with a number if there are several', ()
 
 const choice = (name: string, gain: number, more: Partial<Choice> = {}) => ({id: name, name, gain, ...more}) as Choice;
 test('doubtful items come after all others, and equal ones by their armor', () => {
-  const doubt = {short: '', title: '', text: ''}, list = [choice('Fast', 900, {doubt}), choice('Loss', -5), choice('Plain', 0), choice('Tough', 0.2, {item: item({armor: 8})}), choice('Best', 50), choice('Faster', 950, {doubt})];
+  const doubt = {short: '', mark: '', title: '', text: ''}, list = [choice('Fast', 900, {doubt}), choice('Loss', -5), choice('Plain', 0), choice('Tough', 0.2, {item: item({armor: 8})}), choice('Best', 50), choice('Faster', 950, {doubt})];
   expect(list.sort(byGain).map(c => c.name)).toEqual(['Best', 'Tough', 'Plain', 'Loss', 'Faster', 'Fast']);
 });
 
-test('swaps leave out what is worn, also in another curio slot', () => {
+test('what shows as +2 comes before what shows as +1, however close they are', () => {
+  expect([choice('Amulet of Torture', 1.4), choice('Necklace of Anguish', 1.6)].sort(byGain).map(c => c.name)).toEqual(['Necklace of Anguish', 'Amulet of Torture']);
+});
+
+test('swaps leave out what is worn in this place', () => {
   const ring = (id: string) => item({id, name: id, category: 'Curio', kind: 'Ring', damage: null, speed: null, slots: ['ring']});
   const catalog = {items: [ring('a'), ring('b'), ring('c'), ring('d'), item({id: 'sword'})], weapons: []} as unknown as Catalog, b = build(['ring', 'a'], ['ring', 'b']), slot = slotAt(b, 'ring-1');
   const all = choicesFor(catalog, b, slot, 'diamond', [{a: 0, b: 9, c: 3, d: 5}]);
   expect(all.map(c => c.id)).toEqual(['a', 'b', 'c', 'd']);
   expect(all.find(c => c.id === 'a')!.worn).toBe(true);
-  expect(swapsFor(b, slot, all).map(c => c.id)).toEqual(['d', 'c']);
+  expect(swapsFor(all).map(c => c.id)).toEqual(['b', 'd', 'c']);
   all[2]!.put(b.curios[0]!.gear);
   expect(b.curios[0]!.gear.item).toBe('c');
+});
+
+test('every number of an item is there: its own first, then its bonuses', () => {
+  expect(statsOf(item({damage: 7.5, speed: 3.9, stats: [stat('+6 Attack speed')]}))).toEqual([['7.5', 'damage'], ['3.9', 'attack speed'], ['+6', 'Attack speed']]);
+  expect(statsOf(item({damage: null, speed: null, armor: 3, toughness: 2, knockback: 10, stats: [stat('Fire resistance')]}))).toEqual([['3', 'armor'], ['2', 'toughness'], ['10%', 'knockback resistance'], ['', 'Fire resistance']]);
+});
+
+test('curio places have a fixed order, and unknown kinds come last by name', () => {
+  const b = build(['zeal'], ['warp_device'], ['curio'], ['talent'], ['feet'], ['ring'], ['charm'], ['ring'], ['necklace'], ['back'], ['head']);
+  expect(inOrder(slotsOf(b).filter(s => s.on === 'curio')).map(s => s.key)).toEqual(['necklace', 'head', 'back', 'ring-1', 'ring-2', 'charm', 'feet', 'talent', 'warp_device', 'curio', 'zeal']);
+});
+
+test('a place says so when the pack does not give it', () => {
+  const b = build(['ring'], ['ring'], ['ring'], ['spellstone'], ['scroll'], ['scroll']), given = {ring: 2};
+  expect(slotsOf(b).filter(s => s.on === 'curio').map(s => slotWarning(b, s, given))).toEqual([undefined, undefined, 'Extra slot, more than the pack gives', 'Unlock this slot first', 'Extra slot, more than the pack gives', 'Extra slot, more than the pack gives']);
+  expect(slotWarning(b, slotAt(b, 'weapon'), given)).toBeUndefined();
+});
+
+test('curios come in three groups, and a place without an answer stays with those that can add damage', () => {
+  const b = build(['ring', 'a'], ['charm'], ['belt'], ['necklace'], ['head']), best = new Map([['ring', 0], ['charm', 5], ['belt', 0], ['necklace', 1]]);
+  const keys = Object.fromEntries(Object.entries(curioGroups(b, slot => best.get(slot.key))).map(([name, slots]) => [name, slots.map(s => s.key)]));
+  expect(keys).toEqual({worn: ['ring'], able: ['necklace', 'head', 'charm'], idle: ['belt']});
+});
+
+test('searching keeps what has the words in its name, stats or text, and nothing else', () => {
+  const list = [choice('Power Glove', 3, {item: item({name: 'Power Glove', stats: [stat('+15% Attack speed')]})}), choice('Claw', 2, {item: item({name: 'Claw', mod: 'Attack Speed Mod', stats: [stat('+5 Attack damage'), stat('+1 Movement speed')]})}),
+    choice('Drum', 0, {item: item({name: 'Drum', text: 'Raises your  attack speed.'})}), choice('Iron Katana', 1, {note: 'Made of parts'})];
+  expect(findIn(list, ' Attack  SPEED', false).map(c => c.name)).toEqual(['Power Glove', 'Drum']);
+  expect(findIn(list, 'katana', false).map(c => c.name)).toEqual(['Iron Katana']);
+  expect(findIn(list, 'attack speed', true).map(c => c.name)).toEqual(['Power Glove']);
+  expect(findIn([choice('Enigma', 900, {doubt: {short: '', mark: '', title: '', text: ''}})], '', true), 'nobody knows whether it adds damage').toEqual([]);
 });

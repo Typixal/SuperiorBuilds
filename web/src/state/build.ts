@@ -11,7 +11,7 @@ type Trial = {
   build: Build;
   /** Names what is tried, so that its button can show it. */
   key?: string;
-  /** Kept when the page closes, since the player chose "Add to build". */
+  /** Kept when the page closes, since the player chose "Add to build" or went on to another step. */
   added?: boolean;
 };
 type State = {
@@ -130,7 +130,8 @@ async function reopen() {
 
 // Builds are never changed in place, so an answer stays right for as long as its build is around.
 const answers = new WeakMap<Build, Promise<Evaluation>>();
-function answer(build: Build): Promise<Evaluation> {
+/** What the engine says about a build, asked only once. */
+export function answer(build: Build): Promise<Evaluation> {
   let known = answers.get(build);
   if (!known) {
     known = evaluate(build);
@@ -162,12 +163,15 @@ function show(build: Build) {
   const [canUndo, canRedo] = steps.can();
   set({build, trial: null, canUndo, canRedo});
 }
-/** Shows a new state of the open build, saves it soon, and works it out. */
-function put(build: Build) {
-  show(build);
+function saveSoon() {
   unsaved = true;
   clearTimeout(timer);
   timer = setTimeout(save, SAVE_AFTER);
+}
+/** Shows a new state of the open build, saves it soon, and works it out. */
+function put(build: Build) {
+  show(build);
+  saveSoon();
   void workOut();
 }
 export function edited(build: Build, edit: Edit): Build {
@@ -186,6 +190,21 @@ function change(edit: Edit) {
   if (same(next, build)) return;
   steps.add(next);
   put(next);
+}
+/** Changes how the damage is counted, such as the target. What is on trial stays on trial. */
+function adjust(edit: Edit) {
+  const {build, trial} = state;
+  if (!build || !trial) return change(edit);
+  const next = edited(build, edit);
+  if (same(next, build)) return;
+  steps.add(next);
+  set({build: next, trial: {...trial, build: edited(trial.build, edit)}});
+  saveSoon();
+  void workOut();
+}
+/** The player goes on to another step. A trial stays one, but closing the page no longer throws it away. */
+function goOn() {
+  if (state.trial) set({trial: {...state.trial, added: true}});
 }
 /** Shows a change without keeping it. It takes the place of an earlier trial. */
 function tryIt(edit: Edit, label: string, more: Pick<Trial, 'key' | 'added'> = {}) {
@@ -252,7 +271,7 @@ function subscribe(tell: () => void) {
   if (!looked) void reopen();
   return () => { listeners.delete(tell); };
 }
-const actions = {change, tryIt, keep, drop, undo, redo, open, close, retry};
+const actions = {change, adjust, tryIt, keep, goOn, drop, undo, redo, open, close, retry};
 
 /** The open build, the same in every part of the page. */
 export function useBuild() {

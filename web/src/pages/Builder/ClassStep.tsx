@@ -39,11 +39,14 @@ export function ClassStep() {
   // Only the number of classes counts for the Power, so an empty one will do.
   const more = useWhatIf(build, 'more', {more: b => { b.classes.push(empty); }}).more?.cost.power;
 
+  const tried = trial?.key?.startsWith('class ') ?? false;
   function pick(id: string) {
     const there = added(id);
     if (there >= 0) return look(there);
     if (!catalog) return;
-    tryIt(b => { b.classes.push(whole(id)); }, known(id)!.name);
+    // Something else on trial, such as an item, stays.
+    if (!tried) keep();
+    tryIt(b => { b.classes.push(whole(id)); }, known(id)!.name, {key: `class ${id}`});
     look(kept!.classes.length);
   }
   function add() {
@@ -54,8 +57,7 @@ export function ClassStep() {
       list.current?.querySelector('button')?.focus();
     });
   }
-  const tried = trial !== null && at >= kept!.classes.length;
-  const remove = () => tried ? drop() : change(b => { b.classes.splice(at, 1); });
+  const latest = tried && at >= kept!.classes.length, remove = () => latest ? drop() : change(b => { b.classes.splice(at, 1); });
 
   return (
     <Layout back={{to: '/build/start', name: 'Start over'}} next={{to: '/build/skills', name: 'skills'}}
@@ -104,7 +106,7 @@ export function ClassStep() {
           {card?.lock && <p className={css.lock}>{card.lock}</p>}
           {at > 0 && (
             <div className={css.acts}>
-              {tried ? <Button kind="quiet" onClick={keep}>Keep this class</Button>
+              {latest ? <Button kind="quiet" onClick={keep}>Keep this class</Button>
                 : <Button kind="quiet" onClick={() => { change(b => { b.classes.unshift(...b.classes.splice(at, 1)); }); look(0); }}>Make it the main class</Button>}
               <Button kind="quiet" onClick={remove}>Remove this class</Button>
             </div>

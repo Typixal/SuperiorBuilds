@@ -4,6 +4,8 @@ type Props = {
   name: string;
   /** From 0 to 5. */
   score: number;
+  /** The score before the last change, shown in front of it. */
+  was?: number;
   /** Shown in place of the score, such as "Strong". */
   word?: string;
   /** The reason, below the bar. */
@@ -12,12 +14,12 @@ type Props = {
   average?: number;
 };
 
-export function Meter({name, score, word, why, average}: Props) {
+export function Meter({name, score, was, word, why, average}: Props) {
   const written = `${score} of 5`;
   return (
     <div className={css.meter}>
-      <div className={css.head}><b>{name}</b><span aria-hidden="true">{word ?? written}</span></div>
-      <div className={css.bars} role="meter" aria-label={name} aria-valuemin={0} aria-valuemax={5} aria-valuenow={score} aria-valuetext={word ? `${word}, ${written}` : written}>
+      <div className={css.head}><b>{name}</b><span aria-hidden="true">{was !== undefined && <i>{was} → </i>}{word ?? written}</span></div>
+      <div className={css.bars} role="meter" aria-label={name} aria-valuemin={0} aria-valuemax={5} aria-valuenow={score} aria-valuetext={`${word ? `${word}, ` : ''}${written}${was !== undefined ? `, was ${was}` : ''}`}>
         {[0, 1, 2, 3, 4].map(n => (
           <span key={n} className={css.bar}><span data-fill="" style={{width: `${Math.max(0, Math.min(1, score - n)) * 100}%`}} /></span>
         ))}

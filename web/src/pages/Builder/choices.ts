@@ -32,8 +32,13 @@ function fits(slot: Slot, {category, kind, slots}: Item): boolean {
 
 /** What a new weapon made of parts is made of, unless the player says otherwise. */
 export const materialOf = (build: Build) => build.weapon.parts?.slots[0]?.material ?? 'diamond';
-/** What to rank for a place. Weapons made of parts are a list of their own. */
-export const placesOf = (slot: Slot, material: string): Place[] => inHand(slot) ? [placeOf(slot), {kind: 'modular', on: slot.on, material}] : [placeOf(slot)];
+/** What to rank for a place. Weapons made of parts are a list of their own. Curio places of one kind with the same in them share a ranking. */
+export function placesOf(build: Build, slot: Slot, material: string): Place[] {
+  if (inHand(slot)) return [placeOf(slot), {kind: 'modular', on: slot.on, material}];
+  if (slot.on === 'armor') return [placeOf(slot)];
+  const now = JSON.stringify(build.curios[slot.n]);
+  return [{kind: 'curio', n: build.curios.findIndex(c => JSON.stringify(c) === now)}];
+}
 
 const same = (a: Part | null, b: Part): boolean => a !== null && a.id === b.id && a.material === b.material
   && Object.keys({...a.slots, ...b.slots}).every(key => a.slots[key] && b.slots[key] && same(a.slots[key], b.slots[key]));
@@ -56,12 +61,13 @@ export function choicesFor(catalog: Catalog, build: Build, slot: Slot, material:
 }
 
 const tough = ({item}: Choice) => item ? item.armor + item.toughness : 0, bonuses = ({item}: Choice) => item?.stats.length ?? 0;
-/** The most damage first. Doubtful ones come after all others, and equal ones by their armor and bonuses. */
-export const byGain = (a: Choice, b: Choice) => Number(!!a.doubt) - Number(!!b.doubt) || Math.round((b.gain ?? -Infinity) - (a.gain ?? -Infinity) || 0)
+const shown = ({gain}: Choice) => gain === undefined ? -Infinity : Math.round(gain);
+/** Whether it shows as +1 or more. */
+export const adds = (gain?: number) => gain !== undefined && Math.round(gain) >= 1;
+/** The most damage first. Doubtful ones come after all others, and equal ones by their armor and bonuses. It compares the numbers as
+ *  the player sees them: to round the difference would let +1 stand before +2. */
+export const byGain = (a: Choice, b: Choice) => Number(!!a.doubt) - Number(!!b.doubt) || shown(b) - shown(a)
   || tough(b) - tough(a) || bonuses(b) - bonuses(a) || a.name.localeCompare(b.name);
 
-/** What is worth trying in a place, best first: not what is there, and no curio that the build has on already. */
-export function swapsFor(build: Build, slot: Slot, choices: Choice[]): Choice[] {
-  const on = new Set(slot.on === 'curio' ? build.curios.map(c => c.gear.item) : []);
-  return choices.filter(c => c.gain !== undefined && !c.worn && !on.has(c.id)).sort(byGain);
-}
+/** What else could be in a place, best first. */
+export const swapsFor = (choices: Choice[]): Choice[] => choices.filter(c => c.gain !== undefined && !c.worn).sort(byGain);

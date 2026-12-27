@@ -1,5 +1,5 @@
 .quiet { color: var(--mut); }
-.box { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.box { container: skills / inline-size; flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
 .tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .tabs > span { font-size: 14px; }
 
@@ -13,6 +13,11 @@
 .path [data-learned='false'] .pic > * { filter: grayscale(1) brightness(0.55); }
 .path button:hover .pic { box-shadow: 0 0 0 2px var(--mut); }
 .path [aria-pressed='true'] .pic, .path [aria-pressed='true']:hover .pic { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ac); }
+/* Beside the results in full the pictures would touch each other. */
+@container skills (max-width: 590px) {
+  .pic { zoom: 0.76; }
+  .linked:not(:nth-child(7n + 1))::before { top: 30px; }
+}
 .path b { margin-top: 9px; padding: 0 3px; font-size: 14px; font-weight: 600; }
 .rank { margin-top: 1px; color: var(--mut); font-size: 13px; }
 .every { display: flex; justify-content: flex-end; gap: 8px; }

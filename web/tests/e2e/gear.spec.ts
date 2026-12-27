@@ -1,49 +1,132 @@
 import {expect, test, type Page} from '@playwright/test';
+import {dps, main, open, saved} from './open';
 
-/** Opens the build "Execution chain" in the gear step, as if the tab had it open before. */
-async function open(page: Page, step = 'gear', change = '', n = 0) {
-  await page.goto('/no/such/page');
-  await page.evaluate(async ([change, n]) => {
-    const engine: typeof import('../../src/engine/client') = await import(/* @vite-ignore */ `${location.origin}/src/engine/client.ts`);
-    const b = {...await engine.readyBuild(n as number), id: 'test'};
-    new Function('b', change as string)(b);
-    sessionStorage.setItem('sb:open', JSON.stringify({build: b}));
-  }, [change, n] as const);
-  await page.goto(`/build/${step}`);
-}
-const main = (page: Page) => page.getByRole('main'), details = (page: Page) => main(page).getByRole('region', {name: 'Details'});
-const bar = (page: Page) => main(page).getByRole('region', {name: 'Results'}), dps = (page: Page) => bar(page).getByTestId('dps');
-const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('build:test') ?? 'null')?.build);
-const swaps = (page: Page) => details(page).getByRole('button', {name: /Try it|Undo/});
+const details = (page: Page) => main(page).getByRole('region', {name: 'Details'}), gear = (page: Page) => main(page).getByRole('region', {name: 'Equipped gear'});
+const bar = (page: Page) => main(page).getByRole('region', {name: 'Results'});
+const tiles = (page: Page) => page.getByRole('group', {name: 'Swaps'}).getByRole('button'), box = (page: Page) => page.getByRole('region', {name: 'About this item'});
+const side = (page: Page, name: string) => main(page).getByRole('group', {name: 'What to show'}).getByRole('button', {name});
 const advanced = (page: Page) => main(page).getByRole('radio', {name: 'Advanced'}).click();
 // Ranking every place takes a few seconds, more so with other tests beside it.
 test.slow();
 const long = {timeout: 30000};
 
-test('picking a slot lists swaps by DPS, and trying one changes the result bar without saving', async ({page}) => {
-  await open(page);
-  await expect(swaps(page).first()).toContainText(/Ghost Pirat Cutlass\s*Best/, long);
+test('picking a slot lists swaps by DPS, and trying one changes the results without saving', async ({page}) => {
+  await open(page, 'gear');
+  await expect(tiles(page).first()).toHaveText(/Ghost Pirat Cutlass\s*\+1,507 DPS\s*Best/, long);
   await main(page).getByRole('button', {name: /^Helmet/}).click();
   await expect(page).toHaveURL('/build/gear?slot=helmet');
-  await expect(details(page).getByRole('heading', {name: 'Best swaps for Helmet'})).toBeVisible();
-  await expect(swaps(page)).toHaveText([/Fireblossom Battlemage Helmet.*\+380 DPS.*Try it/, /Mutant Wither Skeleton Skull.*\+42/, /Legionnaire Commander Helmet.*\+22/], long);
-  await swaps(page).first().click();
-  await expect(swaps(page).first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(details(page).getByRole('heading', {name: 'Swaps for Helmet'})).toBeVisible();
+  await expect(tiles(page).first()).toHaveText(/Fireblossom Battlemage Helmet\s*\+380/);
+  await tiles(page).first().click();
+  await expect(tiles(page).first()).toHaveAttribute('aria-pressed', 'true');
   await expect(dps(page)).toHaveText('1,144');
   await expect(bar(page)).toContainText('+380 with Fireblossom Battlemage Helmet');
-  await expect(details(page).getByRole('region', {name: 'With Fireblossom Battlemage Helmet'}).getByRole('row', {name: /^DPS/})).toContainText(/764.*1,144/);
+  await expect(box(page)).toContainText(/DPS\s*764\s*→\s*1,144/);
   await expect(main(page).getByRole('button', {name: /^Helmet/})).toContainText('Fireblossom Battlemage Helmet');
-  await swaps(page).first().click();
+  await box(page).getByRole('button', {name: 'Undo'}).click();
   await expect(dps(page)).toHaveText('764');
-  await swaps(page).first().click();
+  await tiles(page).first().click();
   await bar(page).getByRole('button', {name: 'Undo'}).click();
   await expect(dps(page)).toHaveText('764');
   expect(await saved(page)).toBeUndefined();
 });
 
-test('going on to another slot keeps the swap', async ({page}) => {
+test('pointing at a tile changes the box and nothing else', async ({page}) => {
+  await open(page, 'gear?slot=hands-1');
+  await expect(tiles(page)).toHaveCount(13, long);
+  await expect(tiles(page).first()).toHaveText(/Elemental Gauntlet\s*\+373/);
+  const height = (await box(page).boundingBox())!.height, at = (await box(page).boundingBox())!.y;
+  await tiles(page).nth(1).hover();
+  await expect(box(page).getByRole('heading')).not.toHaveText('Elemental Gauntlet');
+  await expect(box(page)).toContainText('+236');
+  await expect(dps(page)).toHaveText('764');
+  expect((await box(page).boundingBox())!.y).toBe(at);
+  await bar(page).hover();
+  await expect(box(page), 'it keeps the last one').toContainText('+236');
+  await tiles(page).first().click();
+  await expect(dps(page)).toHaveText('1,137');
+  expect(Math.abs((await box(page).boundingBox())!.height - height)).toBeLessThan(2);
+  await tiles(page).first().click();
+  await expect(dps(page)).toHaveText('764');
+});
+
+test('swaps can be searched by name and effect, and nothing found has a way out', async ({page}) => {
+  await open(page, 'gear?slot=hands-1');
+  await expect(tiles(page)).toHaveCount(13, long);
+  const search = details(page).getByRole('searchbox', {name: 'Name or effect'});
+  await search.fill('attack speed');
+  await expect(tiles(page)).not.toHaveCount(13);
+  const count = await tiles(page).count();
+  expect(count).toBeGreaterThan(0);
+  for (let n = 0; n < count; n++) {
+    await tiles(page).nth(n).hover();
+    await expect(box(page)).toContainText(/attack speed/i);
+  }
+  await search.fill('');
+  await details(page).getByRole('button', {name: 'Adds damage'}).click();
+  await expect(tiles(page)).toHaveCount(3);
+  await search.fill('no such thing');
+  await expect(details(page)).toContainText('Nothing that adds damage matches that.');
+  await details(page).getByRole('button', {name: 'Show all again'}).click();
+  await expect(tiles(page)).toHaveCount(13);
+});
+
+test('the arrow keys move through the tiles', async ({page}) => {
+  await open(page, 'gear?slot=hands-1');
+  await tiles(page).first().focus(long);
+  await page.keyboard.press('ArrowRight');
+  await expect(tiles(page).nth(1)).toBeFocused();
+  await expect(tiles(page).nth(1)).toHaveCSS('outline-style', 'solid');
+  await expect(box(page)).toContainText('+236');
+  await page.keyboard.press('ArrowDown');
+  await expect(tiles(page).nth(1)).not.toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(tiles(page).nth(1)).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(tiles(page).last()).toBeFocused();
+  await expect(box(page)).toHaveAttribute('aria-live', 'polite');
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Enter');
+  await expect(dps(page)).toHaveText('1,137');
+});
+
+test('weapons and curios each have their own view', async ({page}) => {
+  await open(page, 'gear');
+  await expect(side(page, 'Weapons and armor')).toContainText('5 of 6');
+  await expect(side(page, 'Curios')).toContainText(/12 of 25\s*\+373/, long);
+  await expect(side(page, 'Weapons and armor')).not.toContainText('+');
+  await main(page).getByRole('button', {name: /^Helmet/}).click();
+  await side(page, 'Curios').click();
+  await expect(page, 'the curio with the most to gain').toHaveURL('/build/gear?slot=hands-1');
+  await expect(gear(page).getByRole('region', {name: 'Equipped'}).getByRole('button')).toHaveCount(12);
+  await expect(gear(page).getByRole('region', {name: 'Empty, can add damage'}).getByRole('button')).toHaveText([/^Spellbook/, /^Talent 1/, /^Talent 2/, /^Familiar trinket/]);
+  await gear(page).getByRole('button', {name: 'Show 9 empty slots that add no damage'}).click();
+  await expect(gear(page).getByRole('button', {name: /Empty$/})).toHaveCount(13);
+  await expect(gear(page).getByRole('button', {name: /^Charm 2/})).toContainText('Extra slot, more than the pack gives');
+  await expect(gear(page).getByRole('button', {name: /^Spellstone/})).toContainText('Unlock this slot first');
+  await gear(page).getByRole('button', {name: /^Feet/}).click();
+  await side(page, 'Weapons and armor').click();
+  await expect(page, 'the one that was open last').toHaveURL('/build/gear?slot=helmet');
+  await side(page, 'Curios').click();
+  await expect(page).toHaveURL('/build/gear?slot=feet');
+  await expect(gear(page).getByRole('region', {name: 'Open slot'})).toContainText(/Feet\s*Sturdy Boots/);
+});
+
+test('a build with 26 slots shows them all', async ({page}) => {
+  await open(page, 'gear?slot=charm-3', {change: "b.curios.push({slot: 'charm', gear: {item: '', parts: null, affixes: [], gems: [], enchants: []}})"});
+  await advanced(page);
+  await expect(side(page, 'Curios')).toContainText('12 of 26');
+  await expect(gear(page).getByRole('button', {name: /^Hide \d+ empty/})).toBeVisible(long);
+  await expect(gear(page).locator('button[aria-pressed]'), 'and the two views').toHaveCount(28);
+});
+
+test('a trial stays when the view changes, and is kept when another slot is picked', async ({page}) => {
   await open(page, 'gear?slot=helmet');
-  await swaps(page).first().click(long);
+  await tiles(page).first().click(long);
+  await expect(dps(page)).toHaveText('1,144');
+  await side(page, 'Curios').click();
+  await expect(bar(page)).toContainText('+380 with Fireblossom Battlemage Helmet');
+  await side(page, 'Weapons and armor').click();
   await main(page).getByRole('button', {name: /^Boots/}).click();
   await expect(bar(page).getByRole('button', {name: 'Undo'})).toHaveCount(0);
   await expect(dps(page)).toHaveText('1,144');
@@ -63,7 +146,7 @@ test('items with a doubtful DPS come last and say so', async ({page}) => {
 
 test('the browser filters by kind and mod, shows a table, and leads back to the slot', async ({page}) => {
   await open(page, 'gear?slot=offhand');
-  await details(page).getByRole('link', {name: 'Browse all items for this slot'}).click();
+  await details(page).getByRole('link', {name: /^Browse all/}).click();
   await expect(page).toHaveURL('/build/gear/browse?slot=offhand');
   await expect(main(page).getByRole('heading', {name: 'Offhand', level: 2})).toBeVisible();
   const count = main(page).getByText(/raises? your DPS/);
@@ -113,17 +196,13 @@ test('"Add to build" stays when the player goes back or closes the page', async 
   await expect(main(page).getByRole('button', {name: /^Helmet/})).toContainText('Fireblossom Battlemage Helmet');
 });
 
-test('a slot can be emptied, and empty curio slots are there to fill', async ({page}) => {
+test('a slot can be emptied, and stays there to fill', async ({page}) => {
   await open(page, 'gear?slot=hands-1');
   await advanced(page);
   await main(page).getByRole('region', {name: 'About Blazing Grips'}).getByRole('button', {name: 'Take off'}).click();
   await expect.poll(async () => (await saved(page))?.curios.find((c: {slot: string}) => c.slot === 'hands').gear.item).toBe('');
-  await main(page).getByRole('button', {name: '13 empty curio slots'}).click();
-  await page.getByRole('dialog').getByRole('button', {name: /^Spellbook/}).click();
-  await expect(page).toHaveURL('/build/gear?slot=spellbook');
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(main(page).getByRole('button', {name: 'Spellbook: empty'})).toHaveAttribute('aria-pressed', 'true');
-  await expect(swaps(page).first()).toBeVisible(long);
+  await expect(gear(page).getByRole('region', {name: 'Empty, can add damage'}).getByRole('button', {name: /^Hands 1/})).toHaveAttribute('aria-pressed', 'true');
+  await expect(tiles(page).first()).toContainText('Elemental Gauntlet', long);
 });
 
 test('what is worn can be taken off in the browser', async ({page}) => {
@@ -133,29 +212,31 @@ test('what is worn can be taken off in the browser', async ({page}) => {
   await expect.poll(async () => (await saved(page))?.curios.find((c: {slot: string}) => c.slot === 'necklace').gear.item).toBe('');
 });
 
-test('Advanced moves nothing that Simple shows', async ({page}) => {
-  await page.setViewportSize({width: 1440, height: 960});
-  await open(page);
-  await expect(swaps(page).first()).toBeVisible(long);
-  const gear = main(page).getByRole('region', {name: 'Equipped gear'}), next = main(page).getByRole('link', {name: 'Next: spells'});
-  const at = async () => [(await gear.boundingBox())!, (await next.boundingBox())!] as const, [before] = await at();
+for (const width of [1280, 1440, 1920]) test(`Advanced moves nothing that Simple shows at ${width}`, async ({page}) => {
+  await page.setViewportSize({width, height: 960});
+  await open(page, 'gear');
+  await expect(tiles(page).first()).toBeVisible(long);
+  const at = async () => [(await gear(page).boundingBox())!, (await details(page).boundingBox())!] as const, before = await at();
   await advanced(page);
   await expect(details(page).getByRole('region', {name: 'Gems'})).toBeVisible();
   await expect(details(page).getByRole('button', {name: /^Try /}).first()).toBeVisible(long);
-  const [after, go] = await at();
-  expect(after.y).toBe(before.y);
-  expect(Math.abs(after.height - before.height)).toBeLessThan(80);
+  const after = await at();
+  expect(after.map(b => b.y)).toEqual(before.map(b => b.y));
+  expect(after[0].x).toBe(before[0].x);
+  expect(Math.abs(after[0].height - before[0].height)).toBeLessThan(80);
   await details(page).getByRole('region', {name: 'Gems'}).getByRole('button', {name: /^Ballast Gem/}).click();
-  expect(Math.abs((await gear.boundingBox())!.height - before.height), 'with a gem open').toBeLessThan(80);
+  expect(Math.abs((await gear(page).boundingBox())!.height - before[0].height), 'with a gem open').toBeLessThan(80);
+  const go = (await main(page).getByRole('link', {name: 'Next: spells'}).boundingBox())!;
   expect((await main(page).getByRole('region', {name: 'Weapon parts'}).boundingBox())!.y).toBeGreaterThan(go.y + go.height);
 });
 
 test('"What to improve next" names the best places and leads to them', async ({page}) => {
+  await page.setViewportSize({width: 1440, height: 960});
   await open(page, 'skills');
   await bar(page).getByRole('button', {name: 'Full results'}).click();
   const links = bar(page).getByRole('link');
   await expect(links).toHaveCount(3, long);
-  await expect(links.first()).toContainText(/Weapon Ghost Pirat Cutlass\s*\+1,507/);
+  await expect(links.first()).toContainText(/Weapon\s*Ghost Pirat Cutlass\s*\+1,507/);
   await links.last().click();
   await expect(page).toHaveURL('/build/gear?slot=helmet');
 });
@@ -191,14 +272,14 @@ test('Advanced sets affixes, gems with their rarity, and enchantments', async ({
 });
 
 test('Advanced edits the parts of a weapon and their material', async ({page}) => {
-  await open(page);
+  await open(page, 'gear');
   await advanced(page);
   const parts = main(page).getByRole('region', {name: 'Weapon parts'}), window = page.getByRole('dialog');
   await parts.getByRole('button', {name: 'One material for all'}).click();
   await window.getByRole('searchbox').fill('iron ingot');
   if (!await window.getByRole('button', {name: /^Iron/}).count()) await window.getByRole('searchbox').fill('iron');
   await window.getByRole('button', {name: /^Iron/}).first().click(long);
-  await expect(main(page).getByRole('button', {name: /^Weapon/})).toContainText('Iron War Sickle');
+  await expect(main(page).getByRole('button', {name: /^Weapon /})).toContainText('Iron War Sickle');
   await parts.getByRole('button', {name: /^Base/}).click();
   await expect(window.getByRole('heading', {name: 'Choose: Base'})).toBeVisible();
   await window.getByRole('button', {name: 'Close'}).click();
@@ -212,25 +293,31 @@ test('weapons made of parts are in the browser, in any material', async ({page})
   await main(page).getByRole('searchbox', {name: 'Name or mod'}).fill('iron katana');
   await details(page).getByRole('button', {name: 'Add to build'}).click(long);
   await details(page).getByRole('link', {name: 'Back to gear'}).click();
-  await expect(main(page).getByRole('button', {name: /^Weapon/})).toContainText('Iron Katana');
+  await expect(main(page).getByRole('button', {name: /^Weapon /})).toContainText('Iron Katana');
 });
 
 test('Advanced adds and removes curio slots', async ({page}) => {
   await open(page, 'gear?slot=ring-1');
+  await expect(gear(page).getByRole('button', {name: 'Add a slot'})).toHaveCount(0);
   await advanced(page);
-  const kinds = main(page).getByRole('region', {name: 'Curio slots', exact: true});
-  await kinds.getByRole('button', {name: 'Ring slots: more'}).click();
-  await expect(kinds.getByRole('listitem').filter({hasText: /^Ring/})).toContainText('1 more than the pack gives');
-  await expect.poll(async () => (await saved(page))?.curios.filter((c: {slot: string}) => c.slot === 'ring').length).toBe(3);
-  await kinds.getByRole('button', {name: 'Ring slots: less'}).click();
-  await expect.poll(async () => (await saved(page))?.curios.filter((c: {slot: string}) => c.slot === 'ring').length).toBe(2);
-  await kinds.getByRole('combobox').selectOption('Curio');
-  await expect.poll(async () => (await saved(page))?.curios.some((c: {slot: string}) => c.slot === 'curio')).toBe(true);
+  const rings = async () => (await saved(page))?.curios.filter((c: {slot: string}) => c.slot === 'ring').length;
+  await gear(page).getByRole('button', {name: 'Add a slot'}).click();
+  const window = page.getByRole('dialog', {name: 'Add a curio slot'});
+  await expect(window.getByRole('button', {name: /You have/}).first()).toContainText(/Ring\s*You have 2, the pack gives 2/);
+  await window.getByRole('button', {name: /You have/}).first().click();
+  await expect(page).toHaveURL('/build/gear?slot=ring-3');
+  await expect(gear(page).getByRole('region', {name: 'Open slot'})).toContainText(/Ring 3\s*Empty/);
+  await expect.poll(rings).toBe(3);
+  await gear(page).getByRole('button', {name: /^Ring 1/}).click();
+  await gear(page).getByRole('button', {name: 'Remove this slot'}).click();
+  await expect.poll(rings).toBe(2);
+  await expect(page).toHaveURL('/build/gear?slot=ring-1');
+  await expect(gear(page).getByRole('button', {name: /^Ring 1/}), 'the one that was second').toContainText('Ring of Grudged');
 });
 
 for (const width of [1000, 1100, 1250, 1280, 1366, 1440]) test(`no name breaks within a word at ${width}`, async ({page}) => {
   await page.setViewportSize({width, height: 800});
-  await open(page);
+  await open(page, 'gear');
   await expect(main(page).getByRole('button', {name: /^Helmet.*DPS/})).toBeVisible(long);
   // A word that breaks lies in two boxes.
   const broken = await main(page).getByRole('region', {name: 'Equipped gear'}).evaluate(box => {
@@ -248,12 +335,12 @@ for (const width of [1000, 1100, 1250, 1280, 1366, 1440]) test(`no name breaks w
 for (const width of [320, 390, 1000, 1440]) test(`nothing scrolls sideways in the gear step at ${width}`, async ({page}) => {
   await page.setViewportSize({width, height: 844});
   for (const step of ['gear', 'gear/browse?slot=weapon']) {
-    await open(page, step, '', 14);
+    await open(page, step, {n: 14});
     await expect(dps(page)).toHaveText('781');
-    await expect(main(page).getByRole('button', {name: step === 'gear' ? /^Weapon.*DPS/ : /DPS$/}).first()).toBeVisible(long);
+    await expect(main(page).getByRole('button', {name: step === 'gear' ? /^Weapon .*DPS/ : /DPS$/}).first()).toBeVisible(long);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     if (width > 999) continue;
-    if (step === 'gear') await main(page).getByRole('button', {name: /^Weapon/}).click();
+    if (step === 'gear') await main(page).getByRole('button', {name: /^Weapon /}).click();
     const small = await page.locator('main :is(button, input, a, select, [role=radio]):visible').evaluateAll(all => all.filter(e => e.getBoundingClientRect().height < 39.5).map(e => e.outerHTML.slice(0, 90)));
     expect(small).toEqual([]);
   }
@@ -261,16 +348,23 @@ for (const width of [320, 390, 1000, 1440]) test(`nothing scrolls sideways in th
 
 test.describe('on a phone', () => {
   test.use({viewport: {width: 390, height: 844}, hasTouch: true});
-  test('swaps open as a sheet with the result bar', async ({page}) => {
-    await open(page);
+  test('swaps open as a sheet, where the first tap shows and the second tries', async ({page}) => {
+    await open(page, 'gear');
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await main(page).getByRole('button', {name: /^Helmet/}).tap();
-    const sheet = page.getByRole('dialog', {name: 'Deathmantle Hood'});
-    await sheet.getByRole('button', {name: /Fireblossom.*Try it/}).tap(long);
-    const tried = page.getByRole('dialog', {name: 'Fireblossom Battlemage Helmet'});
-    await expect(tried.getByTestId('dps')).toHaveText('1,144');
-    await tried.getByRole('region', {name: 'Results'}).getByRole('button', {name: 'Undo'}).tap();
+    const sheet = page.getByRole('dialog', {name: 'Swaps for Helmet'});
+    await sheet.getByRole('button', {name: /^Legionnaire Commander Helmet/}).tap(long);
+    await expect(box(page).getByRole('heading')).toHaveText('Legionnaire Commander Helmet');
+    await sheet.getByRole('button', {name: /^Fireblossom/}).tap();
+    await expect(box(page).getByRole('heading')).toHaveText('Fireblossom Battlemage Helmet');
+    await page.waitForTimeout(300);
     await expect(sheet.getByTestId('dps')).toHaveText('764');
+    await sheet.getByRole('button', {name: /^Fireblossom/}).tap();
+    await expect(sheet.getByTestId('dps')).toHaveText('1,144');
+    await sheet.getByRole('region', {name: 'Results'}).getByRole('button', {name: 'Undo'}).tap();
+    await expect(sheet.getByTestId('dps')).toHaveText('764');
+    await box(page).getByRole('button', {name: 'Try it'}).tap();
+    await expect(sheet.getByTestId('dps')).toHaveText('1,144');
     await sheet.getByRole('button', {name: 'Close'}).tap();
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });

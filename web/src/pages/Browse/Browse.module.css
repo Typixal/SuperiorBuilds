@@ -1,13 +1,13 @@
 .columns { flex: 1; display: flex; flex-wrap: wrap; gap: 18px; }
-.main { flex: 7 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.side { flex: 5 1 370px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.main { flex: 2 1 430px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.side { flex: 1 1 330px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; }
 .tools > :first-child { flex: 1 1 200px; }
 .count { color: var(--mut); }
 .waiting { flex: 1; min-height: 420px; border: 1px dashed var(--line); border-radius: var(--r-panel); }
 .more { display: flex; justify-content: center; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(252px, 100%), 1fr)); gap: 10px; }
 .card { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 76px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); transition: border-color 150ms, background-color 150ms; }
 .card:hover { border-color: var(--mut); }
 .card[aria-pressed='true'] { border-color: var(--ac); background: var(--sel); }
@@ -18,6 +18,8 @@
 .card em, .table em { display: block; color: var(--warn); font-size: 13px; font-style: normal; font-weight: 600; }
 .gain { flex: none; color: var(--ac); font-size: 17px; font-weight: 700; text-align: right; }
 .gain > * { font-weight: 800; }
+/* For the build before its last change. */
+[data-old] .gain { opacity: 0.45; }
 .unsure > * { color: var(--mut); }
 .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--good); }
 
@@ -56,8 +58,8 @@
 
 /* The chosen item and the way back stay in view beside a long list. */
 @media (min-width: 1000px) {
-  .details { position: sticky; top: 18px; max-height: calc(100dvh - 190px); overflow: auto; }
-  .back { position: sticky; bottom: 98px; flex: none; }
+  .details { position: sticky; top: 18px; max-height: calc(100dvh - 104px - var(--foot)); overflow: auto; }
+  .back { position: sticky; bottom: calc(var(--foot) - 2px); flex: none; }
 }
 @media (max-width: 999px) {
   .columns { flex-direction: column; flex-wrap: nowrap; }

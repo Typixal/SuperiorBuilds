@@ -16,15 +16,15 @@ export const STEPS: Step[] = [
 ];
 
 /** All six steps. Any of them can be opened at any time. */
-export function Steps({build, at, onPick}: {build: Build; at: number; onPick?: () => void}) {
+export function Steps({build, at, folded = false, onPick}: {build: Build; at: number; /** Narrow, with each name below its number. */ folded?: boolean; onPick?: () => void}) {
   return (
     <nav aria-label="Build steps">
-      <ol className={css.steps}>
+      <ol className={folded ? css.folded : css.steps}>
         {STEPS.map((step, n) => (
           <li key={step.id}>
             <Link to={`/build/${step.id}`} aria-current={n === at ? 'step' : undefined} onClick={onPick}>
               <span className={n < at ? css.done : css.number}>{n < at ? <Icon name="check" size={16} /> : n + 1}</span>
-              <b>{step.name}</b>{n !== at && step.count && <span className={css.count}>{step.count(build)}</span>}
+              <b>{step.name}</b>{!folded && n !== at && step.count && <span className={css.count}>{step.count(build)}</span>}
             </Link>
           </li>
         ))}

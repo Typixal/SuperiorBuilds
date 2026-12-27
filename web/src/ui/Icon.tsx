@@ -8,6 +8,8 @@ const PATHS = {
   theme: 'M12 3a9 9 0 0 1 0 18',
   down: 'm5 9 7 7 7-7',
   back: 'm15 5-7 7 7 7',
+  right: 'm9 5 7 7-7 7',
+  menu: 'M4 5h16v14H4zM9.5 5v14',
   arrow: 'M4 12h15M13 6l6 6-6 6',
   close: 'M6 6l12 12M18 6 6 18',
   plus: 'M12 5v14M5 12h14',

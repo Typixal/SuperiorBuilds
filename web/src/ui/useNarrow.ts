@@ -1,9 +1,13 @@
 import {useSyncExternalStore} from 'react';
 
-const narrow = matchMedia('(max-width: 999px)');
-const subscribe = (tell: () => void) => {
-  narrow.addEventListener('change', tell);
-  return () => narrow.removeEventListener('change', tell);
-};
+function watch(query: string) {
+  const media = matchMedia(query), subscribe = (tell: () => void) => {
+    media.addEventListener('change', tell);
+    return () => media.removeEventListener('change', tell);
+  };
+  return () => useSyncExternalStore(subscribe, () => media.matches);
+}
 /** Whether the page has its layout for phones. Only for what CSS cannot do, such as opening a sheet. */
-export const useNarrow = () => useSyncExternalStore(subscribe, () => narrow.matches);
+export const useNarrow = watch('(max-width: 999px)');
+/** Whether the results fit beside a step. */
+export const useWide = watch('(min-width: 1280px)');

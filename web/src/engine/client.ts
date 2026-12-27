@@ -54,9 +54,10 @@ export const isReplaced = (error: unknown): boolean => error instanceof Replaced
 
 const newest = new Map<string, object>();
 let queue: Promise<unknown> = Promise.resolve();
-/** How much each choice for a place would change the damage per second, by id. */
-export function rank(build: Build, place: Place): Promise<Record<string, number>> {
-  const slot = JSON.stringify([place.kind, place.on, place.n, place.path, place.whole, place.rarity, place.material]), me = {};
+/** How much each choice for a place would change the damage per second, by id. A newer request for the same place replaces an older one
+ *  from the same `list` of the page. */
+export function rank(build: Build, place: Place, list = ''): Promise<Record<string, number>> {
+  const slot = JSON.stringify([list, place.kind, place.on, place.n, place.path, place.whole, place.rarity, place.material]), me = {};
   const check = () => { if (newest.get(slot) !== me) throw new Replaced('Ranked again since.'); };
   newest.set(slot, me);
   // One at a time, so that a replaced one that has not begun costs nothing.

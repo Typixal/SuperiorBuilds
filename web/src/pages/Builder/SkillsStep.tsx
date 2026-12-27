@@ -67,8 +67,8 @@ export function SkillsStep() {
 
 /** What the skill does, its rank, and what one chooses inside it. */
 function SkillPanel({skill, pick, at, edit}: {skill: Skill; pick: ClassPick; at: number; edit: Edit}) {
-  const {build} = useBuild(), {advanced} = usePrefs(), rank = pick.skills[skill.name] ?? 0;
-  const answers = useWhatIf(build!, 'ranks', Object.fromEntries([0, ...RANKS].map(r => [r, b => {
+  const {build} = useFrame(), {advanced} = usePrefs(), rank = pick.skills[skill.name] ?? 0;
+  const answers = useWhatIf(build, 'ranks', Object.fromEntries([0, ...RANKS].map(r => [r, b => {
     const {skills} = b.classes[at] ?? {skills: {}};
     if (r) skills[skill.name] = r;
     else delete skills[skill.name];

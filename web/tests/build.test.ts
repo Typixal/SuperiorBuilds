@@ -318,3 +318,32 @@ test('a damaged entry is set aside with a message, and the other builds still lo
   expect(builds()).toEqual(['build:good']);
   expect(Object.keys(localStorage).filter(key => key.startsWith('damaged:'))).toHaveLength(2);
 });
+
+test('a trial that the player goes on with stays on trial, and is kept when the page closes', async () => {
+  const now = await reload();
+  act(() => now.current.open(make('A', 'a')));
+  act(() => now.current.tryIt(note('abc'), 'three letters'));
+  act(() => now.current.goOn());
+  await settle(1000);
+  expect(now.current).toMatchObject({trial: {label: 'three letters'}, result: {before: 0, report: {dps: 30}}});
+  expect(builds()).toEqual([]);
+  act(() => { dispatchEvent(new Event('pagehide')); });
+  expect(stored('a').notes).toBe('abc');
+});
+
+test('how the damage is counted can change under a trial, which stays one', async () => {
+  const now = await reload();
+  act(() => now.current.open(make('A', 'a')));
+  act(() => now.current.tryIt(note('abc'), 'three letters'));
+  act(() => now.current.adjust(b => { b.exploits = true; }));
+  await settle(1000);
+  expect(now.current.trial).toMatchObject({label: 'three letters', build: {notes: 'abc', exploits: true}});
+  expect(now.current.build).toMatchObject({notes: '', exploits: true});
+  expect(stored('a')).toMatchObject({notes: '', exploits: true});
+  act(() => now.current.undo());
+  expect(now.current, 'first the trial goes').toMatchObject({trial: null, build: {notes: '', exploits: true}});
+  act(() => now.current.undo());
+  expect(now.current.build!.exploits).toBeUndefined();
+  act(() => now.current.adjust(b => { b.exploits = true; }));
+  expect(now.current.build!.exploits, 'also without a trial').toBe(true);
+});

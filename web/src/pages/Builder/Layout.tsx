@@ -4,10 +4,10 @@ import css from './Layout.module.css';
 
 /** The two columns of a step, with the way back and on below the right one. What lies in `below` comes after both and moves nothing. On phones they become one: first `main`, then
  *  `side`, then what lies in `Late`. */
-export function Layout({main, side, below, back, next}: {main: ReactNode; side?: ReactNode; below?: ReactNode; back: {to: string; name: string}; next?: {to: string; name: string}}) {
+export function Layout({main, side, below, back, next, even = false}: {main: ReactNode; side?: ReactNode; below?: ReactNode; /** Both columns get about the same room. */ even?: boolean; back: {to: string; name: string}; next?: {to: string; name: string}}) {
   return (
     <>
-    <div className={css.columns}>
+    <div className={even ? `${css.columns} ${css.even}` : css.columns}>
       <div className={css.main}>{main}</div>
       <section aria-label="Details" className={css.side}>
         {side}

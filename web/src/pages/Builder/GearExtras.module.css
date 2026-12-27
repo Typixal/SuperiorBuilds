@@ -4,7 +4,7 @@
 .pair > * > .add { margin-top: auto; }
 .stack { display: grid; align-content: start; gap: 14px; }
 .stone { flex: none; width: 8px; height: 8px; transform: rotate(45deg); }
-.mine, .enchants, .parts, .kinds { margin: 0; padding: 0; list-style: none; }
+.mine, .enchants, .parts { margin: 0; padding: 0; list-style: none; }
 .line svg { color: var(--mut); transition: transform 150ms; }
 .line[aria-expanded='true'] svg { transform: rotate(180deg); }
 .open { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 0 0 10px 20px; }
@@ -35,10 +35,7 @@
 .parts button:hover { background: var(--line); }
 .parts ~ .quiet { margin-top: 10px; font-size: 13px; }
 .quiet + a { margin-top: 12px; }
-.kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 2px 28px; margin-bottom: 12px; }
-.kinds li { display: flex; align-items: center; min-height: 42px; }
-.kinds li > :first-child { flex: 1; min-width: 0; font-weight: 600; line-height: 1.25; }
-.kinds .quiet { display: block; font-size: 13px; font-weight: 400; }
+.kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 2px 12px; margin: 10px -12px 0; }
 
 @media (max-width: 999px) {
   .step { width: 44px; height: 44px; }

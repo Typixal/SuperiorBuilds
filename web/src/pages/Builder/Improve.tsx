@@ -6,37 +6,39 @@ import {useBuild} from '../../state/build';
 import {useGains} from '../../state/useGains';
 import {Gain} from '../../ui/Gain';
 import {Sprite} from '../../ui/Sprite';
-import {choicesFor, materialOf, placesOf, swapsFor, type Choice} from './choices';
-import css from './ResultBar.module.css';
+import {adds, choicesFor, materialOf, placesOf, swapsFor, type Choice} from './choices';
+import css from './Improve.module.css';
 import {slotsOf, type Slot} from './slots';
 
-const SHOWN = 3, COUNTS = 0.5;
+const SHOWN = 3;
 
-/** The best swaps for every place of a build, by its key. The places in `first` are worked out before the others. */
+/** The swaps for every place of a build, by its key, best first. The places in `first` are worked out before the others.
+ *  Those in `old` are for the build before its last change, until the new ones are there. */
 export function useSwaps(build: Build | null, catalog: Catalog | undefined, first?: Slot) {
-  const slots = build ? slotsOf(build) : [], material = build ? materialOf(build) : '';
+  const slots = build ? slotsOf(build) : [], material = build ? materialOf(build) : '', of = (slot: Slot) => placesOf(build!, slot, material);
   const order = [...slots.filter(s => s.key === first?.key), ...slots.filter(s => s.key !== first?.key)];
-  const gains = useGains(catalog ? build : null, order.flatMap(slot => placesOf(slot, material)));
-  const kept = useRef(new Map<string, {from: unknown[]; list: Choice[]}>()), swaps = new Map<string, Choice[]>(), failed = new Map<string, () => void>();
+  const gains = useGains(catalog ? build : null, order.flatMap(of));
+  const kept = useRef(new Map<string, {from: unknown[]; list: Choice[]}>()), swaps = new Map<string, Choice[]>(), old = new Set<string>(), failed = new Map<string, () => void>();
   for (const slot of slots) {
-    const places = placesOf(slot, material), found = places.map(gains.of), broken = places.filter(gains.error);
+    const places = of(slot), found = gains.all(slot.key, places), broken = places.filter(gains.error);
     if (broken.length) failed.set(slot.key, () => broken.forEach(gains.again));
-    if (!build || !catalog || !found.every(Boolean)) continue;
+    if (!build || !catalog || !found) continue;
+    if (found.old) old.add(slot.key);
     // Sorting a thousand items again for each place would be felt, and most rankings are the same as before.
-    const from = [build, catalog, ...found], last = kept.current.get(slot.key);
-    const list = last && from.every((x, n) => x === last.from[n]) ? last.list : swapsFor(build, slot, choicesFor(catalog, build, slot, material, found));
+    const from = [build, catalog, ...found.gains], last = kept.current.get(slot.key);
+    const list = last && from.every((x, n) => x === last.from[n]) ? last.list : swapsFor(choicesFor(catalog, build, slot, material, found.gains));
     kept.current.set(slot.key, {from, list});
     swaps.set(slot.key, list);
   }
-  return {slots, swaps, failed};
+  return {slots, swaps, old, failed};
 }
 
 /** The one swap that helps the most in a place, if any does. */
-export const bestOf = (swaps?: Choice[]) => swaps?.[0] && !swaps[0].doubt && swaps[0].gain! >= COUNTS ? swaps[0] : undefined;
+export const bestOf = (swaps?: Choice[]) => swaps?.[0] && !swaps[0].doubt && adds(swaps[0].gain) ? swaps[0] : undefined;
 
 /** The three places where a swap adds the most damage. */
-export function Improve() {
-  const {build} = useBuild(), {list: catalog} = useList(lists.catalog), {slots, swaps, failed} = useSwaps(build, catalog);
+export function Improve({onGo}: {/** After a press on one of them. */ onGo?: () => void}) {
+  const {build} = useBuild(), {list: catalog} = useList(lists.catalog), {slots, swaps, old, failed} = useSwaps(build, catalog);
   const found = slots.flatMap(slot => { const best = bestOf(swaps.get(slot.key)); return best ? [{slot, best}] : []; }).sort((a, b) => b.best.gain! - a.best.gain!);
   // The same ring may be the best one for both hands.
   const top = found.filter(({best}, n) => found.findIndex(f => f.best.id === best.id) === n).slice(0, SHOWN);
@@ -45,7 +47,7 @@ export function Improve() {
   return (
     <ul className={css.better}>
       {top.map(({slot, best}) => (
-        <li key={slot.key}><Link to={`/build/gear?slot=${slot.key}`} state={{open: true}} preventScrollReset><Sprite icon={best.icon} name={best.name} size={30} bare /><span><span>{slot.label}</span> {best.name}</span><Gain value={best.gain!} /></Link></li>
+        <li key={slot.key}><Link to={`/build/gear?slot=${slot.key}`} state={{open: true}} preventScrollReset onClick={onGo}><Sprite icon={best.icon} name={best.name} size={32} bare /><span><span>{slot.label}</span> {best.name}</span><span className={old.has(slot.key) ? css.old : undefined}><Gain value={best.gain!} /></span></Link></li>
       ))}
     </ul>
   );

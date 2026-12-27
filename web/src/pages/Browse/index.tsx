@@ -16,7 +16,7 @@ import {Select} from '../../ui/Select';
 import {Sheet} from '../../ui/Sheet';
 import {Sprite} from '../../ui/Sprite';
 import {useNarrow} from '../../ui/useNarrow';
-import {byGain, choicesFor, GROUPS, MADE, materialOf, placesOf, type Choice} from '../Builder/choices';
+import {adds, byGain, choicesFor, GROUPS, MADE, materialOf, placesOf, type Choice} from '../Builder/choices';
 import {ItemFacts} from '../Builder/ItemFacts';
 import {ResultBar} from '../Builder/ResultBar';
 import {useFrame} from '../Builder/shared';
@@ -31,7 +31,7 @@ export function Browse() {
   const {build: kept, trial, result, tryIt, drop, keep, change} = useBuild(), {build, catalog} = useFrame(), {advanced} = usePrefs(), narrow = useNarrow();
   const [params, setParams] = useSearchParams(), [text, setText] = useState(''), [shown, setShown] = useState(STEP), [picked, setPicked] = useState(''), [open, setOpen] = useState(false);
   const [material, setMaterial] = useState(() => materialOf(build));
-  const slot = slotAt(kept!, params.get('slot')), places = placesOf(slot, material), gains = useGains(catalog ? kept : null, places), found = places.map(gains.of);
+  const slot = slotAt(kept!, params.get('slot')), places = placesOf(kept!, slot, material), gains = useGains(catalog ? kept : null, places), ranked = gains.all(`${slot.key} ${material}`, places), found = ranked?.gains ?? [], old = ranked?.old || undefined;
   // Whoever comes here or leaves goes on, so what is on trial stays. Before the first paint, so that the list is ranked only once.
   useLayoutEffect(() => {
     keep();
@@ -46,7 +46,7 @@ export function Browse() {
     else old.delete(name);
     return old;
   }, {replace: true, preventScrollReset: true});
-  const all = choicesFor(catalog, kept!, slot, material, found), ready = found.every(Boolean), broken = places.filter(gains.error), waiting = !ready && !broken.length;
+  const all = choicesFor(catalog, kept!, slot, material, found), ready = !!ranked, broken = places.filter(gains.error), waiting = !ready && !broken.length;
   const weapon = slot.on === 'weapon', groups = GROUPS.concat([...new Set(all.map(c => c.group))].filter(g => !GROUPS.includes(g)).sort()).map(name => ({name, count: all.filter(c => c.group === name).length})).filter(g => g.count);
   const words = fold(text.trim()).split(/\s+/).filter(Boolean), sorts = Object.entries(SORTS).filter(([id]) => id === 'damage' ? slot.on === 'weapon' || slot.on === 'offhand' : id !== 'armor' || slot.on === 'armor');
   const list = all.filter(c => (!kind || c.group === kind) && (!mod || c.mod === mod) && words.every((w: string) => fold(`${c.name} ${c.mod} ${c.kind}`).includes(w)));
@@ -55,7 +55,7 @@ export function Browse() {
   // What has the words in its name comes before what only has them in its mod.
   const named = new Set(words.length ? list.filter(c => words.every((w: string) => fold(c.name).includes(w))) : []);
   list.sort((a, b) => Number(named.has(b)) - Number(named.has(a)) || order(a, b));
-  const chosen = all.find(c => c.id === picked) ?? list[0], most = Math.max(1, ...list.map(c => c.doubt ? 0 : c.gain ?? 0)), better = list.filter(c => !c.doubt && c.gain! >= 0.5).length;
+  const chosen = all.find(c => c.id === picked) ?? list[0], most = Math.max(1, ...list.map(c => c.doubt ? 0 : c.gain ?? 0)), better = list.filter(c => !c.doubt && adds(c.gain)).length;
   const clear = () => { setText(''); setParams({slot: slot.key}, {replace: true, preventScrollReset: true}); };
   const now = (trial ? result?.before : result?.report.dps) ?? null, gear = gearIn(kept!, slot), keyOf = (c: Choice) => `${slot.key} item ${c.id}`;
   const look = (c: Choice) => { setPicked(c.id); setOpen(true); };
@@ -90,9 +90,9 @@ export function Browse() {
         </p>
         {!list.length ? <Empty text={`No ${weapon ? 'weapon' : 'item'} fits all of that.`}><Button onClick={clear}>Clear the filters</Button></Empty>
           : waiting ? <div className={css.waiting} />
-            : table ? <Table list={list.slice(0, shown)} chosen={chosen} onPick={look} hand={slot.on === 'weapon' || slot.on === 'offhand'} armor={slot.on === 'armor'} />
+            : table ? <Table old={old} list={list.slice(0, shown)} chosen={chosen} onPick={look} hand={slot.on === 'weapon' || slot.on === 'offhand'} armor={slot.on === 'armor'} />
               : (
-                <div className={css.cards}>
+                <div className={css.cards} data-old={old}>
                   {list.slice(0, shown).map(c => (
                     <button key={c.id} type="button" className={css.card} aria-pressed={c === chosen} onClick={() => look(c)}>
                       <span className={css.shot}><Sprite icon={c.icon} name={c.name} size={48} bare /></span>
@@ -115,10 +115,10 @@ const Change = ({choice: {worn, gain, doubt}}: {choice: Choice}) => (
   <span className={doubt ? `${css.gain} ${css.unsure}` : css.gain}>{worn ? 'In build' : gain === undefined ? null : <><Gain value={gain} /><span className="sr"> DPS</span></>}</span>
 );
 
-function Table({list, chosen, onPick, hand, armor}: {list: Choice[]; chosen?: Choice; onPick: (choice: Choice) => void; hand: boolean; armor: boolean}) {
+function Table({old, list, chosen, onPick, hand, armor}: {old?: boolean; list: Choice[]; chosen?: Choice; onPick: (choice: Choice) => void; hand: boolean; armor: boolean}) {
   const cell = (value?: number | null) => value ?? '–';
   return (
-    <div className={css.box}>
+    <div className={css.box} data-old={old}>
       <table className={css.table}>
         <thead><tr><th colSpan={2} scope="col">Name</th>{hand || armor ? <>{hand && <th scope="col" className={css.left}>Kind</th>}<th scope="col">{hand ? 'Damage' : 'Armor'}</th><th scope="col">{hand ? 'Speed' : 'Toughness'}</th></> : <th scope="col" className={css.left}>What it does</th>}<th scope="col">DPS</th></tr></thead>
         <tbody>

@@ -1,96 +1,168 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react';
 import {useLocation, useSearchParams} from 'react-router';
-import {itemNote, wornIn, type Worn} from '../../data/gear';
-import type {Build, Catalog, Gear} from '../../engine/types';
+import {itemNote, statsOf, wornIn, type Worn} from '../../data/gear';
+import {removeSlot} from '../../engine/logic.js';
+import type {Catalog, Gear} from '../../engine/types';
 import {useBuild} from '../../state/build';
 import {usePrefs} from '../../state/prefs';
 import {Button} from '../../ui/Button';
-import {Dialog} from '../../ui/Dialog';
-import {Failed} from '../../ui/Failed';
 import {Gain} from '../../ui/Gain';
 import {Icon} from '../../ui/Icon';
-import {num} from '../../ui/number';
 import {Panel} from '../../ui/Panel';
 import {Sheet} from '../../ui/Sheet';
 import {Sprite} from '../../ui/Sprite';
 import {useNarrow} from '../../ui/useNarrow';
-import type {Choice} from './choices';
-import {CurioSlots, MoreExtras, Upgrading} from './GearExtras';
+import {adds, type Choice} from './choices';
+import {AddSlot, MoreExtras, Upgrading} from './GearExtras';
 import css from './GearStep.module.css';
-import {bestOf, Improve, useSwaps} from './Improve';
-import {Late, Layout} from './Layout';
+import {curioGroups, isFilled} from './gearViews';
+import {bestOf, useSwaps} from './Improve';
+import {Layout} from './Layout';
 import {ResultBar} from './ResultBar';
-import {lifeOf, useFrame} from './shared';
-import {gearIn, inOrder, slotAt, slotsOf, type Slot} from './slots';
+import {useFrame} from './shared';
+import {gearIn, slotAt, slotsOf, slotWarning, type Slot} from './slots';
+import {Swaps, SwapsNote} from './Swaps';
 
 const GO = {back: {to: '/build/skills', name: 'Back'}, next: {to: '/build/spells', name: 'spells'}};
-/** A place says what the best swap adds if that is at least this much of the damage. */
+/** A weapon or armor place says what the best swap adds if that is at least this much of the damage. */
 const WORTH = 0.1;
-/** Builds with fewer curios than this show some of the empty places too. */
-const CURIOS = 10;
+/** Curio places and the switch between the two sides say it from this DPS on. */
+const WORTH_DPS = 10;
+
+type Side = 'gear' | 'curio';
+const sideOf = (slot: Slot): Side => slot.on === 'curio' ? 'curio' : 'gear';
+/** The place that was open last on each side, for as long as the same build is open. */
+let last: {build: string} & Partial<Record<Side, string>> = {build: ''};
 
 export function GearStep() {
-  const {build: kept, trial, result, keep} = useBuild(), {build, catalog} = useFrame(), {advanced} = usePrefs();
-  const [params, setParams] = useSearchParams(), {state, key} = useLocation(), narrow = useNarrow(), [open, setOpen] = useState(false), [asking, setAsking] = useState(false);
-  const slot = slotAt(build, params.get('slot')), {swaps, failed} = useSwaps(kept, catalog, slot);
+  const {build: kept, trial, result, change, keep, drop, tryIt} = useBuild(), {build, catalog} = useFrame(), {advanced} = usePrefs();
+  const [params, setParams] = useSearchParams(), {state, key} = useLocation(), narrow = useNarrow();
+  const [open, setOpen] = useState(false), [idleOpen, setIdleOpen] = useState<boolean | null>(null), [adding, setAdding] = useState(false);
+  const slot = slotAt(build, params.get('slot')), side = sideOf(slot), keyOf = (id: string) => `${slot.key} item ${id}`;
+  const tried = trial?.key?.startsWith(keyOf('')) ? trial.key.slice(keyOf('').length) : undefined;
+  // An item on trial in this place is compared with what it replaces. Anything else on trial counts as part of the build.
+  const base = tried === undefined ? build : kept!, {swaps, old, failed} = useSwaps(base, catalog, slot), list = swaps.get(slot.key);
+  if (last.build !== build.id) last = {build: build.id};
+  last[side] = slot.key;
   // "What to improve next" leads to a place, which on phones is a sheet.
   useEffect(() => { if (state?.open) setOpen(true); }, [state, key]);
+  useEffect(() => setIdleOpen(null), [advanced]);
   if (!catalog) return <Layout {...GO} main={<Panel><p role="status" className={css.quiet}>Loading the items</p></Panel>} />;
 
-  const damage = (trial ? result?.before : result?.report.dps) ?? 0;
+  const goTo = (to: string) => setParams({slot: to}, {replace: true, preventScrollReset: true});
   function pick(to: Slot) {
     // Whoever goes on to another place keeps what is on trial.
     if (to.key !== slot.key) keep();
-    setParams({slot: to.key}, {replace: true, preventScrollReset: true});
-    setAsking(false);
+    goTo(to.key);
     setOpen(true);
   }
+  function attempt(choice: Choice) {
+    if (tried === choice.id) return drop();
+    // Something else on trial, such as an affix or an item on the other side, stays.
+    if (tried === undefined) keep();
+    tryIt(b => choice.put(gearIn(b, slot)), choice.name, {key: keyOf(choice.id)});
+  }
+
+  const slots = slotsOf(build), gearSlots = slots.slice(0, 6), curios = slots.slice(6), damage = (trial ? result?.before : result?.report.dps) ?? 0;
+  const best = (s: Slot) => { const found = swaps.get(s.key); return found && (bestOf(found)?.gain ?? 0); };
+  const top = (of: Slot[]) => of.reduce<{slot?: Slot; gain: number}>((most, s) => (best(s) ?? 0) > most.gain ? {slot: s, gain: best(s)!} : most, {gain: 0});
+  function turn(to: Side) {
+    if (to === side) return;
+    if (to === 'curio' && !curios.length) return setAdding(true);
+    const before = slots.find(s => s.key === last[to] && sideOf(s) === to);
+    goTo((before ?? (to === 'curio' ? top(curios).slot ?? curioGroups(build, best).worn[0] ?? curios[0]! : slots[0]!)).key);
+  }
+  function remove() {
+    const all = curios.filter(s => s.kind === slot.kind), nth = all.findIndex(s => s.key === slot.key), left = all.length - 1;
+    change(b => removeSlot(b, slot.kind!, slot.n));
+    const next = left > 1 ? `${slot.kind}-${Math.min(nth + 1, left)}` : left ? slot.kind! : curios.find(s => s.kind !== slot.kind)?.key;
+    delete last.curio;
+    goTo(next ?? 'weapon');
+    setOpen(false);
+  }
+
   const place = (s: Slot, look: Look) => {
-    const best = bestOf(swaps.get(s.key))?.gain, tried = trial?.key?.startsWith(`${s.key} item `);
-    return <Place key={s.key} slot={s} gear={gearIn(build, s)} catalog={catalog} look={look} small={narrow} selected={s.key === slot.key} onClick={() => pick(s)}
-      gain={best !== undefined && !tried && (look === 'empty' || best >= damage * WORTH) ? best : undefined} />;
+    const gain = best(s) ?? 0, here = tried !== undefined && s.key === slot.key, shows = !here && (look === 'curio' ? gain >= (isFilled(build, s) ? WORTH_DPS : 0) && adds(gain) : gain >= damage * WORTH && gain > 0);
+    return <Place key={s.key} slot={s} gear={gearIn(build, s)} catalog={catalog} look={look} small={narrow} selected={s.key === slot.key} old={old.has(s.key)} onClick={() => pick(s)}
+      gain={shows ? gain : undefined} warning={look === 'curio' ? slotWarning(build, s, catalog.default_slots) : undefined} />;
   };
-  const slots = slotsOf(build), curios = inOrder(slots.filter(s => s.on === 'curio')), bare = curios.filter(s => !gearIn(build, s).item);
-  const some = bare.slice(0, Math.max(0, CURIOS - curios.length + bare.length)), empty = bare.filter(s => !some.includes(s) && s.key !== slot.key), full = curios.filter(s => !empty.includes(s));
-  const hands = slots.slice(0, 2), armor = slots.slice(2, 6), worn = wornIn(catalog, gearIn(build, slot));
-  const extras = {build, catalog, slot, worn}, name = `${empty.length} empty curio slot${empty.length === 1 ? '' : 's'}`;
-  const side = <Side build={build} catalog={catalog} slot={slot} worn={worn} swaps={swaps.get(slot.key)} retry={failed.get(slot.key)} narrow={narrow} />;
+  const worn = wornIn(catalog, gearIn(build, slot)), extras = {build, catalog, slot, worn}, warning = slotWarning(build, slot, catalog.default_slots);
+  const tab = (of: Side, name: string, all: Slot[]) => {
+    const gain = top(all).gain, on = side === of, hint = !on && gain >= WORTH_DPS;
+    return (
+      <button type="button" aria-pressed={on} onClick={() => turn(of)}>
+        <span>{name}</span> <span className={css.count}>{all.filter(s => isFilled(build, s)).length} of {all.length}</span>{hint && <> <span className={css.hint}><Gain value={gain} /><span className="sr"> DPS with the best swap</span></span></>}
+      </button>
+    );
+  };
+  const views = <div role="group" aria-label="What to show" className={css.views}>{tab('gear', 'Weapons and armor', gearSlots)}{tab('curio', 'Curios', curios)}</div>;
+
+  const {worn: full, able, idle} = curioGroups(build, best), showIdle = idleOpen ?? (advanced || idle.some(s => s.key === slot.key));
+  const groups = (
+    <>
+      {full.length > 0 && <Group title="Equipped" curios>{full.map(s => place(s, 'curio'))}</Group>}
+      {able.length > 0 && <Group title="Empty, can add damage" curios>{able.map(s => place(s, 'curio'))}</Group>}
+      {idle.length > 0 && (
+        <div>
+          <button type="button" className={css.more} aria-expanded={showIdle} onClick={() => setIdleOpen(!showIdle)}>{showIdle ? 'Hide' : 'Show'} {idle.length} empty slot{idle.length === 1 ? ' that adds' : 's that add'} no damage</button>
+          {showIdle && <div className={css.curios}>{idle.map(s => place(s, 'curio'))}</div>}
+        </div>
+      )}
+    </>
+  );
+
+  const note = <SwapsNote list={list} browse={`/build/gear/browse?slot=${slot.key}`} />;
+  const swapsHere = <Swaps key={slot.key} list={list} old={old.has(slot.key)} retry={failed.get(slot.key)} base={base} place={slot.key} put={choice => b => choice.put(gearIn(b, slot))} tried={tried} onTry={attempt} small={narrow} />;
   return (
-    <Layout {...GO}
-      main={<>
-        {narrow ? <>
-          <Group title="Weapons">{hands.map(s => place(s, 'row'))}</Group>
-          <Group title="Armor">{armor.map(s => place(s, 'row'))}</Group>
-          {full.length > 0 && <Group title="Curios">{full.map(s => place(s, 'row'))}</Group>}
+    <>
+      <Layout {...GO} even
+        main={narrow ? <>
+          {views}
+          {side === 'gear' ? <>
+            <Group title="Weapons">{gearSlots.slice(0, 2).map(s => place(s, 'row'))}</Group>
+            <Group title="Armor">{gearSlots.slice(2).map(s => place(s, 'row'))}</Group>
+          </> : groups}
+          {side === 'curio' && advanced && <Button onClick={() => setAdding(true)}>Add a slot</Button>}
         </> : (
-          <section aria-label="Equipped gear" className={css.doll}>
-            <div className={css.body}>
-              <div className={css.armor}>{armor.map(s => place(s, 'row'))}</div>
-              <Hero slot={slot} worn={worn} />
-              <div className={css.curios}>
-                {full.map(s => place(s, 'tile'))}
-                {empty.length > 0 && <button type="button" className={css.rest} aria-label={name} title={name} onClick={() => setAsking(true)}>+{empty.length}</button>}
+          <section aria-label="Equipped gear" className={side === 'gear' ? `${css.doll} ${css.glow}` : css.doll}>
+            <div className={css.over}>{views}</div>
+            {side === 'gear' ? <>
+              <div className={css.body}>
+                <div className={css.armor}>{gearSlots.slice(2).map(s => place(s, 'row'))}</div>
+                <Hero slot={slot} worn={worn} />
               </div>
-            </div>
-            <div className={css.hands}>{hands.map(s => place(s, 'hand'))}</div>
+              <div className={css.hands}>{gearSlots.slice(0, 2).map(s => place(s, 'hand'))}</div>
+            </> : <>
+              <div className={css.groups}>{groups}</div>
+              <Strip slot={slot} worn={worn} warning={warning}>{advanced && <>
+                <button type="button" onClick={() => setAdding(true)}>Add a slot</button>
+                <button type="button" onClick={remove}>Remove this slot</button>
+              </>}</Strip>
+            </>}
           </section>
         )}
-        {narrow && empty.length > 0 && <Button onClick={() => setAsking(true)}>{name}</Button>}
-        {asking && <Dialog title="Empty curio slots" onClose={() => setAsking(false)}><div className={css.empties}>{empty.map(s => place(s, 'empty'))}</div></Dialog>}
-        {narrow && advanced && <Late><CurioSlots catalog={catalog} /></Late>}
-        {narrow && !advanced && <Late><Panel tight title="What to improve next"><Improve /></Panel></Late>}
-      </>}
-      side={narrow ? open && (
-        <Sheet title={worn?.name ?? 'Empty'} over={slot.label} start={worn && <Sprite icon={worn.icon} name={worn.name} size={64} bare />} onClose={() => setOpen(false)} foot={<ResultBar />}>{side}</Sheet>
-      ) : side}
-      below={advanced && !narrow && <><MoreExtras key={slot.key} {...extras} /><Late><CurioSlots catalog={catalog} /></Late></>} />
+        side={narrow ? open && (
+          <Sheet title={`Swaps for ${slot.label}`} sub={note} onClose={() => setOpen(false)} foot={<ResultBar />}>
+            {swapsHere}
+            {advanced && <><Upgrading key={slot.key} {...extras} /><MoreExtras key={`${slot.key} more`} {...extras} /></>}
+            {advanced && side === 'curio' && <Button onClick={remove}>Remove this slot</Button>}
+          </Sheet>
+        ) : <>
+          <div className={css.title}><h3>Swaps for {slot.label}</h3>{note}</div>
+          {swapsHere}
+          {advanced && <Upgrading key={`${slot.key} upgrades`} {...extras} />}
+        </>}
+        below={advanced && !narrow && <MoreExtras key={slot.key} {...extras} />} />
+      {adding && <AddSlot catalog={catalog} kind={slot.kind} onClose={() => setAdding(false)} onAdded={goTo} />}
+    </>
   );
 }
 
-const Group = ({title, children}: {title: string; children: ReactNode}) => <section aria-label={title} className={css.group}><h3>{title}</h3>{children}</section>;
+const Group = ({title, curios = false, children}: {title: string; curios?: boolean; children: ReactNode}) => <section aria-label={title} className={css.group}><h3>{title}</h3>{curios ? <div className={css.curios}>{children}</div> : children}</section>;
 
-type Look = 'row' | 'tile' | 'hand' | 'empty';
-const PICTURE = {row: [60, 8], small: [54, 7], tile: [58, 9], hand: [64, 8], empty: [44, 6]} as const;
+type Look = 'row' | 'hand' | 'curio';
+/** The tile, and the space around the picture in it. */
+const PICTURE = {row: [60, 8], small: [54, 7], hand: [64, 8], curio: [54, 7]} as const;
 
 /** Whether something else lies in a place than when the page opened, so that it may drop in. */
 function useNew(name?: string) {
@@ -99,90 +171,50 @@ function useNew(name?: string) {
   return first.current !== name && name !== undefined;
 }
 
+type PlaceProps = {slot: Slot; gear: Gear; catalog: Catalog; look: Look; small: boolean; selected: boolean; /** What the best swap adds, if that is worth a word. */ gain?: number; old: boolean; warning?: string; onClick: () => void};
 /** A place for gear, and what is in it. */
-function Place({slot, gear, catalog, look, small, selected, gain, onClick}: {small: boolean; slot: Slot; gear: Gear; catalog: Catalog; look: Look; selected: boolean; gain?: number; onClick: () => void}) {
-  const worn = wornIn(catalog, gear), [size, pad] = PICTURE[small && look === 'row' ? 'small' : look], stones = worn ? [...gear.affixes, ...gear.gems] : [], fresh = useNew(worn?.name), text = `${slot.label}: ${worn?.name ?? 'empty'}`;
+function Place({slot, gear, catalog, look, small, selected, gain, old, warning, onClick}: PlaceProps) {
+  const worn = wornIn(catalog, gear), [size, pad] = PICTURE[small && look === 'row' ? 'small' : look], stones = worn && look !== 'curio' ? [...gear.affixes, ...gear.gems] : [], fresh = useNew(worn?.name);
+  const change = gain !== undefined && <span className={old ? `${css.gain} ${css.old}` : css.gain}><Gain value={gain} /><span className="sr"> DPS with the best swap</span></span>;
   return (
-    <button type="button" className={`${css.place} ${css[look]}`} aria-pressed={selected} onClick={onClick} {...(look === 'tile' && {'aria-label': text, title: text})}>
+    <button type="button" className={`${css.place} ${css[look]}`} aria-pressed={selected} onClick={onClick}>
       <span className={css.pic} style={{width: size, height: size}}>
         {worn ? <span key={worn.name} className={fresh ? css.drop : undefined}><Sprite icon={worn.icon} name={worn.name} size={size - 2 * pad} bare /></span> : <Icon name="plus" size={20} />}
       </span>
-      {look !== 'tile' && (
-        <span className={css.name}>
-          <span>{slot.label}{stones.length > 0 && <span className={css.stones} title={`${gear.gems.length} gems, ${gear.affixes.length} affixes`}>{stones.map((s, n) => <i key={n} style={{background: `var(--${s.rarity})`}} />)}</span>}</span>
-          {look !== 'empty' && <b>{worn?.name ?? 'Empty'}</b>}
-        </span>
-      )}
-      {gain !== undefined && look !== 'tile' && <span className={css.gain}><Gain value={gain} /><span className="sr"> DPS with the best swap</span></span>}
+      <span className={css.name}>
+        <span>{slot.label}{stones.length > 0 && <span className={css.stones} title={`${gear.gems.length} gems, ${gear.affixes.length} affixes`}>{stones.map((s, n) => <i key={n} style={{background: `var(--${s.rarity})`}} />)}</span>}{look === 'curio' && <> {change}</>}</span> <b>{worn?.name ?? 'Empty'}</b>
+        {warning && <> <em>{warning}</em></>}
+      </span>
+      {look !== 'curio' && <> {change}</>}
     </button>
   );
 }
 
+const Stats = ({worn}: {worn: Worn}) => {
+  const stats = worn.item ? statsOf(worn.item) : [];
+  return stats.length ? <ul className={css.stats}>{stats.map(([value, what], n) => <li key={n}>{value && <b>{value}</b>} {what}</li>)}</ul> : worn.item && itemNote(worn.item) ? <p>{itemNote(worn.item)}</p> : null;
+};
+
 /** What lies in the chosen place, large. */
 function Hero({slot, worn}: {slot: Slot; worn: Worn | null}) {
-  const fresh = useNew(worn && `${slot.key} ${worn.name}` || undefined), stats = worn?.item?.stats.slice(0, 4) ?? [];
+  const fresh = useNew(worn && `${slot.key} ${worn.name}` || undefined);
   return (
     <div className={css.hero}>
-      {worn ? <span key={`${slot.key} ${worn.name}`} className={fresh ? css.drop : undefined}><Sprite icon={worn.icon} name={worn.name} size={192} bare /></span> : <span className={css.none} />}
+      {worn ? <span key={`${slot.key} ${worn.name}`} className={fresh ? css.drop : undefined}><Sprite icon={worn.icon} name={worn.name} size={192} bare /></span> : <span className={css.hole} />}
       <span className={css.label}>{slot.label}</span>
       <h3 className="wide">{worn?.name ?? 'Empty'}</h3>
-      {stats.length > 0 ? <ul>{stats.map(s => { const [value, ...rest] = s.text.split(' '); return <li key={s.text}><b>{value}</b> {rest.join(' ')}</li>; })}</ul> : worn?.item && <p>{itemNote(worn.item)}</p>}
+      {worn && <Stats worn={worn} />}
     </div>
   );
 }
 
-/** Beside the gear, or in a sheet on phones: the best swaps, and all that can be changed about the item. */
-function Side({build, catalog, slot, worn, swaps, retry, narrow}: {build: Build; catalog: Catalog; slot: Slot; worn: Worn | null; swaps?: Choice[]; retry?: () => void; narrow: boolean}) {
-  const {trial, tryIt, drop, keep, result} = useBuild(), {advanced} = usePrefs();
-  const keyOf = (id: string) => `${slot.key} item ${id}`, tried = trial?.key?.startsWith(keyOf('')) ? trial : null;
-  const best = swaps?.slice(0, 3) ?? [], other = tried && swaps?.find(c => keyOf(c.id) === tried.key);
-  const list = other && !best.includes(other) ? [...best, other] : best, most = Math.max(1, best[0]?.gain ?? 0);
-  function attempt(choice: Choice) {
-    if (trial?.key === keyOf(choice.id)) return drop();
-    // Something else about this item, such as an affix, stays.
-    if (trial && !tried) keep();
-    tryIt(b => choice.put(gearIn(b, slot)), choice.name, {key: keyOf(choice.id)});
-  }
+/** The same for a curio, in one line below the others. */
+function Strip({slot, worn, warning, children}: {slot: Slot; worn: Worn | null; warning?: string; children?: ReactNode}) {
   return (
-    <>
-      <div className={css.swaps}>
-        <div className={css.over}><h3>{narrow ? 'Best swaps, by change in DPS' : `Best swaps for ${slot.label}`}</h3>{!narrow && <span title="Damage per second: average damage over one minute of steady fighting.">Change in DPS</span>}</div>
-        {list.map((c, n) => <Swap key={c.id} choice={c} first={n === 0 && c.gain! >= 0.5 && !c.doubt} most={most} on={trial?.key === keyOf(c.id)} onClick={() => attempt(c)} />)}
-        {!swaps && (retry ? <Failed error="The engine could not rank these items." retry={retry} /> : <p role="status" className={css.busy}>Trying every item in this slot</p>)}
-        {swaps && !list.length && <p className={css.quiet}>Nothing else fits this slot.</p>}
-        {best.length > 0 && best[0]!.gain! < 0.5 && <p className={css.quiet}>{worn ? 'Nothing here adds damage to what you have.' : 'Nothing here adds damage. It may still help in other ways.'}</p>}
-        <Button wide to={`/build/gear/browse?slot=${slot.key}`}>Browse all items for this slot</Button>
-      </div>
-      {!advanced && !narrow && tried && result?.was && <Compare name={tried.label} was={result.was} now={result} />}
-      {!advanced && !tried && !narrow && <Panel tight title="What to improve next"><Improve /></Panel>}
-      {advanced && <Upgrading key={slot.key} {...{build, catalog, slot, worn}} />}
-      {advanced && narrow && <MoreExtras key={`${slot.key} more`} {...{build, catalog, slot, worn}} />}
-    </>
+    <section aria-label="Open slot" className={css.strip}>
+      {worn ? <Sprite icon={worn.icon} name={worn.name} size={64} bare /> : <span className={css.hole} />}
+      <div className={css.what}><span className={css.label}>{slot.label}</span><h3 className="wide">{worn?.name ?? 'Empty'}</h3>{worn && <Stats worn={worn} />}{warning && <p className={css.warning}>{warning}</p>}</div>
+      {children}
+    </section>
   );
 }
-
-function Swap({choice, first, most, on, onClick}: {choice: Choice; first: boolean; most: number; on: boolean; onClick: () => void}) {
-  return (
-    <button type="button" className={css.swap} aria-pressed={on} onClick={onClick}>
-      <span className={css.shot}><Sprite icon={choice.icon} name={choice.name} size={52} bare /></span>
-      <span className={css.what}><span><b>{choice.name}</b>{first && <i>Best</i>}</span><span>{choice.doubt && <em>{choice.doubt.title} </em>}{choice.note}</span></span>
-      <span className={css.end}><span className="wide"><Gain value={choice.gain!} /><span className="sr"> DPS</span></span><span>{on ? 'Undo' : 'Try it'}</span></span>
-      <span className={css.bar} style={{width: `${Math.max(0, choice.gain!) / most * 100}%`}} />
-    </button>
-  );
-}
-
-type Results = Parameters<typeof lifeOf>[0] & {report: {dps: number}};
-function Compare({name, was, now}: {name: string; was: Results; now: Results}) {
-  const before = lifeOf(was), rows = [['DPS', num(was.report.dps), num(now.report.dps)], ...lifeOf(now).map(([value, what], n) => [what!.replace(/^./, c => c.toUpperCase()), before[n]?.[0] ?? '0', value!])];
-  const size = (text: string) => parseFloat(text.replaceAll(',', ''));
-  return (
-    <Panel tight title={`With ${name}`}>
-      <table className={css.compare}>
-        <thead className="sr"><tr><th>Number</th><th>Before</th><th>After</th></tr></thead>
-        <tbody>{rows.map(([what, a, b]) => <tr key={what}><th scope="row">{what}</th><td>{a}</td><td aria-hidden="true">→</td><td className={size(b!) > size(a!) ? css.up : size(b!) < size(a!) ? css.down : undefined}>{b}</td></tr>)}</tbody>
-      </table>
-    </Panel>
-  );
-}
-

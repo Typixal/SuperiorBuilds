@@ -16,6 +16,8 @@ export function Modal({label, className, onClose, children}: {label: string; cla
   /** The browser lets Tab leave a dialog for its own buttons. Here it goes round. */
   function keepInside(event: KeyboardEvent) {
     if (event.key !== 'Tab') return;
+    // One may lie over another. The one below has no say.
+    event.stopPropagation();
     const stops = [...box.current!.querySelectorAll<HTMLElement>(STOPS)].filter(e => e.tabIndex >= 0 && e.checkVisibility());
     const first = stops[0], last = stops.at(-1), now = document.activeElement;
     if (!first || !last) return event.preventDefault();

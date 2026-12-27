@@ -1,20 +1,22 @@
-// What Advanced adds to the gear step: affixes, gems, enchantments, the parts of a weapon, and the number of curio slots.
+// What Advanced adds to the gear step: affixes, gems, enchantments, the parts of a weapon, and more curio slots.
 import {useState} from 'react';
 import {ItemFacts} from './ItemFacts';
 import type {Worn} from '../../data/gear';
-import {addSlot, freshPart, materialsFor, partAt, partRows, removeSlot, setPart, slotGroups, withMaterial} from '../../engine/logic.js';
+import {addSlot, freshPart, materialsFor, partAt, partRows, setPart, withMaterial} from '../../engine/logic.js';
 import type {Affix, Build, Catalog, Gear, Gem, Part, PartKind} from '../../engine/types';
 import {useBuild} from '../../state/build';
 import {useGains} from '../../state/useGains';
 import {Button} from '../../ui/Button';
+import {Dialog} from '../../ui/Dialog';
 import {Gain} from '../../ui/Gain';
 import {Icon} from '../../ui/Icon';
 import {Panel} from '../../ui/Panel';
+import {Row} from '../../ui/Row';
 import {Select} from '../../ui/Select';
 import {MADE} from './choices';
 import {Choose, type Option} from './Choose';
 import css from './GearExtras.module.css';
-import {gearIn, plain, type Slot} from './slots';
+import {byKind, gearIn, plain, type Slot} from './slots';
 
 // The rarity that was chosen last, for the next gem or affix.
 let lastRarity = 'mythic';
@@ -201,22 +203,20 @@ function Parts({base, catalog, slot, edit, whole}: Props2 & {whole: Part}) {
   );
 }
 
-type SlotGroup = {slot: string; at: number[]; normal: number};
-/** How many curio slots of each kind the build has. Rings, spells and upgrades in the game can give more. */
-export function CurioSlots({catalog}: {catalog: Catalog}) {
-  const {build, change} = useBuild(), groups: SlotGroup[] = slotGroups(build!, catalog.default_slots), known = new Set(groups.map(g => g.slot));
-  const others = [...new Set(catalog.items.flatMap(i => i.slots))].filter(s => !known.has(s)).sort();
+/** Adds a place for a curio. Rings, spells and upgrades in the game can give more than the pack does at first. */
+export function AddSlot({catalog, kind, onClose, onAdded}: {catalog: Catalog; /** The kind that is open, which comes first. */ kind?: string; onClose: () => void; onAdded: (key: string) => void}) {
+  const {build, change} = useBuild(), have = (of: string) => build!.curios.filter(c => c.slot === of).length;
+  const kinds = [...new Set([...Object.keys(catalog.default_slots), ...catalog.items.flatMap(i => i.slots)])].sort((a, b) => Number(b === kind) - Number(a === kind) || byKind(a, b));
+  function add(of: string) {
+    const count = have(of) + 1;
+    change(b => addSlot(b, of));
+    onClose();
+    onAdded(count > 1 ? `${of}-${count}` : of);
+  }
   return (
-    <Panel tight title="Curio slots">
-      <ul className={css.kinds}>
-        {groups.map(({slot, at, normal}) => (
-          <li key={slot}>
-            <span>{plain(slot)}{at.length > normal && <span className={css.quiet}>{at.length - normal} more than the pack gives</span>}</span>
-            <Counter value={at.length} name={`${plain(slot)} slots`} onChange={n => change(b => n > at.length ? addSlot(b, slot) : removeSlot(b, slot))} />
-          </li>
-        ))}
-      </ul>
-      {others.length > 0 && <Select label="Add another kind of slot" value="" onChange={slot => slot && change(b => addSlot(b, slot))} options={[{value: '', name: 'Add another kind of slot'}, ...others.map(value => ({value, name: plain(value)}))]} />}
-    </Panel>
+    <Dialog title="Add a curio slot" onClose={onClose}>
+      <p className={css.quiet}>Rings, spells and upgrades in the game can give you more slots than the pack does at first.</p>
+      <div className={css.kinds}>{kinds.map(of => <Row key={of} selected={false} title={plain(of)} sub={`You have ${have(of)}, the pack gives ${catalog.default_slots[of] ?? 0}`} onClick={() => add(of)} />)}</div>
+    </Dialog>
   );
 }

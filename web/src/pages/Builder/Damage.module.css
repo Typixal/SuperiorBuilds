@@ -1,0 +1,22 @@
+.dps { display: flex; align-items: baseline; gap: 8px; }
+.dps > :first-child { font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; transition: opacity 150ms; }
+.dps b { color: var(--mut); font-weight: 700; }
+.short { display: none; }
+/* The number is not for the build as it is now. A short wait shows nothing. */
+.old.old { opacity: 0.45; }
+.late.late { opacity: 0.45; transition-delay: 400ms; }
+
+.trial { display: flex; align-items: center; gap: 12px; max-width: 100%; padding: 4px 4px 4px 14px; border-radius: var(--r-control); background: var(--up); line-height: 1.2; }
+.trial > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.trial small { display: block; color: var(--mut); font-size: 13px; }
+.trial button { flex: none; height: 40px; padding: 0 14px; border-radius: 8px; background: var(--card); font-weight: 600; }
+.trial button:hover { background: var(--line); }
+
+.error { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 24px; border-bottom: 1px solid var(--line); }
+.error p { flex: 1 1 260px; color: var(--bad); font-weight: 600; }
+.error button { height: 44px; padding: 0 16px; border-radius: var(--r-control); background: var(--up); font-weight: 600; }
+.error button:hover { background: var(--line); }
+
+@media (max-width: 999px) {
+  .error { padding: 10px 16px; }
+}

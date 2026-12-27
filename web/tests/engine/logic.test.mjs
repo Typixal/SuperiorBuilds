@@ -65,6 +65,13 @@ test('slots are added after their own kind and removed from the emptiest end', (
   assert.deepEqual(b.curios.filter(c => c.slot === 'ring').map(c => c.gear.item), ['a']);
   L.removeSlot(b, 'nothing');
 });
+test('one curio slot can be named to go', () => {
+  const b = {curios: [{slot: 'ring', gear: {item: 'a'}}, {slot: 'charm', gear: {item: 'c'}}, {slot: 'ring', gear: {item: ''}}]};
+  L.removeSlot(b, 'ring', 0);
+  assert.deepEqual(b.curios.map(c => c.slot + c.gear.item), ['charmc', 'ring']);
+  L.removeSlot(b, 'ring', 0);
+  assert.deepEqual(b.curios.map(c => c.slot + c.gear.item), ['charmc'], 'a number that is of another kind does not count');
+});
 const SKILL = {name: 'Tree', options: [[1, ['Oak', 'Elm']], [3, ['Red', 'Blue']]], perks: []};
 test('ranks can be raised, lowered and cleared', () => {
   const c = {id: 'x', skills: {}, picks: [], mastery: []};

@@ -13,7 +13,7 @@
   color: var(--ink);
   animation: up 300ms var(--ease);
 }
-.raised { margin-bottom: calc(64px + env(safe-area-inset-bottom)); max-height: calc(100dvh - 64px - 104px - env(safe-area-inset-bottom)); }
+.raised { margin-bottom: calc(64px + env(safe-area-inset-bottom)); max-height: calc(100dvh - 64px - 66px - env(safe-area-inset-bottom)); }
 .raised .inside { padding-bottom: 0; }
 .sheet::backdrop { background: var(--shade); }
 .inside { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); }
