@@ -10,10 +10,11 @@ import {Empty} from '../../ui/Empty';
 import {Gain} from '../../ui/Gain';
 import {Panel} from '../../ui/Panel';
 import {Segmented} from '../../ui/Segmented';
+import {SkillPath} from '../../ui/SkillPath';
 import {Sprite} from '../../ui/Sprite';
 import {UNKNOWN, useFrame} from './shared';
 import {Late, Layout} from './Layout';
-import {isPath, rankLines, skillText} from './skills';
+import {follows, isPath, rankLines, skillText} from './skills';
 import css from './SkillsStep.module.css';
 
 const RANKS = [1, 2, 3, 4, 5];
@@ -41,17 +42,10 @@ export function SkillsStep() {
             {known && <span className={css.quiet}>{isPath(known.skills) ? 'Each skill unlocks the next one.' : 'Most skills need another one first.'}</span>}
           </div>
           {known && skill ? <>
-            <div role="group" aria-label="Skills" className={css.path}>
-              {known.skills.map((s, n) => {
-                const rank = pick.skills[s.name] ?? 0, linked = n > 0 && s.requires === known.skills[n - 1]!.name;
-                return (
-                  <button key={s.name} type="button" className={linked ? css.linked : undefined} aria-pressed={s === skill} data-learned={rank > 0} onClick={() => setWanted(s.name)}>
-                    <span className={css.pic}><Sprite icon={s.icon} name={s.name} size={68} /></span>
-                    <b>{s.name}</b> <span className={css.rank}>{rank ? `Rank ${rank}` : 'Not learned'}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <SkillPath size={68} selected={skill.name} onPick={setWanted} skills={known.skills.map((s, n) => {
+              const rank = pick.skills[s.name] ?? 0;
+              return {name: s.name, icon: s.icon, note: rank ? `Rank ${rank}` : 'Not learned', linked: follows(known.skills, n), learned: rank > 0};
+            })} />
             <div className={css.every}>
               <Button onClick={() => edit(c => { for (const s of known.skills) c.skills[s.name] = 5; })}>All to rank 5</Button>
               <Button onClick={() => edit(c => { c.skills = {}; c.picks = []; })}>Clear skills</Button>

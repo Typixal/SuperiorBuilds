@@ -9,7 +9,7 @@ import {classNumbers} from './class-numbers.mjs';
 
 // The sources of the site import each other without the ending of the file.
 registerHooks({resolve: (name, from, next) => next(/^\.{1,2}\/(.*\/)?[^./]+$/.test(name) ? `${name}.ts` : name, from)});
-const {sheetOf} = await import('../web/src/data/sheet.ts');
+const {reason, sheetOf} = await import('../web/src/data/sheet.ts');
 
 const root = path.resolve(import.meta.dirname, '..'), out = path.join(root, 'web/public/data');
 const {instance} = await WebAssembly.instantiate(await readFile(path.join(root, 'web/public/engine.wasm')), {});
@@ -80,6 +80,20 @@ const cards = classes.map(c => {
     build: build.slug, starter: {name: build.name, why: build.why[0]},
   };
 });
+
+/** The numbers of the class pages, with what they need from the catalog. */
+function allNumbers() {
+  const numbers = classNumbers(ask, classes, combos);
+  for (const {id, skills, mastery, pairs} of classes) {
+    const own = numbers.classes[id], build = builds.find(b => b.slug === cards.find(c => c.id === id).build);
+    for (const s of skills) Object.assign(own.skills[s.name], {kind: s.kind, icon: s.icon, requires: s.requires});
+    for (const r of own.ratings) r.why = reason(r.why);
+    own.mastery = mastery.map(pair => pair.map(({name, text}) => ({name, text})));
+    own.pairs = pairs.filter(([other]) => !isHidden(other));
+    own.ready = {name: build.name, dps: build.dps, points: build.cost.points, classes: build.classes};
+  }
+  return numbers;
+}
 
 // Commands, from the page that has always been their source
 
@@ -158,7 +172,7 @@ const start = {
   counts: Object.fromEntries(['items', 'spells', 'passives', 'skills'].map(type => [type, search[type].length])),
 };
 
-const lists = {start, classes: cards, builds, 'class-numbers': classNumbers(ask, classes, combos), usage, commands, terms, search};
+const lists = {start, classes: cards, builds, 'class-numbers': allNumbers(), usage, commands, terms, search};
 await mkdir(out, {recursive: true});
 for (const [name, list] of Object.entries(lists)) {
   const text = JSON.stringify(list);

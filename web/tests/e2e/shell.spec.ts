@@ -13,7 +13,7 @@ const PAGES: [address: string, title: string][] = [
   ['/builds/execution-chain', 'Execution chain'],
   ['/shared', 'Shared build'],
   ['/classes', 'Classes'],
-  ['/classes/bloodripper', 'Class'],
+  ['/classes/bloodripper', 'Bloodripper'],
   ['/database', 'Database'],
   ['/database/items', 'Items'],
   ['/commands', 'Commands'],

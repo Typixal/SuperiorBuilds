@@ -60,6 +60,10 @@ export type ClassCard = {
 };
 
 export type SkillNumbers = {
+  kind: string;
+  icon: Icon;
+  /** The skill it needs, or nothing. */
+  requires: string;
   text: string;
   bullets: string[];
   /** A value at ranks 1 to 5. Empty where the pack does not say it or the effect starts later. */
@@ -81,7 +85,14 @@ export type ClassNumbers = {
     /** How many of its skills change the DPS. */
     counted: number;
     ratings: {name: string; score: number; why: string}[];
+    /** In the order of the path. */
     skills: Record<string, SkillNumbers>;
+    /** Five pairs, of which a player picks one each. */
+    mastery: {name: string; text: string}[][];
+    /** Classes that go well with it, and why. */
+    pairs: [classId: string, why: string][];
+    /** Its ready build. */
+    ready: {name: string; dps: number; points: number; classes: string[]};
   }>;
 };
 

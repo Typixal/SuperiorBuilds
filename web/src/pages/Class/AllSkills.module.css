@@ -1,0 +1,19 @@
+.rows { margin: 0 -8px; }
+.rows button { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 2.2fr) 70px; align-items: center; gap: 4px 14px; width: 100%; padding: 9px 8px; border-top: 1px solid var(--line); transition: background-color 150ms; }
+.rows button:hover { background: var(--up); }
+.rows [aria-pressed='true'] { background: var(--sel); }
+.rows button:focus-visible { outline-offset: -2px; }
+.name { min-width: 0; line-height: 1.25; }
+.name b { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.name span { color: var(--mut); font-size: 14px; }
+.values { font-size: 14px; line-height: 1.4; }
+.values > span { display: block; }
+.rows i { color: var(--mut); font-style: normal; }
+.gain { text-align: right; }
+.gain > * { font-weight: 800; }
+.note { margin-top: 14px; color: var(--mut); font-size: 14px; line-height: 1.45; }
+
+@media (max-width: 999px) {
+  .rows button { grid-template-columns: 44px minmax(0, 1fr) auto; }
+  .values { grid-area: 2 / 1 / auto / -1; }
+}

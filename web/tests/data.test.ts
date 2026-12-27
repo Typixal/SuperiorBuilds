@@ -53,6 +53,22 @@ test('24 classes with 334 skills, each at five ranks', () => {
   expect(classes['bloodripper']!.skills['Ripping Flesh']!.values.some(v => v.ranks[0] === '5%' && v.ranks[4] === '25%')).toBe(true);
 });
 
+test('the numbers of a class have all that its page shows without the catalog of the engine', () => {
+  const {classes} = read('class-numbers'), builds = read('builds'), rip = classes['bloodripper']!;
+  expect(rip.skills['Ripping Flesh']).toMatchObject({kind: 'Passive', requires: '', icon: expect.any(Number)});
+  expect(rip.skills['To the Bone']).toMatchObject({kind: 'Passive', requires: 'Ripping Flesh'});
+  expect(rip.ratings[0]).toEqual({name: 'Damage', score: 5, why: '779 DPS on a training dummy'});
+  expect(rip.mastery[0]).toEqual([{name: 'Sweeping Harvest', text: 'Harvest reaches 25% farther.'}, {name: 'Quick Sweep', text: 'Harvest completes its sweep 25% sooner.'}]);
+  expect(rip.pairs.map(([id]) => id)).toEqual(['vampire', 'plague_doctor', 'conjurer']);
+  for (const [id, c] of Object.entries(classes)) {
+    expect([id, c.mastery.map(pair => pair.length)]).toEqual([id, [2, 2, 2, 2, 2]]);
+    expect([id, c.pairs.filter(([other, why]) => !classes[other] || !why)]).toEqual([id, []]);
+    expect([id, Object.values(c.skills).filter(s => !s.kind || s.requires && !c.skills[s.requires])]).toEqual([id, []]);
+    const own = builds.find(b => b.slug === read('classes').find(card => card.id === id)!.build)!;
+    expect([id, c.ready]).toEqual([id, {name: own.name, dps: own.dps, points: own.cost.points, classes: own.classes}]);
+  }
+});
+
 test('the short list of classes has what a card shows', () => {
   const classes = read('classes');
   expect(classes).toHaveLength(24);

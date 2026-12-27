@@ -1,0 +1,28 @@
+/* `--behind` is the colour that the path stands on, and `--rows` the room between its rows. */
+.frame { container: path / inline-size; flex: 1; display: grid; align-content: center; }
+.path { --top: calc(var(--size) / 2 + 4px); isolation: isolate; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--rows, 26px) 0; }
+.path button { position: relative; display: flex; flex-direction: column; align-items: center; padding: 6px 0; line-height: 1.2; text-align: center; }
+/* The line to the skill before. The first of a row has none. */
+.linked:not(:nth-child(7n + 1))::before { content: ''; position: absolute; top: var(--top); right: 50%; width: 100%; height: 4px; background: var(--fill); }
+.linked[data-learned='false']::before { background: var(--line); }
+.pic { position: relative; z-index: 1; border-radius: 12px; transition: box-shadow 150ms; }
+.pic > * { border-radius: 12px; }
+.path [data-learned='false'] .pic > * { filter: grayscale(1) brightness(0.55); }
+.path button:hover .pic { box-shadow: 0 0 0 2px var(--mut); }
+.path [aria-pressed='true'] .pic, .path [aria-pressed='true']:hover .pic { box-shadow: 0 0 0 3px var(--behind, var(--card)), 0 0 0 5px var(--ac); }
+.path b { margin-top: 9px; padding: 0 3px; font-size: 14px; font-weight: 600; }
+.note { margin-top: 1px; color: var(--mut); font-size: 13px; }
+
+@media (min-width: 1000px) {
+  /* Beside the results in full the pictures would touch each other. */
+  @container path (max-width: 590px) {
+    .pic { zoom: 0.76; }
+    .path { --top: calc(var(--size) * 0.38 + 4px); }
+  }
+}
+@media (max-width: 999px) {
+  .path { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 92px; gap: 0; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .linked.linked::before { content: ''; position: absolute; top: var(--top); right: 50%; width: 100%; height: 4px; background: var(--fill); }
+  .linked.linked[data-learned='false']::before { background: var(--line); }
+  .path button { outline-offset: -3px; }
+}

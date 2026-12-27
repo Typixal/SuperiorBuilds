@@ -8,7 +8,7 @@ import {named, passiveOf, passiveText, spellOf} from './picks';
 
 const ARMOR = ['Helmet', 'Chestplate', 'Leggings', 'Boots'];
 /** The engine writes "1330 per second against Training dummy". */
-const reason = (why: string) => why.replace(' per second against Training dummy', ' DPS on a training dummy').replace(' per second against ', ' DPS against ')
+export const reason = (why: string) => why.replace(' per second against Training dummy', ' DPS on a training dummy').replace(' per second against ', ' DPS against ')
   .replace(/^\d{4,}(?= DPS)/, n => Number(n).toLocaleString('en-US'));
 
 export function sheetOf(catalog: Catalog, build: Build, {report, analysis, cost}: Evaluation): BuildSheet {

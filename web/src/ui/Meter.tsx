@@ -14,9 +14,11 @@ type Props = {
   quiet?: boolean;
   /** Marks where the average is. */
   average?: number;
+  /** One more line, below the reason. */
+  note?: string;
 };
 
-export function Meter({name, score, was, word, why, quiet, average}: Props) {
+export function Meter({name, score, was, word, why, quiet, average, note}: Props) {
   const written = `${score} of 5`;
   return (
     <div className={css.meter}>
@@ -28,6 +30,7 @@ export function Meter({name, score, was, word, why, quiet, average}: Props) {
         {average !== undefined && <span className={css.average} style={{left: `${average * 20}%`}} />}
       </div>
       {why && <p className={css.why}>{why}</p>}
+      {note && <p className={css.note}>{note}</p>}
     </div>
   );
 }

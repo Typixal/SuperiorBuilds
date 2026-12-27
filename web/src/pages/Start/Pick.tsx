@@ -1,7 +1,7 @@
 import {useSearchParams} from 'react-router';
 import type {ClassCard} from '../../data/load';
 import {lists, useList} from '../../data/useList';
-import {newBuild, starter} from '../../engine/client';
+import {newBuild} from '../../engine/client';
 import type {Build} from '../../engine/types';
 import {useBuild} from '../../state/build';
 import {useOpen} from '../../state/useOpen';
@@ -14,6 +14,7 @@ import {useAccent} from '../../ui/tint';
 import {useTitle} from '../../ui/useTitle';
 import {Back} from './Back';
 import css from './Pick.module.css';
+import {starterBuild} from './starter';
 
 type By = 'class' | 'playstyle' | 'weapon' | 'blank';
 const WORDS: Record<By, [title: string, text: string]> = {
@@ -74,8 +75,6 @@ export function Pick({by}: {by: By}) {
 async function blankBuild(card: ClassCard): Promise<Build> {
   return {...await newBuild(), name: `New ${card.name} build`, classes: [{id: card.id, skills: {}, picks: [], mastery: []}]};
 }
-/** The engine puts the class behind the name of the build. */
-const starterBuild = async (card: ClassCard): Promise<Build> => ({...await starter(card.id), name: card.starter.name});
 
 /** What the class is about, and the button that starts with it. On phones a bar at the bottom. */
 function Chosen({card, blank}: {card: ClassCard; blank: boolean}) {

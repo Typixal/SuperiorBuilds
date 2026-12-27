@@ -20,5 +20,8 @@ export function skillText(text: string): (string | string[])[] {
   return out;
 }
 
+type Needs = {name: string; requires: string};
+/** Whether a skill needs the one before it. */
+export const follows = (skills: Needs[], n: number) => n > 0 && skills[n]!.requires === skills[n - 1]!.name;
 /** Whether each skill needs only the one before it. */
-export const isPath = (skills: {name: string; requires: string}[]) => skills.every((s, n) => s.requires === (skills[n - 1]?.name ?? ''));
+export const isPath = (skills: Needs[]) => skills.every((s, n) => n ? follows(skills, n) : !s.requires);

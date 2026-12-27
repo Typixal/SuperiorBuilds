@@ -1,0 +1,38 @@
+.box { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.table :is(th, td) { padding: 0 8px; font-weight: 400; text-align: left; }
+.table :is(th, td):first-child { padding-left: 16px; }
+.table :is(th, td):last-child { padding-right: 16px; }
+.table thead th { height: 52px; color: var(--mut); font-size: 14px; font-weight: 600; }
+.table thead button { min-height: 44px; font-weight: 600; transition: color 150ms; }
+.table thead button:hover, .table thead [aria-sort] button { color: var(--ink); }
+.table thead th:first-child { padding-left: 76px; }
+.pic { width: 68px; }
+.name { width: 19%; }
+.dps { width: 92px; }
+.range { width: 100px; }
+.table tbody tr { position: relative; height: 73px; border-top: 1px solid var(--line); transition: background-color 150ms; }
+.table tbody tr:hover { background: var(--up); }
+.table img { border-radius: var(--r-tile); }
+.table tbody th { line-height: 1.25; }
+.table a { display: block; color: var(--ink); }
+/* The whole row can be pressed. */
+.table a::after { content: ''; position: absolute; inset: 0; }
+.table a:focus-visible { outline: none; }
+.table a:focus-visible::after { outline: 2px solid var(--ac); outline-offset: -2px; }
+.table a b { display: block; font-weight: 700; }
+.table a span { color: var(--mut); font-size: 14px; }
+.table .sum { font-size: 17px; font-weight: 800; }
+.score { font-weight: 600; }
+.bar { display: block; height: 6px; margin-top: 6px; border-radius: 2px; overflow: hidden; background: var(--up); }
+.bar span { display: block; height: 100%; background: var(--c); }
+.table tr:hover .bar { background: var(--line); }
+
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: var(--ink); }
+.row + .row { border-top: 1px solid var(--line); }
+.row > img { border-radius: var(--r-tile); }
+.line { flex: 1; min-width: 0; }
+.line > span:first-child { display: flex; justify-content: space-between; gap: 10px; }
+.line b { font-weight: 700; }
+.line b + span { font-size: 14px; }
+.row:focus-visible { outline-offset: -2px; }

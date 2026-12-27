@@ -9,6 +9,7 @@ export const lists = {
   catalog: () => getCatalog(),
   start: () => load('start'),
   classes: () => load('classes'),
+  numbers: () => load('class-numbers'),
   /** The ready builds, without those that the settings hide. */
   builds: () => Promise.all([load('builds'), loadSettings()]).then(([builds, settings]) => builds.filter(b => !b.guide || guideShown(settings, b.guide))),
 };

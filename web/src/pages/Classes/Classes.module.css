@@ -1,0 +1,28 @@
+.page { display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 1320px; margin: 0 auto; padding: 26px 24px 44px; }
+.top h1 { font-size: 32px; }
+.top p { margin-top: 6px; color: var(--mut); }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.tools > :first-child { flex: 1 1 240px; }
+.count { color: var(--mut); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(236px, 100%), 1fr)); gap: 14px; }
+
+.card { display: block; padding: 0 1px; font-size: 14px; line-height: 1.4; }
+.card > b { display: block; font-size: 19px; }
+.role { display: block; margin-top: 4px; color: var(--mut); }
+.pitch { display: block; margin-top: 9px; }
+.lock { display: inline-block; margin-top: 5px; padding: 2px 7px; border-radius: 5px; background: var(--up); font-size: 13px; font-weight: 600; }
+.sums { display: block; margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line); line-height: 1.45; }
+.sums > span { display: block; }
+.sums b { font-size: 16px; font-weight: 800; }
+.sums i { color: var(--mut); font-style: normal; }
+
+.foot { max-width: 78ch; color: var(--mut); font-size: 14px; line-height: 1.45; }
+
+@media (max-width: 999px) {
+  .page { gap: 14px; padding: 14px 16px 20px; }
+  .top h1 { font-size: 27px; }
+  .top p { display: none; }
+  .tools { display: grid; gap: 14px; }
+  .count { font-size: 14px; }
+  .cards { gap: 12px; }
+}

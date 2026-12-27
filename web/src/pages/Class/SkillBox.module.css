@@ -1,0 +1,51 @@
+.box { padding: 18px; border-radius: var(--r-panel); background: var(--well); scroll-margin: 16px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.head > :first-child { border-radius: 11px; }
+.name { flex: 1 1 160px; min-width: 0; }
+.name h3 { font-size: 20px; overflow-wrap: anywhere; }
+.name span { color: var(--mut); font-size: 14px; }
+.gain { max-width: 200px; line-height: 1.3; text-align: right; }
+.gain > :first-child { display: block; font-size: 17px; font-weight: 800; }
+.gain b { color: var(--mut); }
+.gain > :last-child { color: var(--mut); font-size: 13px; }
+.text { margin-top: 14px; font-size: 16px; line-height: 1.5; }
+.bullets { margin: 8px 0 0; padding-left: 20px; line-height: 1.5; }
+.choices { margin-top: 10px; line-height: 1.5; }
+.box h4 { margin: 16px 0 6px; font-size: 14px; font-weight: 700; }
+
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+.row > span:first-child { min-width: 0; }
+.row > span:last-child { text-align: right; }
+/* Its first and last value stay on one line. */
+.row .whole { flex: none; white-space: nowrap; }
+.row i { color: var(--mut); font-style: normal; }
+.row b { font-weight: 700; }
+
+.ranks { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.ranks tr { height: 38px; }
+.ranks tr + tr, .ranks tbody tr { border-top: 1px solid var(--line); }
+.ranks :is(th, td) { padding: 4px 0 4px 8px; font-size: 14px; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.ranks :is(th, td):first-child { width: 31%; padding-left: 0; text-align: left; }
+.ranks thead th { color: var(--mut); }
+.ranks tbody th { font-size: 15px; font-weight: 400; line-height: 1.25; }
+.ranks .list { font-size: 15px; font-weight: 400; }
+.ranks + .row { border-top: 1px solid var(--line); }
+
+/* The name of a value above its five numbers. The boxes are laid out by hand, so the roles of a table stay. */
+.stacked, .stacked :is(thead, tbody) { display: block; }
+.stacked tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: auto; }
+.stacked :is(th, td) { padding: 5px 0 5px 4px; }
+.stacked thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.stacked :is(tbody th, .list) { grid-column: 1 / -1; width: auto; }
+.stacked.stacked tbody th { width: auto; padding: 9px 0 0; font-size: 14px; }
+
+.extras { margin: 0; padding: 0; list-style: none; }
+.extras li { display: flex; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); line-height: 1.4; }
+.extras li > span { flex: none; width: 52px; color: var(--ac); font-size: 14px; font-weight: 600; }
+.extras div { min-width: 0; }
+.extras b { font-weight: 700; }
+.later { color: var(--mut); font-size: 14px; }
+
+@media (max-width: 999px) {
+  .gain { max-width: none; text-align: left; }
+}
