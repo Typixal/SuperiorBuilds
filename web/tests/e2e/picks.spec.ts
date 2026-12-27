@@ -18,7 +18,7 @@ test('your spells show their level, cooldown, mana and DPS', async ({page}) => {
   await expect(card(page, 'Blood Step')).not.toContainText('DPS');
 });
 
-test('the best spells to add show as tiles, and doubtful ones say so', async ({page}) => {
+test('the best spells to add show as tiles, without those that cannot be ranked', async ({page}) => {
   await open(page, 'spells');
   await expect(details(page).getByRole('heading', {name: 'Most damage to add'})).toBeVisible();
   await expect(tiles(page).first()).toHaveText(/Summon Mini-Plaguebringer\s*\+93 DPS\s*Best/, long);
@@ -27,8 +27,8 @@ test('the best spells to add show as tiles, and doubtful ones say so', async ({p
   await expect(box(page)).toContainText(/Summon Mini-Plaguebringer\s*Lightning, Remnants Of A Cruel World/);
   await expect(box(page)).toContainText(/180s cooldown\s*175 mana at level 8/);
   await details(page).getByRole('searchbox', {name: 'Name or effect'}).fill('echoing blood strikes');
-  await expect(tiles(page)).toHaveText(/Echoing Blood Strikes\s*Unsure/);
-  await expect(box(page)).toContainText('DPS is probably too high. The pack data has no cooldown for this spell');
+  await expect(tiles(page)).toHaveCount(0);
+  await expect(details(page)).toContainText('“Browse all” also has those with no DPS.');
 });
 
 test('a spell can be tried, dropped and kept, and then the next one', async ({page}) => {
@@ -202,6 +202,17 @@ test('all spells are in the browser, with school and mod, and more than one can 
   await details(page).getByRole('link', {name: 'Back to spells'}).click();
   await expect(page).toHaveURL('/build/spells');
   await expect(own(page)).toHaveCount(7);
+});
+
+test('a spell without a cooldown is in the browser, last and not ranked, and can be added', async ({page}) => {
+  await open(page, 'spells/browse');
+  await expect(main(page).getByText(/^\d+ spells?/)).toContainText('raise your DPS', long);
+  await main(page).getByRole('searchbox', {name: 'Name, school or mod'}).fill('echoing blood strikes');
+  await expect(main(page).getByRole('button', {name: /^Echoing Blood Strikes/})).toHaveText(/^Echoing Blood Strikes\s*Blood, .*Not ranked$/);
+  await expect(details(page)).toContainText('Not ranked. The pack data has no cooldown for this spell, so nobody can say how much damage it adds.');
+  await main(page).getByRole('button', {name: 'Add to build'}).click();
+  await expect(results(page)).toContainText('with Echoing Blood Strikes');
+  await expect(details(page).getByRole('button', {name: 'Take it out'})).toBeVisible();
 });
 
 test('all passives are in the browser, by tree', async ({page}) => {

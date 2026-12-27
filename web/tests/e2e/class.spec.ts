@@ -20,9 +20,8 @@ test('a class page says how the class plays and how good it is, without starting
   const good = panel(page, 'How good is it');
   await expect(good).toContainText('779 DPS on its own');
   await expect(good).toContainText('2nd of 24 classes. 4 of its 14 skills change this number. Summons, healing and many other effects aren’t counted.');
-  await expect(good).toContainText('Best at damage and healing');
-  await expect(good).toContainText('Little or no mobility and control');
-  for (const [name, word] of [['Damage', 'Excellent, 5 of 5'], ['Toughness', 'Fair, 2.5 of 5'], ['Healing', 'Strong, 4 of 5'], ['Mobility', 'None found, 0 of 5'], ['Control', 'None found, 0 of 5']]) {
+  await expect(good).toContainText(/Best at damage\s*Little or no mobility(?! and)/);
+  for (const [name, word] of [['Damage', 'Excellent, 5 of 5'], ['Toughness', 'Fair, 2.5 of 5'], ['Healing', 'Weak, 2 of 5'], ['Mobility', 'None found, 0 of 5'], ['Control', 'Weak, 1.5 of 5']]) {
     await expect(good.getByRole('meter', {name})).toHaveAttribute('aria-valuetext', word!);
   }
   await expect(good).toContainText(/Range\s*Melee\s*Fights with a War Sickle/);
@@ -84,6 +83,11 @@ test('a skill that costs damage at a low rank shows it as a loss', async ({page}
   await advanced(page);
   await page.goto('/classes/battlemage?skill=Battlefever');
   await expect(chosen(page).getByRole('row').last()).toHaveText(/±0\s*-9\s*\+22\s*\+49\s*\+40$/);
+});
+
+test('a skill that only costs damage says at which ranks', async ({page}) => {
+  await page.goto('/classes/guardian?skill=Seraphim');
+  await expect(chosen(page)).toContainText(/[−-]14 DPS\s*at ranks 1 to 4, no change at rank 5/);
 });
 
 test('Advanced lists every skill in numbers, below what Simple shows', async ({page}) => {

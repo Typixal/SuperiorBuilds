@@ -13,7 +13,7 @@ const sheet = (n: number, change: (b: Build) => void = () => {}) => {
 test('the numbers and words of a build', () => {
   const chain = sheet(0);
   expect(chain).toMatchObject({classes: ['bloodripper', 'berserker'], dps: 764, cost: {points: 131, passives: 30, power: 1}, target: 'Training dummy'});
-  expect(chain.ratings.map(r => [r.name, r.score])).toEqual([['Damage', 5], ['Toughness', 2.5], ['Healing', 5], ['Mobility', 3], ['Range', 1.5], ['Control', 1]]);
+  expect(chain.ratings.map(r => [r.name, r.score])).toEqual([['Damage', 5], ['Toughness', 2.5], ['Healing', 5], ['Mobility', 2.5], ['Range', 1.5], ['Control', 2]]);
   expect(chain.ratings[0]!.why).toBe('764 DPS on a training dummy');
   expect(chain.parts[0]).toEqual({name: 'Diamond War Sickle', share: 0.9226});
   expect(chain.parts).toHaveLength(4);

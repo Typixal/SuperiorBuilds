@@ -98,7 +98,7 @@ export function Browse({of}: {of: 'gear' | PickKind}) {
                   {list.slice(0, shown).map(c => (
                     <button key={c.id} type="button" className={css.card} aria-pressed={c === chosen} onClick={() => look(c)}>
                       <span className={css.shot}><Sprite icon={c.icon} name={c.name} size={48} bare /></span>
-                      <span className={css.text}><b>{c.name}</b><span>{c.kind}, {c.mod}</span>{c.doubt && <em>{c.doubt.short}</em>}</span>
+                      <span className={css.text}><b>{c.name}</b><span>{c.kind}, {c.mod}</span>{c.doubt && !c.none && <em>{c.doubt.short}</em>}</span>
                       <Change choice={c} />
                       {!c.doubt && c.gain! > 0 && <span className={css.bar} style={{width: `${c.gain! / most * 100}%`}} />}
                     </button>
@@ -128,7 +128,7 @@ function Table({old, list, chosen, onPick, columns}: {old?: boolean; list: Choic
               <td><Sprite icon={c.icon} name={c.name} size={40} bare /></td>
               <th scope="row"><button type="button" aria-pressed={c === chosen}><b>{c.name}</b><span>{c.node ? c.kind : c.mod}</span></button></th>
               {columns.map(({name, look, of}) => <td key={name} className={look && css[look]}>{of(c) ?? '–'}</td>)}
-              <td><Change choice={c} />{c.doubt && <em>{c.doubt.short}</em>}</td>
+              <td><Change choice={c} />{c.doubt && !c.none && <em>{c.doubt.short}</em>}</td>
             </tr>
           ))}
         </tbody>

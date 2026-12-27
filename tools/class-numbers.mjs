@@ -23,7 +23,10 @@ export function classNumbers(ask,classes,combos){
 const ev=b=>ask('POST','evaluate',b),dps=b=>ev(b).report.dps,out={};
 for(const c of classes){
   const b=ask('GET','combos/'+combos.findIndex(l=>l.kind==='Class build'&&l.classes[0]===c.id));
-  const own=structuredClone(b);own.classes=[own.classes[0]];const o=ev(own);let hit=0;
+  const own=structuredClone(b);own.classes=[own.classes[0]];const o=ev(own);
+  // A gem with life steal heals any class, so it says nothing about this one.
+  const plain=structuredClone(own);plain.weapon.gems=plain.weapon.gems.filter(g=>g.id!=='apotheosis:the_nether/blood_lord');const heals=ev(plain).analysis.ratings.find(z=>z.name==='Healing');
+  let hit=0;
   const sk={};
   for(const s of c.skills){
     const at=r=>{const x=structuredClone(b);if(r)x.classes[0].skills[s.name]=r;else delete x.classes[0].skills[s.name];return dps(x)},zero=at(0),g=[1,2,3,4,5].map(r=>Math.round((at(r)-zero)*10)/10);
@@ -36,9 +39,9 @@ for(const c of classes){
     const pk=s.perks.filter(p=>!p.choice).map(p=>{const [t,...m]=p.text.split('\n'),x=m.join('\n'),more=/^r\d: /.test(x)?x:'';return [p.rank,cl(p.name),cl(t+(more?'':' '+x)),more?Object.entries(seg(more,/; (?=r\d: )/)).map(([r,v])=>`Rank ${r}: ${cl(v).replace(/; /g,', ')}`):[]]});
     pk.sort((a,b)=>a[0]-b[0]);
     sk[s.name]={text:lead,bullets:bul,values:rows.map(([label,...ranks])=>({label,ranks})),extras:pk.map(([rank,name,text,more])=>({rank,name,text,more})),
-      choices:ch.map(([rank,options])=>({rank,options})),choiceTexts:said,gains:Math.abs(g[4])<.5?null:g,notes};
+      choices:ch.map(([rank,options])=>({rank,options})),choiceTexts:said,gains:g.some(x=>Math.abs(x)>=.5)?g:null,notes};
   }
-  const r=o.analysis.ratings.map(z=>({name:z.name,score:z.score,why:cl(z.why)}));
+  const r=o.analysis.ratings.map(z=>z.name==='Healing'?heals:z).map(z=>({name:z.name,score:z.score,why:cl(z.why)}));
   out[c.id]={dps:Math.round(o.report.dps),place:0,counted:hit,ratings:r,skills:sk};
 }
 const ids=Object.keys(out).sort((a,b)=>out[b].dps-out[a].dps);ids.forEach((k,i)=>out[k].place=i+1);

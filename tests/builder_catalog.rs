@@ -1,4 +1,5 @@
 use superior_builds::builder::{catalog::*, expr::eval, model::*};
+use superior_builds::builder::strengths::tries;
 
 fn m(h: f64, d: f64, f: f64) -> impl Fn(&str) -> f64 {
     move |v| match v {
@@ -254,6 +255,11 @@ fn weapons_have_the_damage_and_speed_of_the_pack() {
         ("companions:crystallized_blood_sword", 8.0, 1.6),
         ("enigmaticlegacy:ender_slayer", 8.0, 1.4),
         ("prefab:item_swift_blade_osmium", 5.5, 4.5),
+        ("simplyswords:runic_warglaive", 9.0, 1.8),
+        ("simplyswords:watching_warglaive", 9.0, 1.8),
+        ("simplyswords:magiscythe", 10.0, 1.6),
+        ("simplyswords:magispear", 10.0, 1.5),
+        ("simplyswords:watcher_claymore", 12.0, 1.2),
     ] {
         let i = Catalog::get().item(id).unwrap();
         assert_eq!((i.damage, i.speed), (Some(damage), Some(speed)), "{id}");
@@ -351,4 +357,20 @@ fn rank_lists_start_at_rank_1() {
     }
     let tempest = by_rank(&ranks_of("stormborn", "Tempest", "Frost"), "Chilled Duration");
     assert_eq!(tempest.first(), Some(&(2, "6s".to_string())), "this effect starts at rank 2");
+}
+#[test]
+fn every_strength_belongs_to_a_skill_or_a_technique() {
+    let c = Catalog::get();
+    for (key, all) in &c.strengths {
+        let (owner, name) = key.split_once('/').unwrap();
+        let skill = c.class(owner).and_then(|k| k.skills.iter().find(|s| s.name == name));
+        assert!(skill.is_some() || c.techniques.get(owner).is_some_and(|t| t.iter().any(|t| t.name == name)), "{key}");
+        for s in all {
+            assert!(s.on == "always" || tries(&s.on).is_some(), "{key}: {}", s.on);
+            assert!(s.on != "use" || (1..=5).all(|r| s.every.at(r) > 0.0), "{key}: used without a pause");
+            assert!((1..=5).all(|r| (0.0..=1.0).contains(&s.chance.at(r))), "{key}");
+            assert!((2..=5).all(|r| s.worth(r) >= s.worth(r - 1)), "{key} gets worse with rank");
+            assert!(s.pick.is_empty() || skill.unwrap().options().iter().any(|(_, names)| names.contains(&s.pick)), "{key}: {}", s.pick);
+        }
+    }
 }

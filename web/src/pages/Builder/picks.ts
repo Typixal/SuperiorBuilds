@@ -1,6 +1,6 @@
 // Spells and passives as choices, like the items for a place for gear.
 import type {Doubt} from '../../data/gear';
-import {passiveKind, passiveOf, passiveText, named, schoolOf, spellDoubt} from '../../data/picks';
+import {passiveKind, passiveOf, passiveText, named, schoolOf, spellDoubt, NOT_RANKED} from '../../data/picks';
 import {firstSentence} from '../../data/names';
 import type {Build, Catalog, PassiveNode, Place} from '../../engine/types';
 import type {Choice, Gains} from './choices';
@@ -15,10 +15,10 @@ export const PICKS: Record<PickKind, {one: 'spell' | 'passive'; name: string; pl
 export function spellChoices(catalog: Catalog, build: Build, gains?: Gains): Choice[] {
   const have = new Set(build.spells.map(s => s.id));
   return catalog.spells.map((spell): Choice => {
-    const gain = gains?.[spell.id];
+    const doubt = gains?.[spell.id] !== undefined && spellDoubt(spell) ? NOT_RANKED : undefined, gain = doubt ? undefined : gains?.[spell.id];
     return {
       id: spell.id, name: spell.name, icon: spell.icon, group: schoolOf(spell), kind: schoolOf(spell), mod: spell.mod, note: firstSentence(spell.text), cast: spell.cast || undefined, spell,
-      gain, none: !gains || gain !== undefined ? undefined : spell.kind === 'none' ? 'Utility' : 'No numbers', doubt: gain === undefined ? undefined : spellDoubt(spell), worn: have.has(spell.id), put: b => { b.spells.push({id: spell.id, level: Math.max(1, spell.max), hits: 1}); },
+      gain, none: !gains || gain !== undefined ? undefined : doubt ? 'Not ranked' : spell.kind === 'none' ? 'Utility' : 'No numbers', doubt, worn: have.has(spell.id), put: b => { b.spells.push({id: spell.id, level: Math.max(1, spell.max), hits: 1}); },
     };
   });
 }

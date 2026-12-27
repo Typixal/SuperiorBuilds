@@ -1,4 +1,5 @@
 //! Everything a build can be made of, read once from the embedded data.
+use super::strengths::Strength;
 use super::buffs::{Buff, Mode};
 use super::model::*;
 use crate::text::{clean, fold, title_case};
@@ -692,6 +693,9 @@ pub struct Catalog {
     /// Techniques by the weapon part they belong to.
     #[serde(skip)]
     pub techniques: BTreeMap<String, Vec<Technique>>,
+    /// How skills and weapon techniques move, heal and hold, by `class/Skill` or `part/Technique`.
+    #[serde(skip)]
+    pub strengths: BTreeMap<String, Vec<Strength>>,
     #[serde(skip)]
     pub strikes: BTreeMap<String, Strike>,
     #[serde(skip)]
@@ -895,6 +899,7 @@ impl Catalog {
             limits: data!("exploit_limits"),
             buffs: data!("effects"),
             techniques: data!("techniques"),
+            strengths: data!("strengths"),
             strikes: data!("strikes"),
             pets: data!("pets"),
             helpers,

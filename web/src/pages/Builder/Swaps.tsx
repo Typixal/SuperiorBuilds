@@ -88,7 +88,7 @@ export function Swaps({list, old, retry, base, place, tried, onTry, small = fals
           ))}
         </div>
       ) : (
-        <div className={css.none}><p>{gaining ? text.trim() ? 'Nothing that adds damage matches that.' : 'Nothing here adds damage to what you have.' : 'Nothing here has that in its name or effect.'}</p><Button kind="quiet" onClick={clear}>Show all again</Button></div>
+        <div className={css.none}><p>{gaining ? text.trim() ? 'Nothing that adds damage matches that.' : 'Nothing here adds damage to what you have.' : one === 'spell' ? 'None of these spells has that in its name or effect. “Browse all” also has those with no DPS.' : 'Nothing here has that in its name or effect.'}</p><Button kind="quiet" onClick={clear}>Show all again</Button></div>
       )}
       {shown && <Details choice={shown} {...{base, place, old, one}} on={shown.id === tried} onTry={() => { setPicked(shown.id); onTry(shown); }} />}
     </>

@@ -256,3 +256,73 @@ fn ratings_come_in_halves() {
         }
     }
 }
+/// The class build of a class without its other classes.
+fn alone(class: &str) -> Build {
+    let n = combos(c()).iter().position(|k| k.kind == "Class build" && k.classes[0] == class).unwrap();
+    let mut b = combo_build(c(), n).unwrap();
+    b.classes.truncate(1);
+    b
+}
+fn rated(b: &Build, name: &str) -> f64 {
+    view(b).ratings.into_iter().find(|r| r.name == name).unwrap().score
+}
+#[test]
+fn thrown_weapons_reach_far_and_a_scythe_does_not() {
+    for class in ["stormborn", "berserker", "shinobi", "nomad", "battlemage", "runeweaver"] {
+        assert!(rated(&alone(class), "Range") >= 3.5, "{class}");
+    }
+    for class in ["conjurer", "kensei", "reaper", "vampire", "monk"] {
+        assert_eq!(rated(&alone(class), "Range"), 1.5, "{class}");
+    }
+}
+#[test]
+fn a_class_that_the_pack_calls_mobile_moves_well() {
+    // Disciple has the tag too, but only its Lesser Speed moves it.
+    for k in c().classes.iter().filter(|k| k.tags.contains("Mobile") && k.id != "disciple") {
+        assert!(rated(&alone(&k.id), "Mobility") >= 2.0, "{}: {}", k.name, rated(&alone(&k.id), "Mobility"));
+    }
+}
+#[test]
+fn a_higher_rank_never_lowers_mobility_or_control() {
+    for k in &c().classes {
+        let mut b = alone(&k.id);
+        for skill in &k.skills {
+            let scores = |b: &Build| ["Mobility", "Control"].map(|n| rated(b, n));
+            b.classes[0].skills.insert(skill.name.clone(), 1);
+            let low = scores(&b);
+            b.classes[0].skills.insert(skill.name.clone(), 5);
+            let high = scores(&b);
+            assert!(low.iter().zip(high).all(|(l, h)| *l <= h), "{} {}: {low:?} {high:?}", k.name, skill.name);
+        }
+    }
+}
+#[test]
+fn control_counts_how_long_enemies_are_held() {
+    let with = |skill: &str, rank: u8| {
+        let mut b = alone("stormborn");
+        b.classes[0].skills.clear();
+        b.classes[0].picks = ["Maelstrom|Frost".to_string()].into();
+        b.classes[0].skills.insert(skill.into(), rank);
+        rated(&b, "Control")
+    };
+    // Frozen for 10s with a chance of 15% is almost always on; 3% of damage against frozen enemies holds nobody.
+    assert!(with("Maelstrom", 5) >= 4.0 && with("Maelstrom", 1) < with("Maelstrom", 5));
+    assert_eq!(with("Jetstream", 5), 0.0);
+}
+#[test]
+fn a_rating_that_names_a_skill_is_never_zero() {
+    for k in &c().classes {
+        if k.id == "paladin" {
+            continue;
+        }
+        let mut b = alone(&k.id);
+        b.weapon.gems.clear();
+        for rank in 1..=5 {
+            b.classes[0].skills.values_mut().for_each(|r| *r = rank);
+            for r in view(&b).ratings.iter().filter(|r| ["Healing", "Mobility", "Control"].contains(&r.name.as_str())) {
+                let named = k.skills.iter().any(|s| r.why.contains(&s.name));
+                assert!(!named || r.score >= 0.5, "{} at rank {rank}: {} {} ({})", k.id, r.name, r.score, r.why);
+            }
+        }
+    }
+}

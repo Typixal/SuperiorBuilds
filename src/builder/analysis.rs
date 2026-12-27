@@ -3,6 +3,7 @@ use super::catalog::*;
 use super::dps::{short, soft_cap, Report};
 use super::model::*;
 use super::stats::*;
+use super::strengths::{self, Gives};
 use crate::text::fold;
 use serde::{Deserialize, Serialize};
 
@@ -46,24 +47,23 @@ pub struct Combo {
     pub guide: String,
 }
 
-/// A learned skill or perk whose text mentions one of these words.
-fn mentions(c: &Catalog, b: &Build, words: &[&str]) -> Vec<String> {
-    let mut out = Vec::new();
-    for pick in &b.classes {
-        let Some(class) = c.class(&pick.id) else { continue };
-        for s in &class.skills {
-            let rank = pick.skills.get(&s.name).copied().unwrap_or(0);
-            if rank == 0 {
-                continue;
-            }
-            let perks = s.perks.iter().filter(|p| p.rank <= rank).map(|p| p.text.as_str());
-            let text = perks.fold(s.text.clone(), |t, p| t + " " + p).to_lowercase();
-            if words.iter().any(|w| text.contains(w)) {
-                out.push(s.name.clone());
-            }
-        }
-    }
-    out
+/// How much of the best there is, from 0 to 5. The first bit adds most.
+fn fill(worth: f64) -> f64 {
+    halves(5.0 * (1.0 - (-2.0 * worth).exp()))
+}
+/// A little is still more than nothing.
+fn some_of(score: f64, found: &[String]) -> f64 {
+    if found.is_empty() { score } else { score.max(0.5) }
+}
+fn names(found: &[(String, f64)]) -> Vec<String> {
+    found.iter().map(|(name, _)| name.clone()).collect()
+}
+fn sum(found: &[(String, f64)]) -> f64 {
+    found.iter().map(|(_, worth)| worth).sum()
+}
+/// A stat of the fight, with buffs at their average.
+fn stat(r: &Report, name: &str) -> f64 {
+    r.stats.iter().find(|s| s.name == name).map_or(0.0, |s| s.value)
 }
 
 fn some(names: &[String]) -> String {
@@ -128,15 +128,21 @@ pub fn analyse(c: &Catalog, b: &Build, r: &Report) -> Analysis {
         good.push(format!("Dodges {}% of hits.", (dodge * 100.0).round()));
     }
 
-    let healing = mentions(c, b, &["heal", "restores health", "restore health", "life steal", "max health per"]);
-    let steal = s.value("Life steal");
-    let score = f64::from(steal > 0.0) * 2.0 + (healing.len() as f64).min(3.0);
+    let steal = if r.weapon.kind == "melee" { stat(r, "Life steal") } else { 0.0 };
+    let techniques: Vec<&str> = s.moves.iter().map(|m| m.name.as_str()).collect();
+    let struck: f64 = r.parts.iter().filter(|p| p.name == r.weapon.name || techniques.contains(&p.name.as_str())).map(|p| p.dps).sum();
+    let leech = strengths::found(c, b, Gives::Leech);
+    let mut heals = strengths::found(c, b, Gives::Healing);
+    // Share of max health that comes back each second.
+    let healed = sum(&heals) + (steal + sum(&leech)) * struck / health.max(1.0);
+    heals.extend(leech);
+    let healing = names(&heals);
     let why = match (steal > 0.0, healing.is_empty()) {
         (true, _) => format!("Life steal {}%", (steal * 100.0).round()),
         (false, false) => some(&healing),
         _ => "No life steal and no healing skill".into(),
     };
-    a.ratings.push(Rating { name: "Healing".into(), score: score.min(5.0), why });
+    a.ratings.push(Rating { name: "Healing".into(), score: some_of(if healed > 0.0 { grade(healed, 0.002, 0.2) } else { 0.0 }, &healing), why });
     if steal > 0.0 {
         good.push(format!("Life steal turns {}% of its damage into health.", (steal * 100.0).round()));
     }
@@ -147,28 +153,42 @@ pub fn analyse(c: &Catalog, b: &Build, r: &Report) -> Analysis {
     }
 
     // Moving and reaching.
-    let moves = mentions(c, b, &["dash", "leap", "teleport", "combat roll", "movement speed", "lunge"]);
-    let speed = s.value("Movement speed") / 0.1;
-    let score = halves(((speed - 1.0).max(0.0) * 5.0 + moves.len() as f64).min(5.0));
+    let moving = strengths::found(c, b, Gives::Mobility);
+    let moves = names(&moving);
+    let speed = match stat(r, "Movement speed") {
+        v if v > 0.0 => v / 0.1,
+        _ => 1.0,
+    };
+    let score = some_of(fill((speed - 1.0).max(0.0) + sum(&moving)), &moves);
     let why = if moves.is_empty() { format!("{}% movement speed", (speed * 100.0).round()) } else { some(&moves) };
     a.ratings.push(Rating { name: "Mobility".into(), score, why });
-    if moves.len() >= 3 {
+    if score >= 3.5 && !moves.is_empty() {
         good.push(format!("Moves well: {}.", some(&moves)));
-    } else if moves.is_empty() && speed < 1.1 {
+    } else if score < 0.5 {
         bad.push("Slow: no dash, no leap and no extra movement speed.".into());
     }
     let ranged = r.weapon.kind != "melee";
+    let gun = b.offhand.parts.is_some() && gear_kinds(c, "Offhand", &b.offhand).contains(&"firearm");
+    let throws = b.weapon.parts.iter().flat_map(|p| p.all()).filter_map(|p| c.techniques.get(&p.id)).flatten().any(|t| t.shots > 0.0);
     let casts: f64 = r.spells.iter().map(|l| l.dps).sum();
-    let from_afar = ranged || casts > r.dps * 0.5;
-    let why = if ranged { r.weapon.name.clone() } else if from_afar { "Most damage comes from spells".into() } else { "Melee range".into() };
-    a.ratings.push(Rating { name: "Range".into(), score: if from_afar { 4.5 } else { 1.5 }, why });
-    if !from_afar {
+    let casting_from_afar = casts > r.dps * 0.5 && is_focus(c, &b.weapon);
+    let (score, why) = match () {
+        _ if ranged => (4.5, r.weapon.name.clone()),
+        _ if casting_from_afar => (4.5, "Most damage comes from spells".into()),
+        _ if throws => (3.5, format!("{} can also be thrown", r.weapon.name)),
+        _ if gun => (3.5, "A firearm in the other hand".into()),
+        _ => (1.5, "Melee range".into()),
+    };
+    a.ratings.push(Rating { name: "Range".into(), score, why });
+    if score < 2.0 {
         bad.push("Has to stand next to the target to do its damage.".into());
     }
-    let control = mentions(c, b, &["stun", "frozen", "freeze", "slow", "shackle", "knock", "pull", "fear"]);
+    let holding = strengths::found(c, b, Gives::Control);
+    let control = names(&holding);
+    let score = some_of(fill(sum(&holding)), &control);
     let why = if control.is_empty() { "Nothing that stops enemies".into() } else { some(&control) };
-    a.ratings.push(Rating { name: "Control".into(), score: (control.len() as f64).min(5.0), why });
-    if control.len() >= 3 {
+    a.ratings.push(Rating { name: "Control".into(), score, why });
+    if score >= 3.5 {
         good.push(format!("Holds enemies in place: {}.", some(&control)));
     }
 
@@ -231,6 +251,14 @@ pub fn analyse(c: &Catalog, b: &Build, r: &Report) -> Analysis {
     a.strengths = good;
     a.weaknesses = bad;
     a
+}
+
+/// Whether the weapon is for casting, so that nobody has to come near. An empty hand casts too.
+fn is_focus(c: &Catalog, weapon: &Gear) -> bool {
+    match &weapon.parts {
+        Some(p) => p.all().iter().any(|p| p.id == "blade_runic_conductor"),
+        None => c.item(&weapon.item).is_none_or(|i| ["Staff", "Tome"].contains(&i.kind.as_str())),
+    }
 }
 
 fn sentence(t: &str) -> String {

@@ -1,6 +1,6 @@
 import type {Ref} from 'react';
 import type {SkillNumbers} from '../../data/load';
-import {growth} from '../../data/ratings';
+import {growth, lossOf} from '../../data/ratings';
 import {Gain} from '../../ui/Gain';
 import {Sprite} from '../../ui/Sprite';
 import css from './SkillBox.module.css';
@@ -13,13 +13,13 @@ type Props = {ref: Ref<HTMLElement>; skill: SkillNumbers & {name: string}; /** A
 /** Everything about one skill. */
 export function SkillBox({ref, skill, advanced, narrow}: Props) {
   const {gains, values, notes, extras} = skill, grown = values.map(v => ({...v, grown: growth(v.ranks)}));
-  const shown = advanced ? grown : grown.filter(v => v.grown);
+  const loss = lossOf(gains), shown = advanced ? grown : grown.filter(v => v.grown);
   return (
     <article ref={ref} className={css.box}>
       <div aria-live="polite" className={css.head}>
         <Sprite icon={skill.icon} name={skill.name} size={60} />
         <div className={css.name}><h3 className="wide">{skill.name}</h3> <span>{skill.kind}. {skill.requires ? `Needs ${skill.requires}` : 'First in the path'}.</span></div>{' '}
-        <div className={css.gain}>{gains ? <><Gain value={gains[4]!} unit /> <span>in its ready build</span></> : <><b>No DPS counted</b> <span>It helps in ways the DPS number leaves out</span></>}</div>
+        <div className={css.gain}>{loss ? <><Gain value={loss.worst} unit /> <span>{loss.ranks}, no change at rank 5</span></> : gains ? <><Gain value={gains[4]!} unit /> <span>in its ready build</span></> : <><b>No DPS counted</b> <span>It helps in ways the DPS number leaves out</span></>}</div>
       </div>
       {skill.text && <p className={css.text}>{skill.text}</p>}
       {skill.bullets.length > 0 && <ul className={css.bullets}>{skill.bullets.map(text => <li key={text}>{text.replace(/^▸\s*/, '')}</li>)}</ul>}

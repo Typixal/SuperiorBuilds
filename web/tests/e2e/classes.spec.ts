@@ -14,9 +14,10 @@ test('every class has a card with how it plays, its DPS and what it is best at',
   await expect(main(page)).toContainText('How each one plays, how strong it is, and what every skill does.');
   await expect(count(page)).toHaveText('24 classes');
   await expect(cards(page)).toHaveCount(24);
-  await expect(cards(page).first()).toHaveText(/^Kensei\s*Duelist, Katana\s*A timing-based katana duelist .* Spirit Samurai\.\s*224 DPS on its own\s*Best at damage\s*Little or no mobility and control$/);
+  await expect(cards(page).first()).toHaveText(/^Kensei\s*Duelist, Katana\s*A timing-based katana duelist .* Spirit Samurai\.\s*224 DPS on its own\s*Best at damage\s*Little or no healing, mobility and control$/);
   await expect(cards(page).filter({hasText: 'Soulbinder'})).toContainText('Supporters only');
-  await expect(cards(page).filter({hasText: 'Pirate'}), 'nothing stands out').not.toContainText(/Best at|Little or no/);
+  await expect(cards(page).filter({hasText: 'Pirate'}), 'nothing stands out').not.toContainText('Best at');
+  await expect(cards(page).filter({hasText: 'Berserker'}), 'it has some of everything').not.toContainText('Little or no');
   await expect(main(page)).toContainText(FOOT);
   await cards(page).filter({hasText: 'War Sickle'}).click();
   await expect(page).toHaveURL('/classes/bloodripper');
@@ -62,10 +63,10 @@ test('Compare is a table that starts with the most damage and sorts by every rat
   await main(page).getByRole('radio', {name: 'Compare'}).click();
   await expect.poll(() => first(page, 3)).toEqual(['Berserker', 'Bloodripper', 'Battlemage']);
   expect(query(page), 'another view starts with its own order').toEqual({view: 'compare'});
-  await expect(rows(page).first()).toHaveText(/^Berserker\s*Bloodlust brawler\s*849\s*5\s*1\.5\s*2\s*4\s*1\s*Both$/);
+  await expect(rows(page).first()).toHaveText(/^Berserker\s*Bloodlust brawler\s*849\s*5\s*1\.5\s*1\.5\s*2\.5\s*3\s*Both$/);
   await expect(main(page).getByRole('columnheader', {name: 'Damage'})).toHaveAttribute('aria-sort', 'descending');
   await main(page).getByRole('button', {name: 'Control', exact: true}).click();
-  await expect.poll(() => first(page, 2)).toEqual(['Stormborn', 'Warmonger']);
+  await expect.poll(() => first(page, 2)).toEqual(['Stormborn', 'Conjurer']);
   await expect(main(page).getByRole('columnheader', {name: 'Control'})).toHaveAttribute('aria-sort', 'descending');
   await expect(main(page).getByRole('columnheader', {name: 'Damage'})).not.toHaveAttribute('aria-sort');
   await main(page).getByRole('button', {name: 'DPS', exact: true}).click();

@@ -18,7 +18,7 @@ export type Choice = {
   /** Undefined until it is worked out. */
   gain?: number;
   /** Stands in place of the change in DPS, where the engine has none. */
-  none?: 'Utility' | 'No numbers';
+  none?: 'Utility' | 'No numbers' | 'Not ranked';
   /** Why its damage is not to be trusted. */
   doubt?: Doubt;
   /** Whether it is in this place already. */

@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {expect, test} from 'vitest';
 import type {ClassCard, ClassNumbers} from '../src/data/load';
-import {andList, fightsWith, growth, nth, rangeOf, standing, steps, wordOf} from '../src/data/ratings';
+import {andList, fightsWith, growth, lossOf, nth, rangeOf, standing, steps, wordOf} from '../src/data/ratings';
 import {readFilters, sift} from '../src/pages/Classes/filters';
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../public/data/${name}.json`, import.meta.url), 'utf8'));
@@ -14,14 +14,14 @@ test.each([[5, 'Excellent'], [4.5, 'Excellent'], [4, 'Strong'], [3.5, 'Strong'],
 });
 
 test('best at, and little or no', () => {
-  expect(stands('bloodripper')).toEqual({best: ['damage', 'healing'], lacks: ['mobility', 'control']});
-  expect(stands('stormborn')).toEqual({best: ['control', 'damage', 'toughness'], lacks: ['healing', 'mobility']});
-  expect(stands('pirate')).toEqual({best: [], lacks: []});
+  expect(stands('bloodripper')).toEqual({best: ['damage'], lacks: ['mobility']});
+  expect(stands('stormborn')).toEqual({best: ['control', 'damage', 'toughness'], lacks: ['healing']});
+  expect(stands('pirate')).toEqual({best: [], lacks: ['healing']});
 });
-test('a class does not lack what its own tags promise', () => {
-  expect(stands('vampire'), 'tagged Mobile, though rated 1').toEqual({best: ['healing', 'damage'], lacks: ['control']});
-  expect(stands('battlemage').lacks, 'tagged Support, though rated 0 for healing').toEqual(['mobility']);
-  expect(stands('soulbinder').lacks, 'tagged Control, though rated 1').toEqual(['mobility']);
+test('a mobile class does not lack mobility', () => {
+  expect(stands('vampire')).toEqual({best: ['healing', 'damage', 'mobility'], lacks: ['control']});
+  expect(stands('disciple').lacks, 'tagged Mobile, though rated 0.5').toEqual(['healing', 'control']);
+  expect(stands('battlemage').lacks, 'Support can be more than healing').toEqual(['healing']);
 });
 test('the range comes from the tags of the class', () => {
   expect(rangeOf(card('stormborn').tags)).toBe('Ranged');
@@ -45,6 +45,13 @@ test('how a value grows', () => {
     .toEqual({list: 'Remedy, Bee, Support, Ender, Armor, Strength, Poison, Asbestos, Ethereal, Feral Bite, Undead, Health, Demon, Buccaneer, Ratinator, Psychic'});
   expect(growth(values('trickster', 'Shatterflask').find(v => v.label.startsWith('Added'))!.ranks)).toEqual({list: 'Weakness, Abyssal Curse, Bleeding, Gravity Well, Arcane Vulnerability'});
 });
+test('a skill that costs damage at low ranks says so', () => {
+  const {gains} = numbers.classes['guardian']!.skills['Seraphim']!;
+  expect(lossOf(gains)).toEqual({worst: Math.min(...gains!), ranks: 'at ranks 1 to 4'});
+  expect(lossOf(numbers.classes['battlemage']!.skills['Battlefever']!.gains), 'it adds damage at rank 5').toBeNull();
+  expect(lossOf(null)).toBeNull();
+});
+
 test('a skill in short: at most three values that grow', () => {
   const short = (id: string, skill: string) => steps(numbers.classes[id]!.skills[skill]!);
   expect(short('bloodripper', 'Ripping Flesh')).toEqual(['Laceration: Trigger chance 5%\u00a0→\u00a025%', 'Laceration: Duration 2s\u00a0→\u00a06s']);

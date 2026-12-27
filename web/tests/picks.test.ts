@@ -1,6 +1,6 @@
 import {expect, test} from 'vitest';
 import {passiveChoices, spellChoices, takeOut} from '../src/pages/Builder/picks';
-import {factsOf, swapsFor, type Choice} from '../src/pages/Builder/choices';
+import {byGain, factsOf, swapsFor, type Choice} from '../src/pages/Builder/choices';
 import {findIn} from '../src/pages/Builder/gearViews';
 import {fixFor} from '../src/pages/Builder/review';
 import {manaAt, passiveText, spellDoubt} from '../src/data/picks';
@@ -14,9 +14,16 @@ const spell = (name: string, mod = '') => catalog.spells.find(s => s.name === na
 test('the best spells to add are those that the pack has all numbers for', () => {
   const list = swapsFor(spells);
   expect(round(list).slice(0, 4)).toEqual(['Summon Mini-Plaguebringer 93', 'Solar Chorus 87', 'Fossilized Fury 78', 'Summon Flameborn Knights 59']);
-  const sure = list.filter(c => !c.doubt);
-  expect(list.slice(0, sure.length), 'those without a cooldown come last').toEqual(sure);
-  expect(list.find(c => c.name === 'Echoing Blood Strikes')).toMatchObject({doubt: {mark: 'Unsure'}});
+  expect(list.filter(c => c.doubt), 'those without a cooldown are not ranked').toEqual([]);
+  expect(list.map(c => c.name)).not.toContain('Echoing Blood Strikes');
+});
+
+test('a spell without a cooldown can still be added, but shows no change in DPS', () => {
+  const echo = spells.find(c => c.name === 'Echoing Blood Strikes')!, b = structuredClone(chain);
+  expect(echo).toMatchObject({gain: undefined, none: 'Not ranked', doubt: {title: 'Not ranked.'}});
+  expect([...spells].sort(byGain).findIndex(c => c === echo)).toBeGreaterThan(spells.filter(c => !c.doubt).length - 1);
+  echo.put(b);
+  expect(b.spells).toHaveLength(chain.spells.length + 1);
 });
 
 test('a spell without a cooldown is doubtful, unless the engine knows how it works', () => {

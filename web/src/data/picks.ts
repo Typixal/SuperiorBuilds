@@ -3,6 +3,8 @@ import type {Catalog, PassiveNode, Spell} from '../engine/types';
 import type {Doubt} from './gear';
 
 const TOO_CHEAP: Doubt = {short: 'Probably too high', mark: 'Unsure', title: 'DPS is probably too high.', text: 'The pack data has no cooldown for this spell, so the engine casts it every second.'};
+/** The same in a list of spells to add, where a number made up like that would only mislead. */
+export const NOT_RANKED = {short: 'Not ranked', mark: 'Not ranked', title: 'Not ranked.', text: 'The pack data has no cooldown for this spell, so nobody can say how much damage it adds.'} as const;
 /** The engine knows by itself how often these can be cast. The same as `beam_share` in src/builder/dps.rs. */
 const isBeam = (id: string) => /^superior_lib:(greater|lesser)_\w+_beam$/.test(id);
 export const spellDoubt = ({id, cooldown}: Spell): Doubt | undefined => cooldown === null && !isBeam(id) ? TOO_CHEAP : undefined;

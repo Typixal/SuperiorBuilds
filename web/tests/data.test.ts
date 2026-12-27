@@ -26,7 +26,7 @@ test('a ready build has everything its page shows', () => {
     cost: {points: 131, passives: 30, power: 1}, parts: [{name: 'Diamond War Sickle', share: expect.closeTo(0.923, 3)}, {name: 'Harvest'}, {}, {}],
   });
   expect(build.why).toHaveLength(3);
-  expect(build.ratings.map(r => [r.name, r.score])).toEqual([['Damage', 5], ['Toughness', 2.5], ['Healing', 5], ['Mobility', 3], ['Range', 1.5], ['Control', 1]]);
+  expect(build.ratings.map(r => [r.name, r.score])).toEqual([['Damage', 5], ['Toughness', 2.5], ['Healing', 5], ['Mobility', 2.5], ['Range', 1.5], ['Control', 2]]);
   expect(build.gear).toHaveLength(17);
   expect(build.gear[0]).toMatchObject({slot: 'Weapon', name: 'Diamond War Sickle', id: null, icon: expect.any(Number), gems: [{name: 'Ballast Gem'}, {name: "Brawler's Gem"}, {name: 'Gem of the Ravenous Blood Lord'}]});
   expect(build.gear[1]).toMatchObject({slot: 'Helmet', name: 'Deathmantle Hood', id: 'armory_rpgs:deathmantle_armor_head'});
