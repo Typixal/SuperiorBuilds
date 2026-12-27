@@ -1,0 +1,16 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 7px 12px;
+  border-radius: var(--r-control);
+  transition: background-color 150ms;
+}
+.row:hover { background: var(--up); }
+.row[aria-pressed='true'] { background: var(--sel); }
+.text { flex: 1; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.text b { display: block; font-weight: 600; }
+.text span { display: block; color: var(--mut); font-size: 13px; }
+.end { flex: none; text-align: right; }

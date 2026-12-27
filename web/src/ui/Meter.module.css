@@ -1,0 +1,8 @@
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.head b { font-weight: 700; }
+.head span { font-size: 14px; font-weight: 600; }
+.bars { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 6px 0 5px; }
+.bar { height: 8px; border-radius: 2px; overflow: hidden; background: var(--up); }
+.bar span { display: block; height: 100%; background: var(--ac); }
+.average { position: absolute; top: -3px; width: 2px; height: 14px; margin-left: -1px; background: var(--ink); }
+.why { color: var(--mut); font-size: 14px; line-height: 1.35; }

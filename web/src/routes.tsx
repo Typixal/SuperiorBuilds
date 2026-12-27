@@ -38,6 +38,8 @@ export const routes: RouteObject[] = [{
     soon('guides/:name', 'Guide'),
     soon('glossary', 'Glossary'),
 
+    // Shows every component. Only while developing; the finished site does not have it.
+    ...(import.meta.env.DEV ? [{path: 'dev/ui', lazy: async () => ({Component: (await import('./pages/Dev')).Dev})}] : []),
     {path: '*', element: <NotFound />},
   ],
 }];

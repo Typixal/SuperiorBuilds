@@ -24,3 +24,11 @@ button { padding: 0; border: 0; background: none; cursor: pointer; text-align: l
   line-height: 1.08;
   letter-spacing: -0.025em;
 }
+
+/* Only for screen readers. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The page stays still behind a sheet. */
+@media (max-width: 999px) {
+  html:has(dialog:modal) { overflow: hidden; }
+}

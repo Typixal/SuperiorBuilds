@@ -1,0 +1,4 @@
+/** 1530.4 as 1,530. */
+export const num = (value: number) => (Number.isFinite(value) ? (Math.round(value) || 0).toLocaleString('en-US') : '?');
+/** A share from 0 to 1 as 92%. */
+export const percent = (share: number) => `${num(share * 100)}%`;

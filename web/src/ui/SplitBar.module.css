@@ -1,0 +1,5 @@
+.bar { display: flex; gap: 1px; height: 8px; overflow: hidden; border-radius: 4px; background: var(--up); }
+.bar span { flex: 0 0 0; background: var(--fill); transition: flex-grow 600ms var(--ease); }
+.bar span:nth-child(2) { background: var(--mix1); }
+.bar span:nth-child(3) { background: var(--mix2); }
+.bar span:nth-child(4) { background: var(--mix3); }

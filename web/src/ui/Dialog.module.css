@@ -1,0 +1,22 @@
+.dialog {
+  width: calc(100% - 32px);
+  max-width: 640px;
+  max-height: calc(100dvh - 48px);
+  margin: 96px auto auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+}
+.dialog::backdrop { background: var(--shade); }
+.inside { padding: 20px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.head h2 { font-size: 20px; }
+
+@media (max-width: 999px), (max-height: 700px) {
+  .dialog { max-height: calc(100dvh - 32px); margin-top: 16px; }
+  .inside { padding: 16px; }
+}

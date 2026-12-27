@@ -1,0 +1,13 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--card);
+  color: var(--ink);
+  transition: border-color 150ms, transform 150ms;
+}
+.card:hover { border-color: var(--mut); transform: translateY(-2px); }
+.body { flex: 1; display: block; padding: 14px 15px 16px; }

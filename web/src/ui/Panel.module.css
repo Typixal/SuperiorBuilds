@@ -1,0 +1,10 @@
+.panel { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 12px; }
+.head h2 { font-size: 20px; }
+.aside { color: var(--mut); font-size: 14px; }
+.well { min-width: 0; padding: 16px 18px; border-radius: var(--r-panel); background: var(--well); }
+
+@media (max-width: 999px) {
+  .panel { padding: 16px; }
+  .well { padding: 14px; }
+}

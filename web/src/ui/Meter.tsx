@@ -1,0 +1,29 @@
+import css from './Meter.module.css';
+
+type Props = {
+  name: string;
+  /** From 0 to 5. */
+  score: number;
+  /** Shown in place of the score, such as "Strong". */
+  word?: string;
+  /** The reason, below the bar. */
+  why?: string;
+  /** Marks where the average is. */
+  average?: number;
+};
+
+export function Meter({name, score, word, why, average}: Props) {
+  const written = `${score} of 5`;
+  return (
+    <div className={css.meter}>
+      <div className={css.head}><b>{name}</b><span aria-hidden="true">{word ?? written}</span></div>
+      <div className={css.bars} role="meter" aria-label={name} aria-valuemin={0} aria-valuemax={5} aria-valuenow={score} aria-valuetext={word ? `${word}, ${written}` : written}>
+        {[0, 1, 2, 3, 4].map(n => (
+          <span key={n} className={css.bar}><span data-fill="" style={{width: `${Math.max(0, Math.min(1, score - n)) * 100}%`}} /></span>
+        ))}
+        {average !== undefined && <span className={css.average} style={{left: `${average * 20}%`}} />}
+      </div>
+      {why && <p className={css.why}>{why}</p>}
+    </div>
+  );
+}

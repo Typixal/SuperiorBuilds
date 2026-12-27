@@ -1,0 +1,21 @@
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  flex: none;
+  height: 42px;
+  padding: 0 15px;
+  border-radius: 22px;
+  background: var(--up);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms;
+}
+.chip span { margin-left: 3px; font-weight: 500; }
+.chip:hover { background: var(--line); }
+.chip[aria-pressed='true'] { background: var(--fill); color: var(--on); }
+.chip:disabled { opacity: 0.45; cursor: default; }
+
+@media (max-width: 999px) {
+  /* To the edges of the page, with room for the focus outline. */
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -6px -16px; padding: 6px 16px; }
+  .chip { height: 44px; }
+}

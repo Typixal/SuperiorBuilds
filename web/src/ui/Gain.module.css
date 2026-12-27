@@ -1,0 +1,4 @@
+.up, .down, .same { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.up { color: var(--good); }
+.down { color: var(--bad); }
+.same { color: var(--mut); }
