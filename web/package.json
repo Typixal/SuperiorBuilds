@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "data": "node ../tools/site-data.mjs",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "node tests/run.mjs",

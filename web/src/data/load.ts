@@ -1,0 +1,122 @@
+// The lists that tools/site-data.mjs works out in advance, so that a page needs neither the engine nor its catalog.
+
+type Icon = number | null;
+export type BuildKind = 'class' | 'pair' | 'mechanic' | 'guide';
+
+export type ReadyBuild = {
+  /** Its number for `readyBuild` in engine/client.ts. */
+  n: number;
+  slug: string;
+  name: string;
+  kind: BuildKind;
+  /** Only for guide builds: the name by which settings.json can hide it. */
+  guide?: string;
+  /** Class ids, the main class first. */
+  classes: string[];
+  dps: number;
+  cost: {points: number; passives: number; power: number};
+  why: string[];
+  strengths: string[];
+  weaknesses: string[];
+  ratings: {name: string; score: number; why: string}[];
+  /** What does the most damage, with its share from 0 to 1. */
+  parts: {name: string; share: number}[];
+  /** `id` is null for a weapon made of parts. */
+  gear: {slot: string; name: string; id: string | null; icon: Icon; gems: {name: string; id: string; rarity: string}[]; more: string[]}[];
+  skills: {class: string; list: {name: string; rank: number; icon: Icon}[]}[];
+  spells: {name: string; id: string; level: number; icon: Icon}[];
+  passives: {name: string; id: string; tree: string; keystone: boolean; points: number; icon: Icon}[];
+};
+
+export type ClassCard = {
+  id: string;
+  name: string;
+  color: string;
+  role: string;
+  weapon: string;
+  /** Who can play it. Empty if everyone can. */
+  lock: string;
+  pitch: string;
+  tags: string[];
+  icons: number[];
+  strengths: string[];
+  watchOut: string[];
+  /** Its ready build. */
+  build: string;
+};
+
+export type SkillNumbers = {
+  text: string;
+  bullets: string[];
+  /** A value at ranks 1 to 5. Empty where the pack does not say it or the effect starts later. */
+  values: {label: string; ranks: string[]}[];
+  extras: {rank: number; name: string; text: string; more: string[]}[];
+  choices: {rank: number; options: string[]}[];
+  choiceTexts: string[];
+  /** DPS added at ranks 1 to 5 in the ready build of the class. Null if it changes nothing. */
+  gains: number[] | null;
+  notes: string[];
+};
+export type ClassNumbers = {
+  /** The average of each rating over all classes. */
+  average: number[];
+  classes: Record<string, {
+    /** The class alone, in the gear of its ready build. */
+    dps: number;
+    place: number;
+    /** How many of its skills change the DPS. */
+    counted: number;
+    ratings: {name: string; score: number; why: string}[];
+    skills: Record<string, SkillNumbers>;
+  }>;
+};
+
+/** Ids to the ready builds that use them. A skill is `class|Skill`. */
+export type Usage = Record<'items' | 'spells' | 'passives' | 'skills' | 'gems' | 'affixes' | 'enchantments' | 'materials', Record<string, string[]>>;
+
+/** Text between backticks is code. */
+export type CommandGroup = {
+  title: string;
+  text: string;
+  commands: {command: string; text: string; careful?: true}[];
+  steps?: string[];
+  note?: string;
+  table?: {title: string; text: string; head: string[]; rows: string[][]};
+};
+export type Commands = {
+  intro: string[];
+  groups: CommandGroup[];
+  avoid: {title: string; text: string; items: string[]};
+  /** By class: the name of a skill to its id. Classes that the pack marks as preview are missing. */
+  skills: Record<string, Record<string, string>>;
+};
+
+export type Term = {name: string; type: string; text: string};
+
+export type SearchType = 'items' | 'spells' | 'skills' | 'passives' | 'classes' | 'builds' | 'gems' | 'affixes' | 'enchantments' | 'materials' | 'commands' | 'terms';
+/** `key` is the id, or what its address needs. */
+export type SearchRow = [name: string, sub: string, icon: Icon, key: string];
+
+export type Files = {
+  classes: ClassCard[];
+  builds: ReadyBuild[];
+  'class-numbers': ClassNumbers;
+  usage: Usage;
+  commands: Commands;
+  terms: Term[];
+  search: Record<SearchType, SearchRow[]>;
+};
+
+const files = new Map<string, Promise<unknown>>();
+
+/** Reads a list. Each is fetched once. */
+export function load<N extends keyof Files>(name: N): Promise<Files[N]> {
+  if (!files.has(name)) files.set(name, fetch(`/data/${name}.json`).then(answer => {
+    if (!answer.ok) throw Error(`This list could not be loaded (${answer.status}). Check your connection and try again.`);
+    return answer.json();
+  }).catch(error => {
+    files.delete(name);
+    throw error;
+  }));
+  return files.get(name) as Promise<Files[N]>;
+}
