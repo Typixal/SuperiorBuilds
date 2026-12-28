@@ -193,3 +193,14 @@ test.describe('on a phone', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });
+
+test('the panel says what the last change did, and undo turns it round', async ({page}) => {
+  await open(page, 'skills');
+  await mode(page, 'Advanced');
+  await expect(results(page).getByTestId('dps')).toHaveText('764');
+  await expect(results(page)).not.toContainText('from the last change');
+  await main(page).getByRole('button', {name: 'Clear skills'}).click();
+  await expect(results(page)).toContainText(/-\d+ DPS from the last change/);
+  await main(page).getByRole('button', {name: 'Undo', exact: true}).click();
+  await expect(results(page)).toContainText(/\+\d+ DPS from the last change/);
+});

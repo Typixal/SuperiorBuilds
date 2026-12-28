@@ -52,8 +52,23 @@ export function fixedIn(catalog: Catalog, whole: Part): PlaceIn[] {
   return rowsOf(catalog, whole).filter(({path}) => !path.length || path.join() === shape.join()).map(({path, part}) => ({name: partName(catalog, part!.id), path, part, options: [], needed: true}));
 }
 export const partName = (catalog: Catalog, id: string) => catalog.parts[id]?.name ?? id;
-/** The names of the parts that the player can choose. */
-export const extrasOf = (catalog: Catalog, whole: Part) => placesIn(catalog, whole).flatMap(({part}) => part ? [partName(catalog, part.id)] : []);
+/** The names of the parts that the player can choose, with the base only if it is not the usual one of this shape. */
+export function extrasOf(catalog: Catalog, whole: Part): string[] {
+  const shape = shapeOf(catalog, whole), own = shape?.path.length && shape.weapon.part.id !== whole.id;
+  return [...(own ? [whole.id] : []), ...placesIn(catalog, whole).flatMap(({part}) => part ? [part.id] : [])].map(id => partName(catalog, id));
+}
+
+/** The weapon on another base, such as a long handle. Parts that the new one cannot hold go, such as a grip of another length. */
+export function withBase(catalog: Catalog, whole: Part, id: string): Part {
+  const holds = ([key, part]: [string, Part]) => catalog.parts[id]?.slots.some(s => s.key === key && s.fits.includes(part.id));
+  return {...freshPart(catalog, id, whole.material), slots: structuredClone(Object.fromEntries(Object.entries(whole.slots).filter(holds)))};
+}
+/** The bases that leave a weapon its shape, with its own. None where the base itself is the shape. */
+export function basesFor(catalog: Catalog, whole: Part): string[] {
+  const shape = shapeOf(catalog, whole);
+  if (!shape?.path.length) return [];
+  return catalog.roots.filter(id => shapeOf(catalog, withBase(catalog, whole, id))?.weapon === shape.weapon);
+}
 
 // Changes. Each gives a new weapon.
 
@@ -103,6 +118,8 @@ export function reshape(catalog: Catalog, weapon: Weapon, old: Part): Part {
     if (!place || !place.options.includes(part.id) || (place.part?.id !== part.id && usual?.find(p => p.name === name)?.part?.id === part.id)) continue;
     next = withPart(catalog, next, place, part.id, part.material);
   }
+  // The same goes for a handle.
+  if (shape?.path.length && shape.weapon.part.id !== old.id && basesFor(catalog, next).includes(old.id)) next = withBase(catalog, next, old.id);
   return shapeOf(catalog, next)?.weapon === weapon ? next : fresh;
 }
 /** The weapon in every shape, by the id of the shape. Without a weapon they are all new. */

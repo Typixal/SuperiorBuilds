@@ -19,6 +19,7 @@ const MORE = [
   {name: 'Commands', to: '/commands', under: '/commands'},
   {name: 'Guides', to: '/guides/how-builds-work', under: '/guides'},
   {name: 'Glossary', to: '/glossary', under: '/glossary'},
+  {name: 'Your builds and backups', to: '/my-builds', under: '/my-builds'},
 ];
 
 /** The Builder has the result bar in place of the footer, and its steps have a header of their own on phones. */

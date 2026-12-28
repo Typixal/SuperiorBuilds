@@ -1,4 +1,7 @@
 .find { display: flex; flex-wrap: wrap; gap: 10px; }
 .find > :first-child { flex: 1 1 200px; }
 .count { margin-top: 10px; color: var(--mut); }
-.list { display: grid; margin: 0 -12px; }
+.list { display: grid; margin: 0 -12px; padding: 0; list-style: none; }
+.fits { display: flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.fits input { flex: none; width: 18px; height: 18px; accent-color: var(--ac); }
+.none { color: var(--mut); font-size: 14px; }

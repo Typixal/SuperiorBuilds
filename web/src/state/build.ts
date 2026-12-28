@@ -2,7 +2,7 @@
 import {useSyncExternalStore} from 'react';
 import {evaluate, summaries, tidy} from '../engine/client';
 import {history} from '../engine/logic.js';
-import {newId, saves} from '../engine/saves.js';
+import {newId, readBackup, saves} from '../engine/saves.js';
 import type {Build, Evaluation, Summary} from '../engine/types';
 import {edited, type Edit} from './edited';
 
@@ -23,6 +23,8 @@ type State = {
   /** For the build with the trial. `before` is the damage without the trial, and `was` all that is known about it.
    *  While `error` is set, this is the last good answer. */
   result: Evaluation & {before: number | null; was: Evaluation | null} | null;
+  /** By how much the last change that was kept has changed the damage. Null before the first one, and during a trial. */
+  moved: number | null;
   working: boolean;
   /** What the engine said when it could not work out the build. */
   error: string | null;
@@ -40,7 +42,7 @@ const OPEN = 'sb:open', SAVE_AFTER = 250;
 const BLOCKED = 'This browser blocks storage for this site, so nothing is saved. Copy the build code to keep your build.';
 
 const NOTHING: State = {
-  build: null, trial: null, result: null, working: false, error: null, saved: false, notSaved: null, canUndo: false, canRedo: false, loading: false,
+  build: null, trial: null, result: null, moved: null, working: false, error: null, saved: false, notSaved: null, canUndo: false, canRedo: false, loading: false,
 };
 let state: State = {...NOTHING, loading: true};
 const listeners = new Set<() => void>();
@@ -106,26 +108,69 @@ export async function savedBuilds(): Promise<{builds: Summary[]; message: string
   return {builds: rows.filter(row => !row.damaged), message: own.message()};
 }
 
-export async function openSaved(id: string) {
+/** A saved build, ready for the engine. */
+export async function readSaved(id: string): Promise<Build> {
   const {builds: [build]} = await tidy([own.get(id)]);
   if (!build) throw Error('That build could not be read.');
+  return build;
+}
+export async function openSaved(id: string) {
+  const build = await readSaved(id);
   begin(build, true);
   remember(build, true);
 }
 
-let looked = false;
+// The saved builds can be changed without opening them. All of these know about the open one.
+
+/** The page may be reading the build that was open before, so it has to read it anew. */
+function again() {
+  if (state.loading) void reopen();
+}
+export function renameSaved(id: string, name: string) {
+  if (state.build?.id !== id) {
+    own.rename(id, name);
+    return again();
+  }
+  change(b => { b.name = name; });
+  save();
+}
+/** Adds a copy, with the last changes if the build is open. */
+export function copySaved(id: string) {
+  save();
+  own.copy(id);
+}
+export function removeSaved(id: string) {
+  // The open one would save itself again with its next change.
+  if (state.build?.id === id) close();
+  own.remove(id);
+  again();
+}
+/** The text of a file with all saved builds. */
+export function backup(): string {
+  save();
+  return own.backup();
+}
+/** Adds the builds of a backup, or of the desktop app's builds.json, and never replaces one. `known` were there already, and `skipped` could not be read. */
+export async function restore(text: string): Promise<{added: number; known: number; skipped: number}> {
+  const {builds, skipped} = await tidy(readBackup(text));
+  save();
+  return {...own.add(builds), skipped};
+}
+
+let looked = false, tries = 0;
 /** After a reload: the build this tab had open, otherwise the last saved one. */
 async function reopen() {
   looked = true;
+  const mine = ++tries;
   const last = remembered(), found = last ? [last.build] : own.list();
   try {
     const {builds: [build]} = found.length ? await tidy(found) : {builds: []};
-    if (!state.loading) return;
+    if (!state.loading || mine !== tries) return;
     if (!build) return set({loading: false});
     begin(build, last?.saved ?? true);
     if (!last) remember(build, true);
   } catch (error) {
-    if (state.loading) set({loading: false, error: words(error)});
+    if (state.loading && mine === tries) set({loading: false, error: words(error)});
   }
 }
 
@@ -145,6 +190,8 @@ export function answer(build: Build): Promise<Evaluation> {
 }
 
 let newest = 0;
+/** The last kept build that was worked out, to tell what the next change does. */
+let settled: {build: Build; dps: number; moved: number | null} | null = null;
 async function workOut() {
   const {build, trial} = state, mine = ++newest;
   if (!build) return;
@@ -153,7 +200,9 @@ async function workOut() {
     // Without the trial the build may be one that the engine cannot work out. The trial can still be shown then.
     const before = trial && answer(build).catch(() => null);
     const now = await answer(trial?.build ?? build), was = await before || null, result = {...now, before: was?.report.dps ?? null, was};
-    if (mine === newest) set({result, working: false, error: null});
+    if (mine !== newest) return;
+    if (!trial && settled?.build !== build) settled = {build, dps: now.report.dps, moved: settled && now.report.dps - settled.dps};
+    set({result, moved: trial ? null : settled!.moved, working: false, error: null});
   } catch (error) {
     if (mine === newest) set({working: false, error: words(error)});
   }
@@ -268,6 +317,7 @@ function begin(build: Build, saved = false) {
   steps = history();
   steps.add(build);
   earlier = [];
+  settled = null;
   state = {...NOTHING, saved, notSaved: state.notSaved};
   show(build);
   void workOut();

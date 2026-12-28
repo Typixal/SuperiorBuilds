@@ -1,5 +1,5 @@
 // What a slot for a weapon shows: the side that is open, and the shapes, materials and parts to choose from.
-import {BASIC, doesOf, materialsOf, partName, samePart, withPart, type PlaceIn} from '../../data/parts';
+import {BASIC, basesFor, doesOf, materialsOf, partName, samePart, withBase, withPart, type PlaceIn} from '../../data/parts';
 import {fold, weaponGroups, withMaterial} from '../../engine/logic.js';
 import type {Catalog, Gear, Material, Part, Weapon} from '../../engine/types';
 import type {Gains} from './choices';
@@ -59,5 +59,13 @@ export function partRow(catalog: Catalog, whole: Part, place: PlaceIn, gains: Ga
   const none: PartOption[] = place.needed ? [] : [{id: null, name: 'None', does: 'Leaves this place empty', gain: gains?.[optionKey(place, null)], on: !place.part, whole: place.part ? withPart(catalog, whole, place, null) : whole}];
   return [...options, ...none];
 }
+export const baseKey = (id: string) => `base ${id}`;
+/** What the base of a weapon is called, such as its handle. */
+export const baseName = (id: string) => id.startsWith('bow_handle') ? 'Arrow rest' : id.startsWith('handle') ? 'Handle' : 'Base';
+/** The other bases that a weapon can have, best first, with its own. */
+export const baseRow = (catalog: Catalog, whole: Part, gains: Gains | undefined): PartOption[] => basesFor(catalog, whole).map((id): PartOption => {
+  const next = whole.id === id ? whole : withBase(catalog, whole, id);
+  return {id, name: partName(catalog, id), does: doesOf(catalog, next, id), gain: gains?.[baseKey(id)], on: next === whole, whole: next};
+}).sort((a, b) => gains ? shown(b.gain) - shown(a.gain) || a.name.localeCompare(b.name) : 0);
 /** Every other weapon that one new part would make, by `optionKey`. */
 export const partWholes = (catalog: Catalog, whole: Part, places: PlaceIn[]): Record<string, Part> => Object.fromEntries(places.flatMap(place => partRow(catalog, whole, place, undefined).map(o => [optionKey(place, o.id), o.whole])));

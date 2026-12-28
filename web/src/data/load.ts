@@ -26,6 +26,9 @@ export type BuildSheet = {
   /** Small passive nodes, such as "3 × +0.1 to Pet Armor". */
   small: string[];
   elixirs: {name: string; icon: Icon}[];
+  /** Only there if the build has some. `extra` are stats typed in by hand, such as "+20% Attack damage". */
+  pets?: string[];
+  extra?: string[];
 };
 
 export type ReadyBuild = BuildSheet & {

@@ -1,5 +1,6 @@
 // What a build page shows of a build. tools/site-data.mjs uses it for the ready builds, and the page itself for a build from a link.
 import type {Build, Catalog, Evaluation, Gear} from '../engine/types';
+import {petsOf, writeBonus} from './extras';
 import {wornIn} from './gear';
 import type {BuildSheet} from './load';
 import {partsName, specialsOf} from './parts';
@@ -22,6 +23,7 @@ export function sheetOf(catalog: Catalog, build: Build, {report, analysis, cost}
       enchants: gear.enchants.map(e => `${name(catalog.enchants, e.id)} ${e.level}`),
     }] : [];
   }
+  const pets = petsOf(build);
   // The engine names some weapons after another of their parts.
   const called = (part: string) => build.weapon.parts && part === report.weapon.name ? partsName(catalog, build.weapon.parts) : part;
   return {
@@ -59,5 +61,7 @@ export function sheetOf(catalog: Catalog, build: Build, {report, analysis, cost}
     }),
     small: Object.entries(build.small).filter(([, count]) => count).map(([id, count]) => `${count} × ${name(catalog.small, id)}`),
     elixirs: build.elixirs.map(id => ({name: name(catalog.elixirs, id), icon: catalog.elixirs.find(e => e.id === id)?.icon ?? null})),
+    ...(pets.length && {pets}),
+    ...(build.extra.length && {extra: build.extra.map(writeBonus)}),
   };
 }

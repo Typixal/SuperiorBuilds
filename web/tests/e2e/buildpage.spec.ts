@@ -183,3 +183,13 @@ test.describe('on a phone', () => {
     await expect(main(page).getByRole('heading', {level: 2})).toHaveText(['Why it works', 'Good at', 'Watch out for', 'How it plays', 'Where the damage comes from', 'Gear', 'Skills', 'Spells', 'Passives', 'Elixirs']);
   });
 });
+
+test('pets and extra stats that count in the damage of a shared build show too', async ({page}) => {
+  await page.goto(await link(page, 0, "b.stacks['Pet: Crow'] = 1; b.extra.push({attr: 'Armor', op: '+', v: 5})"));
+  await expect(part(page, 'Pets')).toContainText('Crow');
+  await expect(part(page, 'Extra stats')).toContainText('+5 Armor');
+  await page.goto('/builds/execution-chain');
+  await expect(part(page, 'Elixirs')).toBeVisible();
+  await expect(part(page, 'Pets')).toHaveCount(0);
+  await expect(part(page, 'Extra stats')).toHaveCount(0);
+});

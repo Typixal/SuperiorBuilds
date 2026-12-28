@@ -17,7 +17,7 @@ import {adds, DEFAULT_MATERIAL, partsRanking, shapeNote, shapeRanking} from './c
 import css from './MakeWeapon.module.css';
 import {handRows} from './results';
 import {gearIn, type Slot} from './slots';
-import {materialTiles, optionKey, partRow, partWholes, shapeGroups, shapeKinds, type Make} from './weapon';
+import {baseKey, baseName, baseRow, materialTiles, optionKey, partRow, partWholes, shapeGroups, shapeKinds, type Make, type PartOption} from './weapon';
 
 type Hand = Slot & {on: 'weapon' | 'offhand'};
 
@@ -45,10 +45,12 @@ export function MakeWeapon({slot, build, catalog, make, onMake, advanced}: {slot
   const fixed = useMemo(() => whole && advanced ? fixedIn(catalog, whole) : [], [catalog, whole, advanced]), on = slot.on, filled = places.filter(p => p.part);
 
   const shapes = shapeRanking(catalog, on, whole ? undefined : stuff), all: Place = {kind: 'material', on, path: [], whole: true}, parts = partsRanking('parts', on, now => now ? partWholes(catalog, now, placesIn(catalog, now)) : {});
+  // The base has no other part of its kind in Simple, so its choices are ranked apart, after the rest.
+  const bases = partsRanking('bases', on, now => now ? Object.fromEntries(baseRow(catalog, now, undefined).map(o => [baseKey(o.id!), o.whole])) : {}), more = make === 'parts' && advanced && !!whole;
   const ofPart = (p: PlaceIn): Place => ({kind: 'material', on, path: p.path}), ranking: Ranking | null = make === 'shape' ? shapes : !whole ? null : make === 'material' ? all : parts;
-  const gains = useGains(build, [...(ranking ? [ranking] : []), ...(make === 'parts' && advanced ? [...filled, ...fixed].map(ofPart) : [])]);
+  const gains = useGains(build, [...(ranking ? [ranking] : []), ...(more ? [bases, ...[...filled, ...fixed].map(ofPart)] : [])]);
   // With a new weapon in the slot, the numbers of the last one say nothing about it.
-  const found = ranking && gains.all(`${slot.key} ${make}`, [ranking]), now = found?.gains[0], old = found?.old || undefined, broken = ranking && gains.error(ranking);
+  const found = ranking && gains.all(`${slot.key} ${make}`, [ranking]), now = more && found ? {...found.gains[0], ...gains.all(`${slot.key} bases`, [bases])?.gains[0]} : found?.gains[0], old = found?.old || undefined, broken = ranking && gains.error(ranking);
 
   const put = (next: Part) => (b: Build) => equipParts(gearIn(b, slot), structuredClone(next));
   function choose(id: string, next: Part, label: string) {
@@ -104,6 +106,8 @@ function lookAtPart(catalog: Catalog, whole: Part, places: PlaceIn[], id: string
     const option = partRow(catalog, whole, place, undefined).find(o => optionKey(place, o.id) === id);
     if (option) return {id, whole: option.whole, text: option.id ? `${option.name}: ${option.does}.` : `No ${place.name.toLowerCase()}.`};
   }
+  const base = baseRow(catalog, whole, undefined).find(o => baseKey(o.id!) === id);
+  if (base) return {id, whole: base.whole, text: `${base.name}: ${base.does}.`};
   return null;
 }
 
@@ -164,7 +168,9 @@ function Materials({catalog, whole, now, old, stuff, onStuff, choice, change, st
 }
 
 function Parts({catalog, whole, now, old, places, fixed, stuffOf, choice, change, stopAt, choose}: View & {places: PlaceIn[]; /** In Advanced: the parts that belong to the shape. */ fixed: PlaceIn[]; /** In Advanced: what each material would do for the part in a place. */ stuffOf?: (place: PlaceIn) => Record<string, number>}) {
-  const rows = useMemo(() => places.map(place => ({place, options: partRow(catalog, whole!, place, now)})), [catalog, whole, places, now]), stop = stopAt(rows.flatMap(({place, options}) => options.map(o => optionKey(place, o.id))));
+  const rows = useMemo(() => places.map(place => ({place, options: partRow(catalog, whole!, place, now)})), [catalog, whole, places, now]), bases = useMemo(() => stuffOf ? baseRow(catalog, whole!, now) : [], [catalog, whole, !stuffOf, now]);
+  const stop = stopAt([...rows.flatMap(({place, options}) => options.map(o => optionKey(place, o.id))), ...bases.map(o => baseKey(o.id!))]);
+  const line = (id: string, o: PartOption, label: string) => <button key={id} {...choice(id, o.on, () => { if (!o.on) choose(id, o.whole, label); }, id === stop)} className={css.line}><span><b>{o.name}</b> <span>{o.does}</span></span> {change(id, o.on)}</button>;
   const none = !rows.length && <p className={css.none}>This shape has no parts to choose.</p>;
   if (none && !fixed.length) return none;
   return (
@@ -175,19 +181,20 @@ function Parts({catalog, whole, now, old, places, fixed, stuffOf, choice, change
           <h4>{place.name} <span>{place.part ? partName(catalog, place.part.id) : 'None'}</span></h4>
           {stuffOf && place.part && <Stuff {...{catalog, whole: whole!, place, choose}} part={place.part} gains={stuffOf(place)} />}
           <div className={css.pairs}>
-            {options.map(o => {
-              const id = optionKey(place, o.id);
-              return <button key={id} {...choice(id, o.on, () => { if (!o.on) choose(id, o.whole, o.id ? o.name : `no ${place.name.toLowerCase()}`); }, id === stop)} className={css.line}><span><b>{o.name}</b> <span>{o.does}</span></span> {change(id, o.on)}</button>;
-            })}
+            {options.map(o => line(optionKey(place, o.id), o, o.id ? o.name : `no ${place.name.toLowerCase()}`))}
           </div>
         </section>
       ))}
-      {stuffOf && fixed.map(place => (
-        <section key={`fixed ${place.path}`} role="group" aria-label={place.name}>
-          <h4>{place.name} <span>Part of the shape</span></h4>
-          <Stuff {...{catalog, whole: whole!, place, choose}} part={place.part!} gains={stuffOf(place)} />
-        </section>
-      ))}
+      {stuffOf && fixed.map(place => {
+        const other = !place.path.length && bases.length > 1, name = other ? baseName(place.part!.id) : place.name;
+        return (
+          <section key={`fixed ${place.path}`} role="group" aria-label={name}>
+            <h4>{name} <span>{other ? place.name : 'Part of the shape'}</span></h4>
+            <Stuff {...{catalog, whole: whole!, place, choose}} part={place.part!} gains={stuffOf(place)} />
+            {other && <div className={css.pairs}>{bases.map(o => line(baseKey(o.id!), o, o.name))}</div>}
+          </section>
+        );
+      })}
     </div>
   );
 }

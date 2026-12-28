@@ -59,6 +59,12 @@ export function saves(storage) {
       const build = get(id);
       return write({...build, id: newId(), name: build.name + ' (copy)'});
     },
+    /** Nothing else changes, so the build also keeps its place in the list. */
+    rename: (id, name) => {
+      const entry = read(id);
+      if (!entry) throw Error(GONE);
+      return write({...entry.build, name}, entry.at);
+    },
     remove: id => {
       if (storage.getItem(BUILD + id) === null) throw Error(GONE);
       storage.removeItem(BUILD + id);

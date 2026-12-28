@@ -129,6 +129,8 @@ function Parts({sheet, classes}: {sheet: BuildSheet; classes: ClassCard[]}) {
         {sheet.small.length > 0 && <p className={css.nodes}>Small nodes: {sheet.small.join(', ')}</p>}
       </Panel>}
       {sheet.elixirs.length > 0 && <Panel title="Elixirs"><ul className={css.grid}>{sheet.elixirs.map(e => <Thing key={e.name} icon={e.icon} name={e.name} />)}</ul></Panel>}
+      {sheet.pets && <Panel title="Pets"><p>{sheet.pets.join(', ')}</p></Panel>}
+      {sheet.extra && <Panel title="Extra stats"><p className={css.quiet}>Added by hand, such as buffs from food or friends.</p><p>{sheet.extra.join(', ')}</p></Panel>}
     </>
   );
 }

@@ -1,7 +1,7 @@
 // What the item browser shows: everything for one place for gear, or all spells, or all passives.
 import {manaAt, passiveText} from '../../data/picks';
 import type {Build, Catalog, Place} from '../../engine/types';
-import {choicesFor, GROUPS, placesOf, type Choice, type Gains} from './choices';
+import {choicesFor, factsOf, GROUPS, placesOf, type Choice, type Gains} from './choices';
 import {pickChoices, PICKS, takeOut, type PickKind} from './picks';
 import {browseTitle, gearIn, inHand, slotAt} from './slots';
 
@@ -31,7 +31,18 @@ export type Shelf = {
   note?: string;
 };
 
-const NAMED = {name: 'Name or mod', of: ({name, mod, kind}: Choice) => `${name} ${mod} ${kind}`}, MODS = {name: 'Mod', any: 'Any mod'}, BEST = {best: 'Best for this build'}, NAME = {name: 'Name'};
+const effects = new WeakMap<object, string>();
+/** The bonuses of an item and what it does, or what a spell does. */
+function effectOf(choice: Choice): string {
+  const what = choice.item ?? choice.spell;
+  if (!what) return '';
+  const known = effects.get(what);
+  if (known !== undefined) return known;
+  const text = [...choice.item?.stats.map(s => s.text) ?? [], factsOf(choice).text].join(' ');
+  effects.set(what, text);
+  return text;
+}
+const NAMED = {name: 'Name, mod or effect', of: (c: Choice) => `${c.name} ${c.mod} ${c.kind} ${effectOf(c)}`}, MODS = {name: 'Mod', any: 'Any mod'}, BEST = {best: 'Best for this build'}, NAME = {name: 'Name'};
 
 function gearShelf(build: Build, at: string | null): Shelf {
   const slot = slotAt(build, at), hand = inHand(slot), armor = slot.on === 'armor', gear = gearIn(build, slot);
@@ -52,7 +63,7 @@ function pickShelf(build: Build, of: PickKind): Shelf {
     sorts: {...BEST, ...NAME}, swaps: false, remove: {name: 'Take out', run: (b: Build, {id}: Choice) => takeOut(b, of, id)},
   };
   return of === 'spells' ? {
-    ...both, groups: {name: 'School', order: []}, mods: MODS, search: {...NAMED, name: 'Name, school or mod'},
+    ...both, groups: {name: 'School', order: []}, mods: MODS, search: {...NAMED, name: 'Name, school or effect'},
     columns: [{name: 'School', look: 'left', of: c => c.kind}, {name: 'Cooldown', of: ({spell}) => spell?.cooldown == null ? null : `${spell.cooldown}s`}, {name: 'Mana', of: ({spell}) => spell && manaAt(spell, spell.max)}],
   } : {
     ...both, groups: {name: 'Tree', order: []}, mods: {name: 'Cost', any: 'Any cost'}, search: {name: 'Name or effect', of: c => `${c.name} ${c.kind} ${c.node ? passiveText(c.node) : ''}`},

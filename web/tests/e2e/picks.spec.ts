@@ -188,14 +188,14 @@ test('all spells are in the browser, with school and mod, and more than one can 
   await main(page).getByRole('row').nth(1).click();
   await details(page).getByRole('button', {name: 'Add to build'}).click();
   await expect(results(page)).toContainText('+19 with Bloodmark');
-  await main(page).getByRole('searchbox', {name: 'Name, school or mod'}).fill('no such thing');
+  await main(page).getByRole('searchbox', {name: 'Name, school or effect'}).fill('no such thing');
   await expect(main(page).getByText('No spell fits all of that.')).toBeVisible();
   await main(page).getByRole('button', {name: 'Clear the filters'}).click();
   await main(page).getByRole('radio', {name: 'Cards'}).click();
-  await main(page).getByRole('searchbox', {name: 'Name, school or mod'}).fill('blood rush');
+  await main(page).getByRole('searchbox', {name: 'Name, school or effect'}).fill('blood rush');
   await main(page).getByRole('button', {name: /^Blood Rush/}).click();
   await expect(details(page)).toContainText('This spell deals no damage itself.');
-  await main(page).getByRole('searchbox', {name: 'Name, school or mod'}).fill('');
+  await main(page).getByRole('searchbox', {name: 'Name, school or effect'}).fill('');
   await main(page).getByRole('button', {name: /^Solar Chorus/}).click(long);
   await details(page).getByRole('button', {name: 'Add to build'}).click();
   await expect.poll(async () => (await saved(page))?.spells.length, 'the first one is kept').toBe(6);
@@ -207,7 +207,7 @@ test('all spells are in the browser, with school and mod, and more than one can 
 test('a spell without a cooldown is in the browser, last and not ranked, and can be added', async ({page}) => {
   await open(page, 'spells/browse');
   await expect(main(page).getByText(/^\d+ spells?/)).toContainText('raise your DPS', long);
-  await main(page).getByRole('searchbox', {name: 'Name, school or mod'}).fill('echoing blood strikes');
+  await main(page).getByRole('searchbox', {name: 'Name, school or effect'}).fill('echoing blood strikes');
   await expect(main(page).getByRole('button', {name: /^Echoing Blood Strikes/})).toHaveText(/^Echoing Blood Strikes\s*Blood, .*Not ranked$/);
   await expect(details(page)).toContainText('Not ranked. The pack data has no cooldown for this spell, so nobody can say how much damage it adds.');
   await main(page).getByRole('button', {name: 'Add to build'}).click();
@@ -304,4 +304,10 @@ test.describe('on a phone', () => {
     await main(page).getByRole('link', {name: 'Back to passives'}).tap();
     await expect(card(page, 'Vampiric Oath', 'passives')).toBeVisible();
   });
+});
+
+test('the browser also finds spells by what they do', async ({page}) => {
+  await open(page, 'spells/browse');
+  await main(page).getByRole('searchbox', {name: 'Name, school or effect'}).fill('teleport');
+  await expect(main(page).getByRole('status').first()).not.toContainText(/^0 spells/, {timeout: 30000});
 });

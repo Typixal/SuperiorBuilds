@@ -4,6 +4,7 @@ import {numberRows, switchTo} from '../../engine/logic.js';
 import type {Build, Stack, Target} from '../../engine/types';
 import {useBuild} from '../../state/build';
 import {usePrefs} from '../../state/prefs';
+import {Gain} from '../../ui/Gain';
 import {Icon} from '../../ui/Icon';
 import {Meter} from '../../ui/Meter';
 import {num, percent, shareOf} from '../../ui/number';
@@ -23,7 +24,7 @@ const ROLLS = [{value: 'low', name: 'Lowest'}, {value: 'middle', name: 'Middle'}
 
 /** The results in full, from top to bottom: what the bar shows, and then every number the engine has for the build. */
 export function ResultsPanel({aim, onHide, onGo}: {aim?: Aim | null; onHide: () => void; /** After a press on something that leads to another page. */ onGo?: () => void}) {
-  const {build: kept, trial, result, adjust, error} = useBuild(), {folds, setFolds} = usePrefs(), {list: catalog} = useList(lists.catalog), narrow = useNarrow(), dim = useDim();
+  const {build: kept, trial, result, moved, adjust, error} = useBuild(), {folds, setFolds} = usePrefs(), {list: catalog} = useList(lists.catalog), narrow = useNarrow(), dim = useDim();
   const hide = useRef<HTMLButtonElement>(null), fix = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (aim === 'fix') setFolds({fix: true});
@@ -114,6 +115,7 @@ export function ResultsPanel({aim, onHide, onGo}: {aim?: Aim | null; onHide: () 
         {report && <p className={`${css.quiet} ${dim ?? ''}`}>
           {burstWas && burstWas !== burst && <>{burstWas} <Arrow /> </>}{burst} DPS in the first 10 seconds
           {group && <><br />{groupWas && groupWas !== group && <>{groupWas} <Arrow /> </>}{group} DPS on the whole group</>}
+          {moved !== null && <><br /><Gain value={moved} unit /> from the last change</>}
         </p>}
         <TrialLine />
         <div className={css.select}><Select named label="Target" value={String(preset)} onChange={value => setTarget(targets[+value] ?? {})} options={[...targets.map((t, n) => ({value: String(n), name: t.armor ? `${t.name}, ${t.armor} armor` : t.name})), {value: '-1', name: CUSTOM}]} /></div>

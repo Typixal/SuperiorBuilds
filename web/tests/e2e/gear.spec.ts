@@ -139,7 +139,7 @@ test('items with a doubtful DPS come last and say so', async ({page}) => {
   const cards = main(page).getByRole('button', {name: /DPS/});
   await expect(cards.first()).toContainText('Ghost Pirat Cutlass', long);
   await expect(main(page).getByText('Creative Mode only')).toHaveCount(0);
-  await main(page).getByRole('searchbox', {name: 'Name or mod'}).fill('glass sword');
+  await main(page).getByRole('searchbox', {name: 'Name, mod or effect'}).fill('glass sword');
   await expect(cards.first()).toContainText(/Glass Sword.*Creative Mode only/);
   await expect(details(page)).toContainText('Creative Mode only. Its own text in the pack says so.');
 });
@@ -162,7 +162,7 @@ test('the browser filters by kind and mod, shows a table, and leads back to the 
   await expect(main(page).getByRole('row').nth(1)).toContainText('Ice and Fire', long);
   await main(page).getByRole('row').nth(2).click();
   await expect(main(page).getByRole('row').nth(2).getByRole('button')).toHaveAttribute('aria-pressed', 'true');
-  await main(page).getByRole('searchbox', {name: 'Name or mod'}).fill('no such thing');
+  await main(page).getByRole('searchbox', {name: 'Name, mod or effect'}).fill('no such thing');
   await expect(main(page).getByText('No item fits all of that.')).toBeVisible();
   await main(page).getByRole('button', {name: 'Clear the filters'}).click();
   await expect(count).toContainText('703 items');
@@ -353,4 +353,55 @@ test.describe('on a phone', () => {
     await main(page).getByRole('link', {name: 'Back to gear'}).tap();
     await expect(main(page).getByRole('button', {name: /^Helmet/})).toHaveAttribute('aria-pressed', 'true');
   });
+});
+
+test('the browser also finds items by what they do, those with the word in their name first', async ({page}) => {
+  await open(page, 'gear/browse?slot=ring-1');
+  const count = main(page).getByText(/raises? your DPS/), cards = main(page).getByRole('button', {name: /DPS/});
+  await expect(count).toBeVisible(long);
+  await main(page).getByRole('searchbox', {name: 'Name, mod or effect'}).fill('cooldown');
+  await expect(count).not.toContainText(/^0 items/);
+  await cards.first().click();
+  await expect(details(page)).toContainText(/cooldown/i);
+});
+
+test('Advanced can also show affixes that do not fit, and order them by name', async ({page}) => {
+  await open(page, 'gear?slot=weapon&make=ready');
+  await advanced(page);
+  await details(page).getByRole('region', {name: /^Affixes/}).getByRole('button', {name: 'Add an affix'}).click();
+  const window = page.getByRole('dialog'), count = window.getByRole('status'), all = window.getByRole('list').getByRole('button');
+  await expect(count).toContainText(/found/, long);
+  const some = parseInt(await count.innerText());
+  await window.getByRole('checkbox', {name: 'Only what fits'}).uncheck();
+  await expect(count).not.toContainText(`${some} found`);
+  await window.getByRole('combobox', {name: 'Order'}).selectOption('By name');
+  const names = (await all.locator('b').allInnerTexts());
+  expect(names).toEqual(names.toSorted((a, b) => a.localeCompare(b)));
+  await expect(all.filter({hasText: 'Does not fit'}).first()).toBeVisible();
+});
+
+test('an affix by keyboard alone', async ({page}) => {
+  await open(page, 'gear?slot=hands-1');
+  await advanced(page);
+  await details(page).getByRole('region', {name: /^Affixes/}).getByRole('button', {name: 'Add an affix'}).press('Enter');
+  const window = page.getByRole('dialog'), rows = window.getByRole('list').getByRole('button');
+  await expect(rows.first()).toBeVisible(long);
+  await expect(window.getByRole('searchbox')).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(rows.first()).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(rows.nth(1)).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  await expect(window.getByRole('searchbox')).toBeFocused();
+  await page.keyboard.type('fierce');
+  await expect(rows.first()).toContainText('Fierce');
+  await page.keyboard.press('Enter');
+  await expect(window).toHaveCount(0);
+  await expect.poll(async () => (await saved(page))?.curios.find((c: {slot: string}) => c.slot === 'hands').gear.affixes.length).toBe(1);
+});
+
+test('a slot says how many gems, affixes and enchantments are on the item', async ({page}) => {
+  await open(page, 'gear', {change: "b.armor[3].enchants = [{id: 'minecraft:unbreaking', level: 3}]"});
+  await expect(main(page).getByRole('button', {name: /^Boots/})).toHaveAttribute('title', /1 enchantment$/);
 });

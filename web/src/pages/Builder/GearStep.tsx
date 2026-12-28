@@ -208,13 +208,14 @@ type PlaceProps = {slot: Slot; gear: Gear; catalog: Catalog; look: Look; small: 
 function Place({slot, gear, catalog, look, small, selected, gain, old, warning, onClick}: PlaceProps) {
   const worn = wornIn(catalog, gear), [size, pad] = PICTURE[small && look === 'row' ? 'small' : look], stones = worn && look !== 'curio' ? [...gear.affixes, ...gear.gems] : [], fresh = useNew(worn?.name);
   const change = gain !== undefined && <span className={old ? `${css.gain} ${css.old}` : css.gain}><Gain value={gain} /><span className="sr"> DPS with the best swap</span></span>;
+  const some = (n: number, one: string, many = `${one}s`) => n ? [`${n} ${n === 1 ? one : many}`] : [], holds = worn ? [...some(gear.affixes.length, 'affix', 'affixes'), ...some(gear.gems.length, 'gem'), ...some(gear.enchants.length, 'enchantment')].join(', ') : '';
   return (
-    <button type="button" className={`${css.place} ${css[look]}`} aria-pressed={selected} onClick={onClick}>
+    <button type="button" title={holds || undefined} className={`${css.place} ${css[look]}`} aria-pressed={selected} onClick={onClick}>
       <span className={css.pic} style={{width: size, height: size}}>
         {worn ? <span key={worn.name} className={fresh ? css.drop : undefined}><Sprite icon={worn.icon} name={worn.name} size={size - 2 * pad} bare /></span> : <Icon name="plus" size={20} />}
       </span>
       <span className={css.name}>
-        <span>{slot.label}{stones.length > 0 && <span className={css.stones} title={`${gear.gems.length} gems, ${gear.affixes.length} affixes`}>{stones.map((s, n) => <i key={n} style={{background: `var(--${s.rarity})`}} />)}</span>}{look === 'curio' && <> {change}</>}</span> <b>{worn?.name ?? 'Empty'}</b>
+        <span>{slot.label}{stones.length > 0 && <span className={css.stones}>{stones.map((s, n) => <i key={n} style={{background: `var(--${s.rarity})`}} />)}</span>}{look === 'curio' && <> {change}</>}</span> <b>{worn?.name ?? 'Empty'}</b>
         {warning && <> <em>{warning}</em></>}
       </span>
       {look !== 'curio' && <> {change}</>}

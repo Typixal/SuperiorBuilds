@@ -1,5 +1,5 @@
 import {expect, test} from 'vitest';
-import {BASIC, doesOf, extrasOf, fixedIn, freshWeapon, materialsOf, partsName, placesIn, reshape, shapeOf, withPart, withStuff, type PlaceIn} from '../src/data/parts';
+import {BASIC, basesFor, doesOf, extrasOf, fixedIn, freshWeapon, materialsOf, partsName, placesIn, reshape, shapeOf, withBase, withPart, withStuff, type PlaceIn} from '../src/data/parts';
 import {withMaterial} from '../src/engine/logic.js';
 import type {Build, Part} from '../src/engine/types';
 import {catalog, evaluate, rank, readyBuild} from './engine/real';
@@ -174,4 +174,34 @@ test('materials that nothing in the weapon can take are left out', () => {
   expect(materialsOf(catalog, sickle).map(m => m.id)).not.toContain('string');
   expect(materialsOf(catalog, fresh('Bow')).map(m => m.id)).toContain('string');
   expect(new Set(materialsOf(catalog, sickle).map(m => m.id))).toEqual(new Set(Object.keys(rank(chain, {kind: 'material', on: 'weapon', path: [], whole: true}))));
+});
+
+test('another handle keeps the blade and the parts that fit, and the engine counts it', () => {
+  expect(basesFor(catalog, crossed).map(id => catalog.parts[id]!.name)).toEqual(['Bastion Handle', 'Counterweight Handle', 'Long Handle', 'Balanced Handle', 'Polearm Handle', 'Short Handle', 'Twin Handle']);
+  const long = withBase(catalog, crossed, 'handle_long');
+  expect(long).toEqual({...crossed, id: 'handle_long'});
+  expect(partsName(catalog, long)).toBe('Diamond War Sickle');
+  expect(dps(long)).not.toBe(dps(crossed));
+  expect(crossed.id, 'nothing is changed in place').toBe('handle_normal');
+  expect(extrasOf(catalog, long)).toContain('Long Handle');
+  expect(extrasOf(catalog, crossed)).not.toContain('Balanced Handle');
+  expect(withBase(catalog, crossed, 'handle_twin').slots, 'a pommel that does not fit goes').toEqual(sickle.slots);
+  expect(withBase(catalog, withStuff(sickle, [], 'gold'), 'handle_twin').material).toBe('gold');
+});
+
+test('every handle leaves each weapon its shape, and a base that is the shape has no other', () => {
+  for (const w of catalog.weapons) {
+    const whole = fresh(w.name), bases = basesFor(catalog, whole);
+    if (shapeOf(catalog, whole)!.path.length) expect(bases, w.name).toContain(whole.id);
+    else expect(bases, w.name).toEqual([]);
+    for (const id of bases) expect(shapeOf(catalog, withBase(catalog, whole, id))?.weapon.name, `${w.name}, ${id}`).toBe(w.name);
+  }
+  expect(basesFor(catalog, fresh('Bow')).map(id => catalog.parts[id]!.name)).toEqual(['Full-Capture Arrow Rest', 'Arrow Rest', 'Precision Arrow Rest']);
+});
+
+test('a handle the player chose stays in a new shape that takes it', () => {
+  const twin = withBase(catalog, sickle, 'handle_twin');
+  expect(reshape(catalog, shape('Katana'), twin).id).toBe('handle_twin');
+  expect(reshape(catalog, shape('Halberd'), twin).id).toBe('handle_polearm');
+  expect(reshape(catalog, shape('Katana'), sickle).id).toBe('handle_normal');
 });

@@ -411,3 +411,91 @@ test('after another change the choices before it are kept', async () => {
   act(() => now.current.undo());
   expect(now.current.build!.notes).toBe('');
 });
+
+const put = (id: string, name: string, at = 1) => localStorage.setItem(`build:${id}`, JSON.stringify({at, build: make(name, id)}));
+
+test('a saved build can be renamed and copied without opening it', async () => {
+  put('x', 'X', 2);
+  put('y', 'Y', 1);
+  const now = await reload();
+  state.renameSaved('y', 'New');
+  expect(stored('y').name).toBe('New');
+  state.copySaved('y');
+  expect(state.savedNames().map(b => b.name)).toEqual(['New (copy)', 'X', 'New']);
+  expect(now.current.build!.id).toBe('x');
+});
+
+test('a new name for the open build shows at once and can be undone', async () => {
+  put('x', 'X');
+  const now = await reload();
+  act(() => now.current.change(note('ab')));
+  act(() => state.renameSaved('x', 'New'));
+  expect(now.current.build).toMatchObject({name: 'New', notes: 'ab'});
+  expect(stored('x')).toMatchObject({name: 'New', notes: 'ab'});
+  act(() => now.current.undo());
+  expect(now.current.build!.name).toBe('X');
+});
+
+test('deleting the open build closes it, and nothing saves it again', async () => {
+  put('x', 'X', 2);
+  put('y', 'Y', 1);
+  const now = await reload();
+  act(() => now.current.change(note('ab')));
+  act(() => state.removeSaved('x'));
+  await settle(1000);
+  expect([now.current.build, builds()]).toEqual([null, ['build:y']]);
+  state.removeSaved('y');
+  expect(builds()).toEqual([]);
+});
+
+test('a backup holds the last change, and loading it brings back what is missing', async () => {
+  put('x', 'X', 2);
+  put('y', 'Y', 1);
+  const now = await reload();
+  act(() => now.current.change(note('ab')));
+  const file = state.backup();
+  act(() => state.removeSaved('x'));
+  expect(await state.restore(file)).toEqual({added: 1, known: 1, skipped: 0});
+  expect(stored('x').notes).toBe('ab');
+  await expect(state.restore('nonsense')).rejects.toThrow('That is not a backup of builds.');
+});
+
+test('the last change of the damage is known until the next one, and not during a trial', async () => {
+  const now = await reload();
+  act(() => now.current.open(make('A')));
+  await settle();
+  expect(now.current.moved).toBeNull();
+  act(() => now.current.change(note('ab')));
+  await settle();
+  expect(now.current.moved).toBe(20);
+  act(() => now.current.tryIt(note('abcde'), 'more'));
+  await settle();
+  expect(now.current.moved).toBeNull();
+  act(() => now.current.keep());
+  await settle();
+  expect(now.current.moved).toBe(30);
+  act(() => now.current.undo());
+  await settle();
+  expect(now.current.moved).toBe(-30);
+  act(() => now.current.open(make('B')));
+  await settle();
+  expect(now.current.moved, 'another build is no change').toBeNull();
+});
+
+test('a saved build that is renamed or deleted while the page still opens it does not come back as it was', async () => {
+  put('x', 'X', 2);
+  put('y', 'Y', 1);
+  // The engine takes a moment for its first answer.
+  const slow = () => engine.tidy.mockImplementationOnce(async (all: Build[]) => { await new Promise(done => setTimeout(done, 50)); return {builds: all, skipped: 0}; });
+  slow();
+  const renamed = await reload();
+  expect(renamed.current.loading).toBe(true);
+  state.renameSaved('x', 'New');
+  await settle(100);
+  expect(renamed.current.build!.name).toBe('New');
+  slow();
+  const deleted = await reload();
+  state.removeSaved('x');
+  await settle(100);
+  expect(deleted.current.build!.id).toBe('y');
+});

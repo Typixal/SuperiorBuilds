@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import {Link} from 'react-router';
 import type {ClassCard} from '../../data/load';
 import {classLine} from '../../data/names';
 import {openSaved, savedBuilds, savedNames} from '../../state/build';
@@ -29,7 +30,7 @@ export function YourBuilds({classes}: {classes: ClassCard[]}) {
   if (!builds.length && !message) return null;
   const note = error ?? message;
   return (
-    <Section title="Your builds" className={css.mine} aside={<span className={css.where}>Saved in this browser only</span>}>
+    <Section title="Your builds" className={css.mine} aside={<span className={css.where}>Saved in this browser only. <Link to="/my-builds">Manage and back up</Link></span>}>
       {note && <p role="status" className={css.note}>{note}</p>}
       <div className={css.saved}>
         {builds.slice(0, all ? undefined : FIRST).map(b => (

@@ -6,11 +6,13 @@ import {Builds} from './pages/Builds';
 import {Class} from './pages/Class';
 import {Classes} from './pages/Classes';
 import {Commands} from './pages/Commands';
+import {Compare} from './pages/Compare';
 import {Database} from './pages/Database';
 import {Entries} from './pages/Database/List';
 import {Glossary} from './pages/Glossary';
 import {Guide} from './pages/Guide';
 import {Home} from './pages/Home';
+import {MyBuilds} from './pages/MyBuilds';
 import {NotFound} from './pages/NotFound';
 import {Search} from './pages/Search';
 import {Shared} from './pages/Shared';
@@ -45,6 +47,8 @@ export const routes: RouteObject[] = [{
     {path: 'builds', element: <Builds />},
     {path: 'builds/:slug', element: <Build />},
     {path: 'shared', element: <Shared />},
+    {path: 'my-builds', element: <MyBuilds />},
+    {path: 'compare', element: <Compare />},
     {path: 'classes', element: <Classes />},
     {path: 'classes/:id', element: <Class />},
     {path: 'database', element: <Database />},

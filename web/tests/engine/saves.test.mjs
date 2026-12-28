@@ -84,3 +84,13 @@ test('the desktop file can be read, other files cannot', () => {
   assert.equal(readBackup('{"version":1,"builds":[{"id":"6","name":"D","classes":[]}]}')[0].name, 'D');
   for (const bad of ['', '[]', '{}', '{"builds":5}', 'null', 'SB1-abc']) assert.throws(() => readBackup(bad), /not a backup/, bad);
 });
+
+test('a new name changes nothing else, not even the place in the list', async () => {
+  const s = saves(browser()), a = s.save(build('A'));
+  await new Promise(r => setTimeout(r, 5));
+  s.save(build('B'));
+  s.rename(a.id, 'C');
+  assert.deepEqual(names(s), ['B', 'C']);
+  assert.deepEqual(s.get(a.id), {...a, name: 'C'});
+  assert.throws(() => s.rename('gone', 'D'), /no longer there/);
+});

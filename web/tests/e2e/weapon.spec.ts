@@ -398,3 +398,23 @@ test('scrolling under a still mouse does not change the box', async ({page}) => 
     await expect(heading, make).toHaveText(name);
   }
 });
+
+test('Advanced also has the other handles, below what Simple shows, and the blade stays', async ({page}) => {
+  await open(page, 'gear?slot=weapon&make=parts');
+  await expect(list(page, 'Grip').first()).toBeVisible();
+  await expect(page.getByRole('group', {name: 'Handle', exact: true})).toHaveCount(0);
+  await advanced(page);
+  const handles = list(page, 'Handle');
+  await expect(handles).toHaveCount(7);
+  await expect(handles.filter({hasText: 'Balanced Handle'})).toContainText('On now');
+  await expect(handles.filter({hasText: 'Short Handle'})).toContainText('+128', long);
+  expect((await handles.first().boundingBox())!.y).toBeGreaterThan((await page.getByRole('group', {name: 'Grip', exact: true}).boundingBox())!.y);
+  await handles.filter({hasText: 'Short Handle'}).click();
+  await expect(bar(page)).toContainText('with Short Handle');
+  await expect(dps(page)).toHaveText('893');
+  await expect(place(page, 'Weapon')).toContainText('Diamond War Sickle');
+  await expect(box(page)).toContainText('Short Handle');
+  await bar(page).getByRole('button', {name: 'Undo'}).click();
+  await expect(dps(page)).toHaveText('764');
+  await expect(handles.filter({hasText: 'Balanced Handle'})).toContainText('On now');
+});

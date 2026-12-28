@@ -3,11 +3,12 @@ import type {Build, Warning} from '../../engine/types';
 import {ARMOR, plain, slotsOf, slotWarning} from './slots';
 
 /** `at` is the class to look at. */
-export type Fix = {to: string; at?: number};
+export type Fix = {to: string; at?: number; /** Only Advanced shows it. */ advanced?: true};
 
 /** The step, and the place in it, that a warning is about. Undefined if it is about something that has no step. */
 export function fixFor(build: Build, {place, text}: Warning, given: Record<string, number>): Fix | undefined {
   if (place === 'Spells' || place === 'Passives') return {to: `/build/${place.toLowerCase()}`};
+  if (place === 'Pets') return {to: '/build/review#pets', advanced: true};
   if (place === 'Classes') {
     // "Hati: pick Fenrir or Odin" and "Reap needs Hunt first" name a skill.
     const [, skill] = text.match(/^(.+?)(?:: pick | needs .+ first\.$)/) ?? [], owner = skill ? build.classes.findIndex(c => c.skills[skill]) : -1;

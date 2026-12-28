@@ -1,0 +1,33 @@
+.halves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(370px, 100%), 1fr)); align-items: start; gap: 14px 18px; }
+.stack { display: grid; gap: 14px; min-width: 0; }
+.about { margin-bottom: 10px; color: var(--mut); font-size: 14px; }
+.place { outline: none; scroll-margin-top: 16px; }
+
+.toggles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 4px 10px; margin: 0 -12px; }
+.end { display: flex; align-items: center; gap: 8px; }
+.end svg { flex: none; color: var(--ac); }
+.all { margin-top: 10px; }
+
+.extra { margin: 0 0 12px; padding: 0; list-style: none; }
+.extra li { display: flex; align-items: center; gap: 10px; min-height: 48px; border-bottom: 1px solid var(--line); }
+.extra li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.extra b { font-weight: 600; }
+.extra b + span { display: block; color: var(--warn); font-size: 13px; }
+.extra button { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; border-radius: 9px; color: var(--mut); }
+.extra button:hover { background: var(--up); color: var(--ink); }
+.form { display: grid; gap: 10px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pair select { width: 100%; }
+.pair > :first-child { display: block; }
+.error { color: var(--bad); font-size: 14px; }
+
+.notes, .messages textarea { display: block; width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--well); resize: vertical; }
+.links { display: grid; gap: 10px; }
+
+.messages { display: grid; gap: 18px; }
+.messages p { color: var(--mut); font-size: 14px; }
+.messages > div { display: grid; gap: 8px; justify-items: start; }
+
+@media (max-width: 999px) {
+  .place { scroll-margin-top: 80px; }
+}

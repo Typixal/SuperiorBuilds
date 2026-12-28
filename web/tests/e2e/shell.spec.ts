@@ -19,6 +19,8 @@ const PAGES: [address: string, title: string][] = [
   ['/commands', 'Commands'],
   ['/guides/gear', 'Gear'],
   ['/glossary', 'Glossary'],
+  ['/my-builds', 'Your builds'],
+  ['/compare', 'Compare two builds'],
 ];
 
 for (const [address, title] of PAGES) {
@@ -132,4 +134,20 @@ test('the footer leads to the guides and the glossary', async ({page}) => {
   await expect(footer.getByRole('link', {name: 'Glossary'})).toBeVisible();
   await footer.getByRole('link', {name: 'Guides'}).click();
   await expect(page).toHaveURL('/guides/how-builds-work');
+});
+
+test('the footer leads to the saved builds and backups', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('contentinfo').getByRole('link', {name: 'Your builds and backups'}).click();
+  await expect(page).toHaveURL('/my-builds');
+});
+
+test.describe('More on a phone', () => {
+  test.use({viewport: {width: 390, height: 844}, hasTouch: true});
+  test('leads to the saved builds and backups', async ({page}) => {
+    await page.goto('/');
+    await page.getByRole('button', {name: 'More'}).click();
+    await page.getByRole('link', {name: 'Your builds and backups'}).click();
+    await expect(page).toHaveURL('/my-builds');
+  });
 });
