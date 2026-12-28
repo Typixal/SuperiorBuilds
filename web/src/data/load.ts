@@ -96,6 +96,47 @@ export type ClassNumbers = {
   }>;
 };
 
+/** What the guides say about each class, apart from its numbers. */
+export type ClassTexts = {
+  classes: Record<string, {
+    /** How to play it, step by step. */
+    steps: string[];
+    /** Good first skills. */
+    first: string[];
+    /** The end of "Pick it if". */
+    pick: string;
+    /** What it is about, such as "Bleeding". */
+    about: string[];
+    technique: [name: string, text: string][];
+    /** The skills that name the weapon of the class. */
+    named: string[];
+    /** Effects, each with the skills that create it or pay it off. */
+    creates: [effect: string, skills: string[]][];
+    uses: [effect: string, skills: string[]][];
+    pairs: [classId: string, why: string][];
+    /** For its ready build. `points` is the cost of the skills in `order` at rank 1 and at rank 5, with the ones in `between`. */
+    build: {steps: string[]; weak: string; order: string[]; points: [first: number, fifth: number]; between: string[]};
+    /** Classes to add, in order, and what a player with access takes in place of the last one. */
+    more: {id: string; power: number; points: number; why: string}[];
+    swap: {id: string; why: string}[];
+    /** What the main part of its weapon gives in each material. */
+    material: {what: string; rows: [name: string, value: number][]} | null;
+    armor: {items: string[]; why: string};
+    otherArmor: {items: string[]; why: string};
+    otherWeapons: string[];
+  }>;
+  /** The five builds of two classes. `slug` is the ready build. */
+  pairs: {slug: string; name: string; classes: string[]; tag: string; why: string[]; bosses: string; weak: string; weapon: string; choices: string; stages: {name: string; points: number; lines: string[]}[]}[];
+  items: Record<string, {name: string; icon: Icon; kind: string}>;
+};
+
+/** What the guides show from the data. */
+export type GuideData = {
+  items: Record<string, {name: string; icon: Icon; kind: string; text: string; sources: string[]; damage: number | null; speed: number | null; armor: number}>;
+  /** The keystones and the larger notables. `conflicts` are names. */
+  tree: {code: string; name: string; tree: string; keystone: boolean; points: number; text: string; icon: Icon; conflicts: string[]}[];
+};
+
 /** Ids to the ready builds that use them. A skill is `class|Skill`. */
 export type Usage = Record<'items' | 'spells' | 'passives' | 'skills' | 'gems' | 'affixes' | 'enchantments' | 'materials', Record<string, string[]>>;
 
@@ -128,7 +169,7 @@ export type Tables = {
   beams: {id: string; effect: string}[];
 };
 
-export type Term = {name: string; type: string; text: string};
+export type Term = {name: string; type: string; text: string; /** Longer names of something else that hold it. */ not?: string[]};
 
 export type SearchType = 'items' | 'spells' | 'skills' | 'passives' | 'classes' | 'builds' | 'gems' | 'affixes' | 'enchantments' | 'materials' | 'commands' | 'terms';
 /** `key` is the id, or what its address needs. `guide` is only on guide builds: the name by which settings.json can hide it. */
@@ -139,6 +180,8 @@ export type Files = {
   classes: ClassCard[];
   builds: ReadyBuild[];
   'class-numbers': ClassNumbers;
+  'class-texts': ClassTexts;
+  guides: GuideData;
   usage: Usage;
   commands: Commands;
   terms: Term[];

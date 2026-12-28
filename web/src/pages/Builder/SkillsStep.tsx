@@ -12,6 +12,7 @@ import {Panel} from '../../ui/Panel';
 import {Segmented} from '../../ui/Segmented';
 import {SkillPath} from '../../ui/SkillPath';
 import {Sprite} from '../../ui/Sprite';
+import {useTerms} from '../../ui/useTerms';
 import {UNKNOWN, useFrame} from './shared';
 import {Late, Layout} from './Layout';
 import {follows, isPath, rankLines, skillText} from './skills';
@@ -66,7 +67,7 @@ export function SkillsStep() {
 
 /** What the skill does, its rank, and what one chooses inside it. */
 function SkillPanel({skill, pick, at, edit}: {skill: Skill; pick: ClassPick; at: number; edit: Edit}) {
-  const {build} = useFrame(), {advanced} = usePrefs(), rank = pick.skills[skill.name] ?? 0;
+  const say = useTerms()(), {build} = useFrame(), {advanced} = usePrefs(), rank = pick.skills[skill.name] ?? 0;
   const answers = useWhatIf(build, 'ranks', Object.fromEntries([0, ...RANKS].map(r => [r, b => {
     const {skills} = b.classes[at] ?? {skills: {}};
     if (r) skills[skill.name] = r;
@@ -77,7 +78,7 @@ function SkillPanel({skill, pick, at, edit}: {skill: Skill; pick: ClassPick; at:
   return (
     <section className={css.skill}>
       <div className={css.title}><Sprite icon={skill.icon} name={skill.name} size={76} /><div><span className={css.quiet}>{skill.kind}</span><h3 className="wide">{skill.name}</h3></div></div>
-      <div className={css.words}>{skillText(skill.text).map((part, n) => Array.isArray(part) ? <ul key={n}>{part.map(point => <li key={point}>{point}</li>)}</ul> : <p key={n}>{part}</p>)}</div>
+      <div className={css.words}>{skillText(skill.text).map((part, n) => Array.isArray(part) ? <ul key={n}>{part.map(point => <li key={point}>{say(point)}</li>)}</ul> : <p key={n}>{say(part)}</p>)}</div>
       <div role="group" aria-label="Rank" className={css.ranks}>
         {RANKS.map(r => (
           <button key={r} type="button" aria-pressed={r <= rank} aria-label={`${skill.name} rank ${r}`} onClick={() => edit(c => setRank(c, skill, r))}>{r}</button>

@@ -1,0 +1,18 @@
+.page { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 1180px; margin: 0 auto; padding: 26px 24px 44px; }
+.page h1 { font-size: 32px; }
+.about { margin-top: 6px; color: var(--mut); }
+.terms { margin: 0; padding: 4px 20px; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); list-style: none; }
+.terms li { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr) auto; align-items: baseline; gap: 4px 20px; padding: 13px 0; }
+.terms li + li { border-top: 1px solid var(--line); }
+.terms h2 { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.terms span { order: 1; color: var(--mut); font-size: 13px; }
+.terms p { max-width: 70ch; line-height: 1.5; overflow-wrap: anywhere; }
+
+@media (max-width: 999px) {
+  .page { gap: 14px; padding: 14px 16px 20px; }
+  .page h1 { font-size: 27px; }
+  .terms { padding: 4px 16px; }
+  .terms li { grid-template-columns: minmax(0, 1fr) auto; }
+  .terms span { order: 0; }
+  .terms p { grid-column: 1 / -1; }
+}

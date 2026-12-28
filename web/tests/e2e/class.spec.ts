@@ -144,6 +144,50 @@ test('the class leads to its build, to all of its builds and to classes that go 
   await expect(page).toHaveURL('/classes');
 });
 
+test('below the pictures the page says how to play the class, and what to wear with it', async ({page}) => {
+  await page.goto('/classes/bloodripper');
+  const steps = panel(page, 'Step by step');
+  await expect(steps).toContainText('Shred with basic hits to stack Laceration, then Bleeding on top.', {useInnerText: true});
+  await expect(steps).toContainText('Harvest spreads Bleeding to six more enemies.', {useInnerText: true});
+  const first = panel(page, 'Skills to take first');
+  await first.getByRole('button', {name: 'Marked For Death'}).first().click();
+  await expect(chosen(page).getByRole('heading', {name: 'Marked For Death'})).toBeInViewport();
+  await expect(first).toContainText('All of these at rank 1 cost 14 points, and at rank 5 102 points.');
+  const weapon = panel(page, 'War Sickle');
+  await expect(weapon).toContainText('Craft the War Sickle at the Modular Workbench.');
+  await expect(weapon).toContainText('Press Weapon Ability while grounded to lunge and sweep through enemies.', {useInnerText: true});
+  await expect(weapon.getByRole('row').last()).toHaveText(/^Charged Auric\s*16\.8$/);
+  await expect(weapon.getByRole('link', {name: /Devastator/})).toHaveAttribute('href', /^\/database\/items\?item=hazennstuff/);
+  await expect(panel(page, 'Armor').getByRole('listitem')).toHaveCount(8);
+  await expect(panel(page, 'Adding more classes').getByRole('listitem')).toHaveText([/^Berserker\s*Power 1, 5 points\s*Ragnarök adds/, /^Kensei\s*Power 3, 10 points/, /^Vampire\s*Power 5, 10 points/], {useInnerText: true});
+  const wants = panel(page, 'What it creates and what it wants');
+  await expect(wants).toContainText(/Creates\s*Bleeding\s*Ripping Flesh, To the Bone, Blood Pact, Spray Of Blood/);
+  await expect(wants.getByRole('link', {name: 'See which classes link up with these'})).toHaveAttribute('href', '/guides/combos?a=bloodripper');
+  await expect(panel(page, 'With two classes: Execution chain')).toContainText('At 10 stacks that is 40%.');
+  await expect(panel(page, 'Pick it if')).toContainText('you want brutal pack clearing and execution moments.');
+});
+
+test('a class for which the guides have less leaves those parts out', async ({page}) => {
+  await page.goto('/classes/mercenary');
+  await expect(panel(page, 'Skills to take first')).toBeVisible();
+  await expect(main(page).getByRole('table')).toHaveCount(0);
+  await page.goto('/classes/berserker');
+  await expect(main(page)).toContainText('The pack files name no special technique for this weapon.');
+  await page.goto('/classes/juggernaut');
+  await expect(panel(page, 'Adding more classes')).toContainText('If you have access');
+  await page.goto('/classes/guardian');
+  await expect(panel(page, 'Adding more classes')).not.toContainText('If you have access');
+  await expect(main(page)).not.toContainText(/Paladin(?! )/);
+});
+
+test('terms in the texts of a class explain themselves', async ({page}) => {
+  await page.goto('/classes/bloodripper');
+  const term = chosen(page).getByRole('button', {name: 'Laceration', exact: true});
+  await expect(term).toHaveCount(1);
+  await term.focus();
+  await expect(page.getByRole('tooltip').filter({visible: true})).toHaveCount(1);
+});
+
 test('a class whose skills change no DPS says to read the number as the weapon alone', async ({page}) => {
   await page.goto('/classes/shaman');
   await expect(panel(page, 'How good is it')).toContainText('None of its 14 skills change this number, so read it as the weapon alone. Summons and many other effects aren’t counted.');
@@ -176,7 +220,7 @@ test.describe('on a phone', () => {
     await advanced(page);
     await page.goto('/classes/bloodripper');
     await expect(panel(page, 'Skills')).toBeVisible();
-    await expect(main(page).getByRole('heading', {level: 2})).toHaveText(['How good is it', 'How it plays', 'Skills', 'Pairs well with', 'Weapon mastery', 'Ready build', 'Playstyle', 'All skills in numbers']);
+    await expect(main(page).getByRole('heading', {level: 2})).toHaveText(['How good is it', 'How it plays', 'Skills', 'Pairs well with', 'Weapon mastery', 'Ready build', 'Playstyle', 'Pick it if', 'Step by step', 'Skills to take first', 'War Sickle', 'Armor', 'Adding more classes', 'What it creates and what it wants', 'With two classes: Execution chain', 'All skills in numbers']);
     const row = chosen(page).getByRole('row').nth(1);
     await expect(row).toHaveText(/^Laceration: Trigger chance\s*5%\s*10%\s*15%\s*20%\s*25%$/);
   });

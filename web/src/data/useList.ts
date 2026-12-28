@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
-import {guideShown} from '../engine/logic.js';
+import {guideShown, pageShown} from '../engine/logic.js';
 import {getCatalog} from '../engine/client';
+import {GUIDES} from './guides';
 import {load, loadSettings} from './load';
 
 /** The lists as pages show them. */
@@ -10,8 +11,14 @@ export const lists = {
   start: () => load('start'),
   classes: () => load('classes'),
   numbers: () => load('class-numbers'),
+  texts: () => load('class-texts'),
+  guides: () => load('guides'),
+  commands: () => load('commands'),
+  terms: () => load('terms'),
   usage: () => load('usage'),
   tables: () => load('tables'),
+  /** The guide pages, without those that the settings hide. */
+  pages: () => loadSettings().then(settings => GUIDES.filter(g => pageShown(settings, `/pages/${g.name}.html`))),
   /** The ready builds, without those that the settings hide. */
   builds: () => Promise.all([load('builds'), loadSettings()]).then(([builds, settings]) => builds.filter(b => !b.guide || guideShown(settings, b.guide))),
 };

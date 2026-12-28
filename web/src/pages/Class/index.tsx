@@ -20,12 +20,14 @@ import {SkillPath} from '../../ui/SkillPath';
 import {Sprite} from '../../ui/Sprite';
 import {useAccent} from '../../ui/tint';
 import {useNarrow} from '../../ui/useNarrow';
+import {useTerms} from '../../ui/useTerms';
 import {useTitle} from '../../ui/useTitle';
 import {Bare} from '../Build';
 import {follows, isPath} from '../Builder/skills';
 import {starterBuild} from '../Start/starter';
 import {AllSkills} from './AllSkills';
 import css from './Class.module.css';
+import {Guide, PickIf} from './Guide';
 import {SkillBox} from './SkillBox';
 
 type Numbers = ClassNumbers['classes'][string];
@@ -47,15 +49,17 @@ function ClassPage({card, own, average, classes}: {card: ClassCard; own: Numbers
   const {open} = useBuild(), {busy, error, run} = useOpen();
   const skills = Object.entries(own.skills).map(([name, skill]) => ({name, ...skill})), chosen = skills.find(s => s.name === params.get('skill')) ?? skills[0]!;
   const pick = (name: string) => setParams({skill: name}, {replace: true, preventScrollReset: true});
+  const {list: texts, error: noTexts, retry: textsAgain} = useList(lists.texts), terms = useTerms(), sayPlays = terms(), sayMastery = terms();
+  const show = (name: string) => { pick(name); box.current?.scrollIntoView({block: 'nearest'}); };
   const mode = <Segmented label="How much detail" value={advanced ? 'advanced' : 'simple'} onChange={value => setAdvanced(value === 'advanced')} options={[{value: 'simple', name: 'Simple'}, {value: 'advanced', name: 'Advanced'}]} />;
 
   const good = <HowGood card={card} own={own} average={average} classes={classes.length} advanced={advanced} />;
   const plays = (
     <Panel title="How it plays">
-      <p className={css.how}>{card.starter.why}</p>
+      <p className={css.how}>{sayPlays(card.starter.why)}</p>
       <div className={css.points}>
-        <div><h3>Good at</h3> <ul>{card.strengths.map(text => <li key={text}><b aria-hidden="true">+</b>{text}</li>)}</ul></div>{' '}
-        <div><h3>Watch out for</h3> <ul className={css.watch}>{card.watchOut.map(text => <li key={text}><b aria-hidden="true">!</b>{text}</li>)}</ul></div>
+        <div><h3>Good at</h3> <ul>{card.strengths.map(text => <li key={text}><b aria-hidden="true">+</b><span>{sayPlays(text)}</span></li>)}</ul></div>{' '}
+        <div><h3>Watch out for</h3> <ul className={css.watch}>{card.watchOut.map(text => <li key={text}><b aria-hidden="true">!</b><span>{sayPlays(text)}</span></li>)}</ul></div>
       </div>
     </Panel>
   );
@@ -67,10 +71,10 @@ function ClassPage({card, own, average, classes}: {card: ClassCard; own: Numbers
   );
   const mastery = own.mastery.length > 0 && (
     <Panel title="Weapon mastery" aside={!narrow && 'Pick one of each pair'}>
-      <ol className={css.mastery}>{own.mastery.map((pair, n) => <li key={n}><span aria-hidden="true">{n + 1}</span><div>{pair.map(m => <p key={m.name}><b>{m.name}</b> <span>{m.text}</span></p>)}</div></li>)}</ol>
+      <ol className={css.mastery}>{own.mastery.map((pair, n) => <li key={n}><span aria-hidden="true">{n + 1}</span><div>{pair.map(m => <p key={m.name}><b>{m.name}</b> <span>{sayMastery(m.text)}</span></p>)}</div></li>)}</ol>
     </Panel>
   );
-  const all = advanced && <AllSkills skills={skills} chosen={chosen.name} onPick={name => { pick(name); box.current?.scrollIntoView({block: 'nearest'}); }} />;
+  const all = advanced && <AllSkills skills={skills} chosen={chosen.name} onPick={show} />;
   const {ready} = own, build = (
     <Panel title="Ready build">
       <Link to={`/builds/${card.build}`} className={css.ready}><span><b>{ready.name}</b> <b>{num(ready.dps)}</b> <span>DPS</span></span> <span>{classLine(ready.classes, classes)}, {num(ready.points)} class points</span></Link>
@@ -85,7 +89,8 @@ function ClassPage({card, own, average, classes}: {card: ClassCard; own: Numbers
       })}</ul>
     </Panel>
   );
-  const style = <Panel title="Playstyle"><p>{card.tags.join(', ')}</p></Panel>;
+  const style = <><Panel title="Playstyle"><p>{card.tags.join(', ')}</p></Panel>{texts && <PickIf texts={texts} id={card.id} />}</>;
+  const guide = texts ? <Guide card={card} classes={classes} texts={texts} skills={skills.length} mastery={own.mastery.length > 0} onSkill={show} /> : noTexts && <Failed error={noTexts} retry={textsAgain} />;
 
   return (
     <div className={css.page}>
@@ -106,8 +111,8 @@ function ClassPage({card, own, average, classes}: {card: ClassCard; own: Numbers
           </div>
         </section>
       </div>
-      {narrow ? <div className={css.one}>{mode}{good}{plays}{path}{pairs}{mastery}{build}{style}{all}</div>
-        : <div className={css.columns}><div>{plays}{path}{mastery}{all}</div><aside aria-label="Goes with">{good}{build}{pairs}{style}</aside></div>}
+      {narrow ? <div className={css.one}>{mode}{good}{plays}{path}{pairs}{mastery}{build}{style}{guide}{all}</div>
+        : <div className={css.columns}><div>{plays}{path}{mastery}{guide}{all}</div><aside aria-label="Goes with">{good}{build}{pairs}{style}</aside></div>}
     </div>
   );
 }

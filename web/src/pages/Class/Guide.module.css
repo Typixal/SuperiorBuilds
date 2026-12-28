@@ -1,0 +1,55 @@
+/* The panels stand among those of the page. */
+.all { display: contents; }
+.all > section { padding-inline: 22px; }
+.all h3 { margin: 20px 0 8px; font-size: 16px; font-weight: 700; }
+.wants h3, .all section > h3:nth-child(2) { margin-top: 0; }
+.text, .steps, .quiet, .weak { max-width: 70ch; line-height: 1.5; overflow-wrap: anywhere; }
+.text { display: grid; gap: 10px; }
+.text b { font-weight: 650; }
+.quiet, .about { color: var(--mut); }
+.quiet b { color: var(--ink); font-weight: 600; }
+.about { margin-top: 6px; font-size: 14px; }
+.steps { display: grid; gap: 6px; margin: 0; padding-left: 22px; }
+.weak { margin-top: 14px; }
+.weak b { color: var(--warn); font-weight: 700; }
+
+.skills, .order { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: place; }
+.order li { counter-increment: place; }
+.skills button, .order button { min-height: 40px; padding: 6px 14px; border-radius: var(--r-control); background: var(--up); font-weight: 600; transition: background-color 150ms; }
+.order button::before { margin-right: 8px; color: var(--mut); content: counter(place); }
+.skills button:hover, .order button:hover { background: var(--line); }
+.order + .quiet { margin-top: 14px; }
+
+.materials { width: 100%; max-width: 560px; margin-top: 10px; border-collapse: collapse; }
+.materials :is(th, td) { padding: 5px 0; }
+.materials th { width: 130px; font-weight: 500; text-align: left; }
+.materials td:last-child { width: 52px; font-weight: 700; text-align: right; }
+.materials td span { display: block; height: 8px; border-radius: 4px; background: var(--up); overflow: hidden; }
+.materials i { display: block; height: 100%; border-radius: 4px; background: var(--fill); }
+
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 4px 14px; margin: 10px -8px 0; padding: 0; list-style: none; }
+.items a, .more li { display: flex; align-items: center; gap: 12px; }
+.items a { min-height: 56px; padding: 8px; border-radius: var(--r-control); color: var(--ink); font-weight: 600; line-height: 1.3; transition: background-color 150ms; }
+.items a:hover { background: var(--up); }
+
+.more { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.more li { align-items: flex-start; line-height: 1.45; }
+.more li > :first-child { border-radius: var(--r-tile); }
+.more li > div { flex: 1; min-width: 0; max-width: 70ch; }
+.more a, .swap a { color: var(--ink); font-weight: 700; }
+.more a:hover, .swap a:hover { text-decoration: underline; }
+.more span { margin-left: 4px; color: var(--mut); font-size: 14px; }
+.swap { max-width: 70ch; margin-top: 14px; line-height: 1.5; }
+.swap b { font-weight: 650; }
+
+.wants { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px 28px; }
+.wants dl { display: grid; gap: 10px; margin: 0; line-height: 1.4; }
+.wants dt { font-weight: 700; }
+.wants dd { margin: 0; color: var(--mut); font-size: 14px; }
+.wants p { color: var(--mut); }
+.link { display: inline-block; margin: 8px 0 -10px; color: var(--ac); font-weight: 600; line-height: 44px; }
+.link:hover { text-decoration: underline; }
+
+@media (max-width: 999px) {
+  .skills button, .order button { min-height: 44px; }
+}

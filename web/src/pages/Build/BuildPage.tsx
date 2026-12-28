@@ -9,6 +9,7 @@ import {PairArt} from '../../ui/PairArt';
 import {Panel} from '../../ui/Panel';
 import {Sprite} from '../../ui/Sprite';
 import {tint, useAccent} from '../../ui/tint';
+import {useTerms} from '../../ui/useTerms';
 import {useNarrow} from '../../ui/useNarrow';
 import {useTitle} from '../../ui/useTitle';
 import {UNKNOWN} from '../Builder/shared';
@@ -32,6 +33,7 @@ type Props = {
 
 /** Everything in a build, to read: a ready one, or one that came in a link. */
 export function BuildPage({over, name, sheet, classes, about, note, notes, children}: Props) {
+  const terms = useTerms(), say = terms(), sayGood = terms(), sayWatch = terms();
   const narrow = useNarrow(), {cost} = sheet, card = (id: string) => classes.find(c => c.id === id);
   useTitle(name);
   const known = sheet.classes.map(card).filter(c => c !== undefined), main = known[0];
@@ -40,7 +42,7 @@ export function BuildPage({over, name, sheet, classes, about, note, notes, child
   const costLine = costs.filter(([value]) => value).map(([value, unit]) => `${num(value)}\u00a0${unit}`).join(', ');
   const against = sheet.target === 'Training dummy' ? 'DPS on a training dummy' : `DPS against ${sheet.target}`;
   const price = <>{costLine && <p>Costs {costLine}</p>}{sheet.exploits && <p>Counted with exploits</p>}</>;
-  const lines = about.lines.map((line, n) => <p key={n}>{line}</p>);
+  const lines = about.lines.map((line, n) => <p key={n}>{say(line)}</p>);
 
   const plays = <Panel title="How it plays"><div className={css.ratings}>{sheet.ratings.map(r => <Meter key={r.name} name={r.name} score={r.score} quiet why={r.why} />)}</div></Panel>;
   const damage = (
@@ -74,8 +76,8 @@ export function BuildPage({over, name, sheet, classes, about, note, notes, child
           {note}
           {narrow && lines.length > 0 && <Panel title={about.title}><div className={css.about}>{lines}</div></Panel>}
           {sheet.strengths.length + sheet.weaknesses.length > 0 && <div className={css.pair}>
-            {sheet.strengths.length > 0 && <Panel title="Good at"><ul className={css.points}>{sheet.strengths.map(text => <li key={text}><b aria-hidden="true">+</b><span>{text}</span></li>)}</ul></Panel>}
-            {sheet.weaknesses.length > 0 && <Panel title="Watch out for"><ul className={`${css.points} ${css.watch}`}>{sheet.weaknesses.map(text => <li key={text}><b aria-hidden="true">!</b><span>{text}</span></li>)}</ul></Panel>}
+            {sheet.strengths.length > 0 && <Panel title="Good at"><ul className={css.points}>{sheet.strengths.map(text => <li key={text}><b aria-hidden="true">+</b><span>{sayGood(text)}</span></li>)}</ul></Panel>}
+            {sheet.weaknesses.length > 0 && <Panel title="Watch out for"><ul className={`${css.points} ${css.watch}`}>{sheet.weaknesses.map(text => <li key={text}><b aria-hidden="true">!</b><span>{sayWatch(text)}</span></li>)}</ul></Panel>}
           </div>}
           {notes}
           {narrow && <>{plays}{damage}</>}

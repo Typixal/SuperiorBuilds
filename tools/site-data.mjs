@@ -6,6 +6,7 @@ import path from 'node:path';
 import {isHidden} from '../web/src/data/hidden.ts';
 import {call} from '../web/src/engine/engine.js';
 import {classNumbers} from './class-numbers.mjs';
+import {guideLists} from './guides.mjs';
 
 // The sources of the site import each other without the ending of the file.
 registerHooks({resolve: (name, from, next) => next(/^\.{1,2}\/(.*\/)?[^./]+$/.test(name) ? `${name}.ts` : name, from)});
@@ -139,6 +140,12 @@ function readCommands(page) {
 }
 const commands = readCommands(await readFile(path.join(root, 'content/pages/commands.html'), 'utf8'));
 const terms = JSON.parse(await readFile(path.join(root, 'content/data/glossary.json'), 'utf8'));
+// Names of something else that hold a term, such as the skill "Marked For Death". The site does not mark the term in them.
+const names = new Set([...classes.flatMap(c => [...c.skills.flatMap(s => [s.name, ...s.perks.map(p => p.name)]), ...c.mastery.flat().map(m => m.name)]), ...catalog.passives.map(p => p.name), ...catalog.spells.map(s => s.name)]);
+for (const term of terms) {
+  const longer = [...names].filter(name => name !== term.name && ` ${name} `.includes(` ${term.name} `) && !terms.some(t => t.name === name));
+  if (longer.length) term.not = longer.sort();
+}
 
 // Two lists that the engine does not need
 
@@ -194,7 +201,7 @@ const start = {
   },
 };
 
-const lists = {start, classes: cards, builds, 'class-numbers': allNumbers(), usage, commands, terms, tables, search};
+const lists = {start, classes: cards, builds, 'class-numbers': allNumbers(), ...await guideLists({root, catalog, classes, builds, isHidden}), usage, commands, terms, tables, search};
 await mkdir(out, {recursive: true});
 for (const [name, list] of Object.entries(lists)) {
   const text = JSON.stringify(list);

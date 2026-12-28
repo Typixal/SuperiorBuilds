@@ -5,6 +5,7 @@ import {Gain} from '../../ui/Gain';
 import {num} from '../../ui/number';
 import {Sprite} from '../../ui/Sprite';
 import {WITHOUT} from '../Builder/choices';
+import {useTerms} from '../../ui/useTerms';
 import css from './Details.module.css';
 import type {Entry} from './entries';
 import type {Worth} from './worth';
@@ -30,7 +31,7 @@ type Props = {
 /** All that is known about one entry. */
 export function Details({entry, titled, worth, on, waiting, builds, skill, error, add, compare}: Props) {
   const {name, icon, sub, facts, text, lists, code} = entry, [all, setAll] = useState(''), shown = all === entry.id ? builds : builds.slice(0, FIRST), [classId, skillName] = skill?.split('|') ?? [];
-  const without = worth?.none && WITHOUT[worth.none];
+  const say = useTerms()(), without = worth?.none && WITHOUT[worth.none];
   return (
     <div className={css.details}>
       {titled && <div className={css.title}><Sprite icon={icon} name={name} size={80} /><div><h2 className="wide">{name}</h2><span>{sub}</span></div></div>}
@@ -41,7 +42,7 @@ export function Details({entry, titled, worth, on, waiting, builds, skill, error
       <div className={css.acts}>{add}{compare}</div>
       {error && <p role="alert" className={css.error}>{error}</p>}
       {facts.length > 0 && <dl className={css.facts}>{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
-      {text.map((part, n) => Array.isArray(part) ? <ul key={n} className={css.points}>{part.map(point => <li key={point}>{point}</li>)}</ul> : <p key={n}>{part}</p>)}
+      {text.map((part, n) => Array.isArray(part) ? <ul key={n} className={css.points}>{part.map(point => <li key={point}>{say(point)}</li>)}</ul> : <p key={n}>{say(part)}</p>)}
       {code && <code>{code}</code>}
       {lists.map(({title, lines, fold}, n) => {
         const list = <ul className={title === 'How to get it' ? `${css.lines} ${css.quiet}` : css.lines}>{lines.map(line => <li key={line}>{line}</li>)}</ul>;

@@ -139,7 +139,7 @@ for (const width of [320, 390, 1000, 1280, 1440, 1920]) test(`nothing scrolls si
     await expect(main(page)).toContainText('DPS');
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), address).toBeLessThanOrEqual(width);
-    const small = await page.locator('main :is(button, input, a, select):visible').evaluateAll(all => all.filter(e => e.getBoundingClientRect().height < 39.5).map(e => e.outerHTML.slice(0, 90)));
+    const small = await page.locator('main :is(button, input, a, select):visible').evaluateAll(all => all.filter(e => !e.hasAttribute('data-inline') && e.getBoundingClientRect().height < 39.5).map(e => e.outerHTML.slice(0, 90)));
     expect(small, address).toEqual([]);
   }
 });

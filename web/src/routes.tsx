@@ -5,19 +5,19 @@ import {ClassStep, Frame, GearStep, PassivesStep, ReviewStep, SkillsStep, Spells
 import {Builds} from './pages/Builds';
 import {Class} from './pages/Class';
 import {Classes} from './pages/Classes';
+import {Commands} from './pages/Commands';
 import {Database} from './pages/Database';
 import {Entries} from './pages/Database/List';
+import {Glossary} from './pages/Glossary';
+import {Guide} from './pages/Guide';
 import {Home} from './pages/Home';
 import {NotFound} from './pages/NotFound';
-import {Placeholder} from './pages/Placeholder';
 import {Search} from './pages/Search';
 import {Shared} from './pages/Shared';
 import {Start} from './pages/Start';
 import {Import} from './pages/Start/Import';
 import {Pick} from './pages/Start/Pick';
 import {Shell} from './ui/Shell';
-
-const soon = (path: string, title: string): RouteObject => ({path, element: <Placeholder title={title} />});
 
 export const routes: RouteObject[] = [{
   element: <Shell />,
@@ -49,9 +49,10 @@ export const routes: RouteObject[] = [{
     {path: 'classes/:id', element: <Class />},
     {path: 'database', element: <Database />},
     {path: 'database/:type', element: <Entries />},
-    soon('commands', 'Commands'),
-    soon('guides/:name', 'Guide'),
-    soon('glossary', 'Glossary'),
+    {path: 'commands', element: <Commands />},
+    {path: 'guides', element: <Navigate to="/guides/how-builds-work" replace />},
+    {path: 'guides/:name', element: <Guide />},
+    {path: 'glossary', element: <Glossary />},
 
     // Shows every component. Only while developing; the finished site does not have it.
     ...(import.meta.env.DEV ? [{path: 'dev/ui', lazy: async () => ({Component: (await import('./pages/Dev')).Dev})}] : []),

@@ -17,7 +17,7 @@ const PAGES: [address: string, title: string][] = [
   ['/database', 'Database'],
   ['/database/items', 'Items'],
   ['/commands', 'Commands'],
-  ['/guides/gear', 'Guide'],
+  ['/guides/gear', 'Gear'],
   ['/glossary', 'Glossary'],
 ];
 

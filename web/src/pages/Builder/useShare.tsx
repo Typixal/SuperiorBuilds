@@ -1,8 +1,7 @@
 import {useEffect, useState} from 'react';
 import {exportBuild} from '../../engine/client';
 import type {Build} from '../../engine/types';
-import {Dialog} from '../../ui/Dialog';
-import css from './useShare.module.css';
+import {ByHand} from '../../ui/ByHand';
 
 export type Copy = 'link' | 'code' | 'discord';
 
@@ -36,10 +35,6 @@ export function useShare(build: Build | null, address?: string) {
     /** What happened, for the player to read. The button of the link says it by itself. */
     said: !last || last.hand || last.what === 'link' ? '' : last.what === 'code' ? 'The build code is copied.'
       : parts.length === 1 ? 'The message is copied. Paste it in Discord.' : `Message ${at} of ${parts.length} is copied. Paste it in Discord${more ? ', then copy the next one' : ''}.`,
-    byHand: byHand && (
-      <Dialog title="Copy this yourself" onClose={() => setByHand('')}>
-        <div className={css.by}><p>This browser does not let the page copy. Select the text and copy it.</p><textarea aria-label="Text to copy" readOnly rows={8} value={byHand} onFocus={event => event.target.select()} /></div>
-      </Dialog>
-    ),
+    byHand: byHand && <ByHand text={byHand} onClose={() => setByHand('')} />,
   };
 }
