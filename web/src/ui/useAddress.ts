@@ -31,7 +31,10 @@ export function useAddress() {
   function type(next: string) {
     setText(next);
     clearTimeout(timer.current);
+    const here = window.location.pathname;
     timer.current = setTimeout(() => {
+      // A link may be opening another page, which has the address already.
+      if (window.location.pathname !== here) return;
       written.current = next.trim() ? next : '';
       set({q: written.current});
     }, WRITE_AFTER);

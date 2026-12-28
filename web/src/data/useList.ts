@@ -25,6 +25,11 @@ export const lists = {
 
 const here = new Map<() => Promise<unknown>, unknown>();
 
+/** Fetches a list, so that what uses it later has it from the start. */
+export async function preload<T>(get: () => Promise<T>) {
+  here.set(get, await get());
+}
+
 /** A list from `lists`. Once loaded it is there at once, so that going back to a page does not move it. */
 export function useList<T>(get: () => Promise<T>) {
   const [list, setList] = useState(here.get(get) as T | undefined), [error, setError] = useState<string | null>(null), [attempt, setAttempt] = useState(0);

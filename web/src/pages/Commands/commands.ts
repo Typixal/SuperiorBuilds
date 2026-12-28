@@ -11,6 +11,9 @@ const POINTS: CommandGroup = {
 };
 const listed = (names: string[]) => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 
+/** A section in the address. */
+export const groupId = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-');
+
 /** The commands that set up a build. `missing` names the classes whose skill IDs the pack does not list. */
 export function fromBuild(sheet: Pick<BuildSheet, 'skills' | 'gear' | 'spells'>, classes: ClassCard[], ids: Commands['skills']): {groups: CommandGroup[]; missing: string[]} {
   const groups = [POINTS], missing: string[] = [];

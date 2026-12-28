@@ -14,6 +14,7 @@ import {Guide} from './pages/Guide';
 import {Home} from './pages/Home';
 import {MyBuilds} from './pages/MyBuilds';
 import {NotFound} from './pages/NotFound';
+import {Old} from './pages/Old';
 import {Search} from './pages/Search';
 import {Shared} from './pages/Shared';
 import {Start} from './pages/Start';
@@ -24,10 +25,14 @@ import {Shell} from './ui/Shell';
 export const routes: RouteObject[] = [{
   element: <Shell />,
   children: [
-    {index: true, element: <Home />},
+    {index: true, element: <Old><Home /></Old>},
     {path: 'search', element: <Search />},
 
+    // The files of the old site
     {path: 'builder', element: <Navigate to="/build/start" replace />},
+    {path: 'pages/*', element: <Old><NotFound /></Old>},
+    {path: 'codex/*', element: <Old><NotFound /></Old>},
+
     {path: 'build/start', element: <Start />},
     ...(['class', 'playstyle', 'weapon', 'blank'] as const).map(by => ({path: `build/start/${by}`, element: <Pick key={by} by={by} />})),
     {path: 'build/start/import', element: <Import />},

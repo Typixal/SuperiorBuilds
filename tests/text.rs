@@ -24,18 +24,6 @@ fn unclosed_placeholder_is_kept() {
     assert_eq!(clean("a {broken"), "a {broken");
 }
 #[test]
-fn html_to_text_drops_tags_scripts_and_styles() {
-    let h = "<style>p{x}</style><h2>A</h2><p>b <b>c</b></p><script>let z=1<2</script>d";
-    assert_eq!(html_to_text(h), "A b c d");
-}
-#[test]
-fn html_to_text_decodes_entities() {
-    assert_eq!(
-        html_to_text("a &amp; b &lt;c&gt; &quot;d&quot; &#39;e&#39; &times; &nbsp;f"),
-        "a & b <c> \"d\" 'e' × f"
-    );
-}
-#[test]
 fn fold_ignores_case_and_accents() {
     assert_eq!(
         fold("Ragnarök SÉANCE Jörmungandr"),

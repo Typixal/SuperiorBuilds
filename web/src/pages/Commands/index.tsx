@@ -18,13 +18,12 @@ import {useAddress} from '../../ui/useAddress';
 import {useNarrow} from '../../ui/useNarrow';
 import {useTitle} from '../../ui/useTitle';
 import css from './Commands.module.css';
-import {fromBuild, sift} from './commands';
+import {fromBuild, groupId, sift} from './commands';
 import {Coded} from './Coded';
 import {useSheet} from './useSheet';
 
 /** In place of the address of a ready build: the open build. */
 const MINE = 'mine', FIRST = 6;
-const idOf = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-');
 const size = (groups: CommandGroup[]) => groups.reduce((sum, g) => sum + g.commands.length, 0);
 
 /** Commands for testing: all of them, or those that set up one build. The address holds the search, the section and the build. */
@@ -40,8 +39,8 @@ export function Commands() {
   const written = useMemo(() => sheet && commands && classes && fromBuild(sheet, classes, commands.skills), [sheet, commands, classes]);
 
   const all = asked ? written?.groups ?? [] : commands?.groups ?? [], total = size(all), avoid = asked ? undefined : commands?.avoid;
-  const chosen = params.get('group'), group = all.some(g => idOf(g.title) === chosen) || avoid && idOf(avoid.title) === chosen ? chosen : null, query = text.trim();
-  const shown = sift(all.filter(g => !group || idOf(g.title) === group), text), avoided = avoid && (!group || idOf(avoid.title) === group) ? avoid.items.filter(item => sift([{title: avoid.title, text: '', commands: [{command: '', text: item}]}], text).length) : [];
+  const chosen = params.get('group'), group = all.some(g => groupId(g.title) === chosen) || avoid && groupId(avoid.title) === chosen ? chosen : null, query = text.trim();
+  const shown = sift(all.filter(g => !group || groupId(g.title) === group), text), avoided = avoid && (!group || groupId(avoid.title) === group) ? avoid.items.filter(item => sift([{title: avoid.title, text: '', commands: [{command: '', text: item}]}], text).length) : [];
   const failed = error || noBuilds || noClasses || (asked === MINE && mine.error);
   const waiting = !commands || (asked && !written && (asked === MINE ? loading || !!own : !builds || !classes)), unknown = asked && !waiting && !sheet;
 
@@ -66,8 +65,8 @@ export function Commands() {
       {failed && <Failed error={failed} retry={() => { if (error) retry(); if (noBuilds) buildsAgain(); if (noClasses) classesAgain(); if (mine.error) mine.retry(); }} />}
       <Beside label="Section" search={<Field search label="Search commands" placeholder="Search commands" value={text} onChange={type} />} list={[
         {name: 'All', count: total, on: !group, onClick: () => set({group: ''})},
-        ...all.map(g => ({name: g.title, count: g.commands.length, on: group === idOf(g.title), onClick: () => set({group: idOf(g.title)})})),
-        ...(avoid ? [{name: avoid.title, count: avoid.items.length, warn: true, on: group === idOf(avoid.title), onClick: () => set({group: idOf(avoid.title)})}] : []),
+        ...all.map(g => ({name: g.title, count: g.commands.length, on: group === groupId(g.title), onClick: () => set({group: groupId(g.title)})})),
+        ...(avoid ? [{name: avoid.title, count: avoid.items.length, warn: true, on: group === groupId(avoid.title), onClick: () => set({group: groupId(avoid.title)})}] : []),
       ]}>
         {asked && (
           <div className={css.build}>

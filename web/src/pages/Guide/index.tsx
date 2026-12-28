@@ -1,6 +1,6 @@
 import {Fragment, useEffect, useState, type ReactNode} from 'react';
 import {Link, useLocation, useParams} from 'react-router';
-import {lists, useList} from '../../data/useList';
+import {lists, preload, useList} from '../../data/useList';
 import {Beside} from '../../ui/Beside';
 import {Button} from '../../ui/Button';
 import {Empty} from '../../ui/Empty';
@@ -15,6 +15,12 @@ import css from './Guide.module.css';
 import {inline, parse, type Block, type Guide as Text} from './markdown';
 
 const TEXTS = import.meta.glob<string>('./texts/*.md', {query: '?raw', import: 'default'});
+
+/** Waits for what a guide draws from the data. Otherwise the page grows after the jump to a section, and shows another one. What fails says so in its place. */
+const withData = ({sections}: Text) => {
+  const drawn = sections.flatMap(s => s.blocks.flatMap(b => b.kind === 'data' ? [b.name] : []));
+  return Promise.allSettled([...(drawn.some(name => name !== 'pair') ? [preload(lists.guides)] : []), ...(drawn.includes('pair') ? [preload(lists.texts), preload(lists.classes)] : [])]);
+};
 
 /** One guide, with the others and its sections at the left. */
 export function Guide() {
@@ -32,7 +38,7 @@ function Written({name, title, list}: {name: string; title: string; list: (text?
   // Links to guide builds go away with these builds, so the text waits until it is known which there are.
   const {list: builds, error: noBuilds} = useList(lists.builds), buildOf = (guide: string) => builds?.find(b => b.guide === guide)?.slug, ready = text && (builds || noBuilds) ? text : null;
   useTitle(text?.title ?? title);
-  const read = () => { setError(false); TEXTS[`./texts/${name}.md`]!().then(source => setText(parse(source)), () => setError(true)); };
+  const read = () => { setError(false); TEXTS[`./texts/${name}.md`]!().then(parse).then(async text => { await withData(text); setText(text); }).catch(() => setError(true)); };
   useEffect(read, [name]);
   useEffect(() => { if (ready && hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView(); }, [!ready, hash, key]);
   return (

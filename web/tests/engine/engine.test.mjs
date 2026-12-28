@@ -40,8 +40,7 @@ test('build codes from the desktop app open here', () => {
     near(ask('POST', '/api/builder/evaluate', build).report.dps, ask('POST', '/api/builder/evaluate', ask('GET', '/api/builder/' + want.url)).report.dps, want.name);
   }
 });
-test('search and errors work', () => {
-  assert.ok(ask('GET', '/api/search?q=ragnarok').length > 3);
+test('an error says what is wrong', () => {
   const r = call(engine, 'POST', '/api/builder/evaluate', '{');
   assert.equal(r.status, 400);
   assert.match(JSON.parse(r.text).error, /could not be read/);

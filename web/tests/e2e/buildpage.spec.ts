@@ -69,6 +69,9 @@ test('a build without classes leaves out what it does not have', async ({page}) 
 test('the pictures are as high for one class as for two', async ({page}) => {
   const height = async (slug: string) => {
     await page.goto(`/builds/${slug}`);
+    await expect(part(page, 'About')).toBeVisible();
+    // Lines have another height until the font of the site is there.
+    await page.evaluate(() => document.fonts.ready);
     const about = (await part(page, 'About').boundingBox())!, over = (await part(page, 'About').getByText(/^(Class pair|Guide build)$/).boundingBox())!;
     return Math.round(over.y - about.y);
   };

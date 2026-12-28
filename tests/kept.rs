@@ -1,17 +1,19 @@
-//! Pages, items and builds that must stay in the app.
+//! What must stay in the guides of the old site. `web/tests/old.test.ts` checks that the new pages have a place for all of it.
 use serde_json::Value;
-use superior_builds::app::App;
 
 const KEPT: &str = include_str!("kept.json");
 
-fn body(a: &App, url: &str) -> String {
-    let r = a.serve(url.split('#').next().unwrap());
-    assert_eq!(r.status, 200, "{url}");
-    String::from_utf8(r.body.into_owned()).unwrap()
+fn page(name: &str) -> &'static str {
+    match name {
+        "all-builds" => include_str!("../content/pages/all-builds.html"),
+        "commands" => include_str!("../content/pages/commands.html"),
+        "max-damage" => include_str!("../content/pages/max-damage.html"),
+        "max-spell" => include_str!("../content/pages/max-spell.html"),
+        _ => panic!("no page {name}"),
+    }
 }
-fn guide(a: &App) -> Value {
-    let html = body(a, "/pages/all-builds.html");
-    let json = html.split_once("<script id=\"data\" type=\"application/json\">").unwrap().1;
+fn guide() -> Value {
+    let json = page("all-builds").split_once("<script id=\"data\" type=\"application/json\">").unwrap().1;
     serde_json::from_str(json.split_once("</script>").unwrap().0).unwrap()
 }
 fn list(v: &Value) -> &Vec<Value> {
@@ -19,20 +21,8 @@ fn list(v: &Value) -> &Vec<Value> {
 }
 
 #[test]
-fn every_page_is_still_in_the_menu() {
-    let a = App::new();
-    let nav: Value = serde_json::from_str(&body(&a, "/api/nav")).unwrap();
-    let now: Vec<&Value> = list(&nav).iter().flat_map(|g| list(&g["items"])).map(|i| &i["url"]).collect();
-    let kept: Value = serde_json::from_str(KEPT).unwrap();
-    for url in list(&kept["nav"]) {
-        assert!(now.contains(&url), "{url} is gone");
-        body(&a, url.as_str().unwrap());
-    }
-}
-#[test]
 fn every_class_build_pair_and_list_is_still_there() {
-    let a = App::new();
-    let (d, kept): (Value, Value) = (guide(&a), serde_json::from_str(KEPT).unwrap());
+    let (d, kept): (Value, Value) = (guide(), serde_json::from_str(KEPT).unwrap());
     for (b, k) in list(&d["bd"]).iter().zip(list(&kept["builds"])) {
         assert_eq!((&b["c"], &b["name"]), (&k[0], &k[1]));
     }
@@ -46,12 +36,11 @@ fn every_class_build_pair_and_list_is_still_there() {
 }
 #[test]
 fn every_guide_section_is_still_there() {
-    let a = App::new();
     let kept: Value = serde_json::from_str(KEPT).unwrap();
-    for (page, ids) in kept["anchors"].as_object().unwrap() {
-        let html = body(&a, &format!("/pages/{page}.html"));
+    for (name, ids) in kept["anchors"].as_object().unwrap() {
+        let html = page(name);
         for id in list(ids) {
-            assert!(html.contains(&format!("id=\"{}\"", id.as_str().unwrap())), "{page} {id}");
+            assert!(html.contains(&format!("id=\"{}\"", id.as_str().unwrap())), "{name} {id}");
         }
     }
 }

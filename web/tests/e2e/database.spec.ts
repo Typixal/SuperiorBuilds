@@ -52,7 +52,8 @@ for (const [type, many, group, left, sort, first] of CASES) test(`${type}: lists
   await main(page).getByRole('combobox', {name: 'Sort by'}).selectOption({label: sort});
   await expect(cards(page).first()).toContainText(first);
   await expect(cards(page).first()).toHaveAttribute('aria-pressed', 'true');
-  await expect(details(page).getByRole('heading', {level: 2})).toHaveText((await cards(page).first().locator('b').first().textContent())!);
+  // Both are read again until they agree, because the new order may not be drawn yet.
+  await expect(async () => expect(await details(page).getByRole('heading', {level: 2}).textContent()).toBe(await cards(page).first().locator('b').first().textContent())).toPass({timeout: 10_000});
   await page.reload();
   await expect(count(page), 'the address holds the filters').toHaveText(left);
   await search(page).fill('zzzz');

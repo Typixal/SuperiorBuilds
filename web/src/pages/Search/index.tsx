@@ -37,7 +37,10 @@ export function Search() {
   function type(next: string) {
     setText(next);
     clearTimeout(timer.current);
+    const here = window.location.pathname;
     timer.current = setTimeout(() => {
+      // A result may be opening, and then the address is already the one of its page.
+      if (window.location.pathname !== here) return;
       written.current = next.trim() ? next : '';
       setParams(now => written.current ? {...Object.fromEntries(now), q: next} : {}, {replace: true, preventScrollReset: true});
     }, WRITE_AFTER);

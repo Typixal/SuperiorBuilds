@@ -166,3 +166,12 @@ test.describe('on a phone', () => {
     }
   });
 });
+
+for (const [name, id, title] of [['passive-tree', 'small-nodes-for-executions', 'Small nodes for Executions'], ['codex-builds', 'how-to-read-the-points', 'How to read the points']] as const)
+  test(`a link to the last part of ${name} leads there, below all that is drawn from the data`, async ({page}) => {
+    // The data comes after the text.
+    await page.route('**/data/{guides,class-texts}.json', async route => { await new Promise(done => setTimeout(done, 400)); await route.continue(); });
+    await page.goto(`/guides/${name}#${id}`);
+    await page.waitForLoadState('networkidle');
+    await expect(part(page, title).getByRole('heading').first()).toBeInViewport();
+  });
