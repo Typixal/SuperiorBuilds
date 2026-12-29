@@ -1,11 +1,11 @@
 import type {BuildSheet, ClassCard, CommandGroup, Commands} from '../../data/load';
 import {fold} from '../../engine/logic.js';
 
-const LEARN = '/superior_skills learn @s superior_skills:';
+const LEARN = '/superior_skills pst learn @s superior_skills:';
 const POINTS: CommandGroup = {
   title: 'Get the points', text: 'Sets you up to pay for everything below.', commands: [
-    {command: '/superior_skills points add @s superior_skills:generic 500', text: 'Class points'},
-    {command: '/superior_skills points add @s superior_skills:passive 1000', text: 'Passive points'},
+    {command: '/superior_skills pst points add @s superior_skills:generic 500', text: 'Class points'},
+    {command: '/superior_skills pst points add @s superior_skills:passive 1000', text: 'Passive points'},
     {command: '/superior_difficulty power set 10', text: 'Power Level, needed for extra classes'},
   ],
 };

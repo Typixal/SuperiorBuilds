@@ -12,18 +12,18 @@ test('the commands for "Execution chain" are 93 and start with the points', () =
   const {groups, missing} = of('execution-chain');
   expect(count(groups)).toBe(93);
   expect(groups.map(g => [g.title, g.commands.length])).toEqual([['Get the points', 3], ['Bloodripper skills', 39], ['Berserker skills', 23], ['Gear', 17], ['Gems', 6], ['Spells', 5]]);
-  expect(groups[0]!.commands.map(c => c.command)).toEqual(['/superior_skills points add @s superior_skills:generic 500', '/superior_skills points add @s superior_skills:passive 1000', '/superior_difficulty power set 10']);
+  expect(groups[0]!.commands.map(c => c.command)).toEqual(['/superior_skills pst points add @s superior_skills:generic 500', '/superior_skills pst points add @s superior_skills:passive 1000', '/superior_difficulty power set 10']);
   expect(missing).toEqual([]);
 });
 
 test('skills are learned rank by rank after their class is unlocked, with the IDs of the pack', () => {
   const [, first, second] = of('execution-chain').groups;
   expect(first!.commands.slice(0, 3)).toEqual([
-    {command: '/superior_skills learn @s superior_skills:unlock_bloodripper1', text: 'Unlock Bloodripper'},
-    {command: '/superior_skills learn @s superior_skills:ripping_flesh1', text: 'Ripping Flesh, rank 1'},
-    {command: '/superior_skills learn @s superior_skills:ripping_flesh2', text: 'Ripping Flesh, rank 2'},
+    {command: '/superior_skills pst learn @s superior_skills:unlock_bloodripper1', text: 'Unlock Bloodripper'},
+    {command: '/superior_skills pst learn @s superior_skills:ripping_flesh1', text: 'Ripping Flesh, rank 1'},
+    {command: '/superior_skills pst learn @s superior_skills:ripping_flesh2', text: 'Ripping Flesh, rank 2'},
   ]);
-  expect(second!.commands[1]).toEqual({command: '/superior_skills learn @s superior_skills:jormungandr1', text: 'Jörmungandr, rank 1'});
+  expect(second!.commands[1]).toEqual({command: '/superior_skills pst learn @s superior_skills:jormungandr1', text: 'Jörmungandr, rank 1'});
 });
 
 test('gear made of parts is built on the workbench, and a gem that is needed often stands there once', () => {
@@ -65,4 +65,10 @@ test('the search also finds rows of the tables', () => {
   const [found, ...rest] = sift(groups, 'rat_baron');
   expect(rest).toEqual([]);
   expect(found).toMatchObject({title: 'Bosses and difficulty', commands: [], table: {rows: [['1', expect.stringContaining('rats:rat_baron')]]}});
+});
+
+test('points and skill nodes are changed with /superior_skills pst', () => {
+  const shown = [...groups, ...of('execution-chain').groups].flatMap(g => g.commands.map(c => c.command)).filter(c => c.startsWith('/superior_skills'));
+  expect(shown.length).toBeGreaterThan(60);
+  expect(shown.filter(c => !/^\/superior_skills (pst (points (add|get|set)|learn|remove|resettree) @s |debug )/.test(c))).toEqual([]);
 });

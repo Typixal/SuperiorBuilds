@@ -79,7 +79,7 @@ test('"From a build" writes the commands for a ready build', async ({page}) => {
   await main(page).getByRole('button', {name: 'Copy all 93'}).click();
   const lines = (await copied(page)).split('\n');
   expect(lines).toHaveLength(93);
-  expect(lines[0]).toBe('superior_skills points add @s superior_skills:generic 500');
+  expect(lines[0]).toBe('superior_skills pst points add @s superior_skills:generic 500');
   await expect(main(page).getByRole('button', {name: 'Copied', exact: true})).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue('--c').toLowerCase())).toBe('#f16c83');
 });
